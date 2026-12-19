@@ -1,31 +1,29 @@
-# HarryPhantom — Website
+# HarryPhantom — Worldwide SEO Edition
 
-A responsive, animated static website for HarryPhantom. Built with HTML, CSS and vanilla JavaScript.
+Static multi-page website built with HTML, CSS and vanilla JavaScript for Cloudflare Pages.
 
-## Preview locally
-1. Extract the ZIP.
-2. Open `index.html` in a browser.
-3. For a local development server, open this folder in VS Code and use the Live Server extension, or run `python -m http.server 8000` in this folder and visit `http://localhost:8000`.
+## Pages
+- `index.html` — Remote IT support homepage
+- `services.html` — service directory
+- `remote-it-support.html` — remote support landing page
+- `it-helpdesk.html` — IT helpdesk landing page
+- `business-it-support.html` — business IT support landing page
+- `windows-mac-support.html` — Windows and macOS support
+- `cloud-support.html` — Microsoft 365 and Google Workspace support
+- `packages.html` — quote-based support packages
+- `about.html` — company and Founder & CEO profile
+- `contact.html` — contact and enquiry page
 
-## Before publishing — important
-Open `script.js` and update:
-- `email`: the email address that should receive enquiries.
-- `whatsappNumber`: your WhatsApp number in international format, digits only, no `+`, spaces or dashes. Example: `923001234567`.
+## Contact configuration
+`script.js` is configured for `waleedishrat123@gmail.com` and WhatsApp `+92 302 4990090`.
 
-The contact form currently uses the visitor's email app (`mailto:`). It does not store or transmit submissions to a server. A true online form that works without the visitor having an email app requires a form backend/provider; free tiers are available but have limits.
+## Deploy
+Upload the contents of this folder to the root of the connected GitHub repository. Cloudflare Pages should automatically deploy on commit. No build command is required for this static HTML site; use `.` as the build output directory if the dashboard requires it.
 
-## Free deployment with Cloudflare Pages
-1. Create a GitHub account and a new public repository named `harryphantom-website`.
-2. Upload the contents of this folder (not the ZIP itself) to the repository root.
-3. Create/sign in to a Cloudflare account and open **Workers & Pages → Create → Pages → Connect to Git**.
-4. Select the repository. Use these settings:
-   - Framework preset: **None**
-   - Build command: leave blank
-   - Build output directory: `/` (or `.` if the dashboard requests it)
-5. Deploy. Cloudflare will provide a free `*.pages.dev` address.
-6. For future changes, edit the files and push them to GitHub; Cloudflare will redeploy automatically.
+## SEO notes
+Every page has a unique title, meta description, canonical URL, Open Graph metadata and crawlable internal links. `sitemap.xml` lists the public pages; `robots.txt` references it. After deploying on `https://harryphantom.com`, verify the domain in Google Search Console and submit `/sitemap.xml`.
 
-## Files
-- `index.html` — page structure and content
-- `styles.css` — responsive design, visual effects and animations
-- `script.js` — mobile navigation, reveal animations and contact form
+SEO does not guarantee rankings. Publish genuinely useful updates, earn relevant mentions/links, keep business information accurate and review Search Console performance. Do not add fabricated reviews, client logos, certifications, office addresses, response-time guarantees or service claims.
+
+## Contact form
+The form opens the visitor's email application using `mailto:`. It does not store or submit messages to a server. Add a form backend if you need direct online submissions.
