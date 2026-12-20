@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+
+<title>Track Your Support Ticket | HarryPhantom</title>
+<meta name="description" content="Securely check your HarryPhantom IT support ticket status and support replies.">
+<meta name="robots" content="noindex, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #070b14;
+  --panel: #0c1321;
+  --panel2: #101a2b;
+  --text: #f4f7ff;
+  --muted: #9baac2;
+  --blue: #2684ff;
+  --cyan: #50d8ff;
+  --border: rgba(145,170,210,.16);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(28,100,220,.14), transparent 40%),
+    radial-gradient(ellipse at 85% 80%, rgba(0,190,255,.08), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  max-width: 1180px;
+  margin: auto;
+  padding: 25px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.brand span { color: var(--cyan); }
+
+.header-links {
+  display: flex;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.header-links a:hover { color: white; }
+
+main {
+  width: min(760px, calc(100% - 36px));
+  margin: 75px auto;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 55px);
+  line-height: 1.08;
+  margin: 0 0 17px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #55a6ff, #50e0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 620px;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: linear-gradient(145deg, rgba(16,26,43,.97), rgba(9,16,29,.98));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(22px, 5vw, 36px);
+  box-shadow: 0 25px 80px rgba(0,0,0,.25);
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  margin: 0 0 9px;
+  font-size: 23px;
+}
+
+.card-description {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 0 0 25px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0 9px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #080f1c;
+  color: white;
+  font: inherit;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(38,132,255,.13);
+}
+
+input::placeholder { color: #66758e; }
+
+button {
+  width: 100%;
+  margin-top: 23px;
+  border: 0;
+  border-radius: 9px;
+  padding: 15px 20px;
+  color: white;
+  background: linear-gradient(100deg, #1676ef, #13a8e8);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover { filter: brightness(1.12); }
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.message {
+  display: none;
+  padding: 14px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+
+.message.show { display: block; }
+
+.message.info {
+  background: rgba(38,132,255,.12);
+  border: 1px solid rgba(38,132,255,.3);
+  color: #b9d8ff;
+}
+
+.message.error {
+  background: rgba(255,70,70,.10);
+  border: 1px solid rgba(255,70,70,.3);
+  color: #ffb7b7;
+}
+
+.message.success {
+  background: rgba(35,190,130,.10);
+  border: 1px solid rgba(35,190,130,.3);
+  color: #a5f2d0;
+}
+
+.hidden { display: none !important; }
+
+.ticket-details {
+  margin-top: 22px;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.ticket-number {
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: rgba(38,132,255,.13);
+  border: 1px solid rgba(38,132,255,.3);
+  color: #9ecaff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status.resolved {
+  background: rgba(35,190,130,.12);
+  border-color: rgba(35,190,130,.3);
+  color: #9ce8c7;
+}
+
+.detail-row {
+  border-top: 1px solid var(--border);
+  padding: 15px 0;
+}
+
+.detail-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.detail-value {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.reply-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(38,132,255,.08);
+  border: 1px solid rgba(38,132,255,.22);
+  border-radius: 12px;
+}
+
+.reply-box h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.reply-box p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #cbd9ef;
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer a { color: #8ecbff; }
+
+@media(max-width:600px) {
+  header { padding: 20px 18px; }
+  .header-links { gap: 13px; font-size: 12px; }
+  main { margin: 50px auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="/">HP<span>HARRY</span>PHANTOM</a>
+
+  <nav class="header-links">
+    <a href="/">Home</a>
+    <a href="/support.html">Submit a Ticket</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="eyebrow">HARRYPHANTOM · CUSTOMER SUPPORT</div>
+
+  <h1>Track your <span class="gradient">support ticket.</span></h1>
+
+  <p class="intro">
+    Check your ticket status, review your submitted request and read replies from our support team.
+    For security, we will send a verification code to the email address registered with your ticket.
+  </p>
+
+  <section class="card" id="requestSection">
+
+    <h2>Find your ticket</h2>
+
+    <p class="card-description">
+      Enter the ticket number from your confirmation email and the email address used when submitting your request.
+    </p>
+
+    <form id="requestForm">
+
+      <label for="ticketNumber">Ticket number</label>
+      <input
+        id="ticketNumber"
+        type="text"
+        placeholder="Example: HP-MXVS98HY-0DA51A"
+        maxlength="80"
+        required
+        autocomplete="off"
+      >
+
+      <label for="customerEmail">Email address</label>
+      <input
+        id="customerEmail"
+        type="email"
+        placeholder="you@example.com"
+        maxlength="254"
+        required
+        autocomplete="email"
+      >
+
+      <button type="submit" id="requestButton">
+        Send verification code ↗
+      </button>
+
+    </form>
+
+    <div class="message" id="requestMessage" role="status" aria-live="polite"></div>
+
+  </section>
+
+  <section class="card hidden" id="verifySection">
+
+    <h2>Verify your email</h2>
+
+    <p class="card-description">
+      If your details match a ticket, a 6-digit verification code will arrive at your registered email address.
+      Check your inbox and spam folder.
+    </p>
+
+    <form id="verifyForm">
+
+      <label for="verificationCode">6-digit verification code</label>
+
+      <input
+        id="verificationCode"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+        maxlength="6"
+        placeholder="000000"
+        autocomplete="one-time-code"
+        required
+      >
+
+      <button type="submit" id="verifyButton">
+        Verify and view ticket ↗
+      </button>
+
+    </form>
+
+    <div class="message" id="verifyMessage" role="status" aria-live="polite"></div>
+
+    <button type="button" id="backButton" style="background:#19263a;border:1px solid var(--border)">
+      Back to ticket details
+    </button>
+
+  </section>
+
+  <section class="card hidden" id="resultSection">
+
+    <div class="eyebrow">YOUR SUPPORT REQUEST</div>
+
+    <div class="ticket-header">
+      <span class="ticket-number" id="resultNumber"></span>
+      <span class="status" id="resultStatus"></span>
+    </div>
+
+    <h2 id="resultSubject"></h2>
+
+    <div class="ticket-details">
+
+      <div class="detail-row">
+        <span class="detail-label">Customer</span>
+        <div class="detail-value" id="resultName"></div>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Category</span>
+        <div class="detail-value" id="resultCategory"></div>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Priority</span>
+        <div class="detail-value" id="resultPriority"></div>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Your original message</span>
+        <div class="detail-value" id="resultMessage"></div>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Submitted</span>
+        <div class="detail-value" id="resultCreated"></div>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Last updated</span>
+        <div class="detail-value" id="resultUpdated"></div>
+      </div>
+
+    </div>
+
+    <div class="reply-box">
+      <h3>Support team reply</h3>
+      <p id="resultReply"></p>
+    </div>
+
+    <button type="button" id="newSearchButton">
+      Track another ticket
+    </button>
+
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> HarryPhantom. All rights reserved.
+  <br><br>
+  <a href="/">Home</a> ·
+  <a href="/support.html">Submit a ticket</a> ·
+  <a href="/contact.html">Contact</a>
+</footer>
+
+<script>
+(() => {
+  const requestForm = document.getElementById("requestForm");
+  const verifyForm = document.getElementById("verifyForm");
+
+  const requestSection = document.getElementById("requestSection");
+  const verifySection = document.getElementById("verifySection");
+  const resultSection = document.getElementById("resultSection");
+
+  const requestButton = document.getElementById("requestButton");
+  const verifyButton = document.getElementById("verifyButton");
+
+  const requestMessage = document.getElementById("requestMessage");
+  const verifyMessage = document.getElementById("verifyMessage");
+
+  const ticketInput = document.getElementById("ticketNumber");
+  const emailInput = document.getElementById("customerEmail");
+  const codeInput = document.getElementById("verificationCode");
+
+  let ticketNumber = "";
+  let customerEmail = "";
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  function showMessage(element, message, type) {
+    element.textContent = message;
+    element.className = "message show " + type;
+  }
+
+  function hideMessage(element) {
+    element.textContent = "";
+    element.className = "message";
+  }
+
+  async function postData(data) {
+    const response = await fetch("/api/track", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("The server returned an invalid response.");
+    }
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Something went wrong.");
+    }
+
+    return result;
+  }
+
+  requestForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    ticketNumber = ticketInput.value.trim().toUpperCase();
+    customerEmail = emailInput.value.trim().toLowerCase();
+
+    hideMessage(requestMessage);
+    hideMessage(verifyMessage);
+
+    requestButton.disabled = true;
+    requestButton.textContent = "Sending request...";
+
+    try {
+      const result = await postData({
+        action: "send-code",
+        ticketNumber,
+        email: customerEmail
+      });
+
+      showMessage(requestMessage, result.message, "success");
+
+      verifySection.classList.remove("hidden");
+      verifySection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    } catch (error) {
+      showMessage(requestMessage, error.message, "error");
+
+    } finally {
+      requestButton.disabled = false;
+      requestButton.textContent = "Send verification code ↗";
+    }
+  });
+
+  verifyForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const code = codeInput.value.trim();
+
+    hideMessage(verifyMessage);
+
+    verifyButton.disabled = true;
+    verifyButton.textContent = "Verifying...";
+
+    try {
+      const result = await postData({
+        action: "verify-code",
+        ticketNumber,
+        email: customerEmail,
+        code
+      });
+
+      displayTicket(result.ticket);
+
+      requestSection.classList.add("hidden");
+      verifySection.classList.add("hidden");
+      resultSection.classList.remove("hidden");
+
+      resultSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    } catch (error) {
+      showMessage(verifyMessage, error.message, "error");
+
+    } finally {
+      verifyButton.disabled = false;
+      verifyButton.textContent = "Verify and view ticket ↗";
+    }
+  });
+
+  function setText(id, value) {
+    document.getElementById(id).textContent =
+      value || "Not provided";
+  }
+
+  function formatDate(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(
+      value.includes("T") ? value : value.replace(" ", "T") + "Z"
+    );
+
+    return Number.isNaN(date.getTime())
+      ? value
+      : date.toLocaleString();
+  }
+
+  function displayTicket(ticket) {
+    setText("resultNumber", ticket.ticket_number);
+    setText("resultSubject", ticket.subject);
+    setText("resultName", ticket.customer_name);
+    setText("resultCategory", ticket.category);
+    setText("resultPriority", ticket.priority);
+    setText("resultMessage", ticket.message);
+    setText("resultCreated", formatDate(ticket.created_at));
+    setText("resultUpdated", formatDate(ticket.updated_at));
+
+    const status = document.getElementById("resultStatus");
+    const cleanStatus = String(ticket.status || "open");
+
+    status.textContent = cleanStatus.replace(/[_-]/g, " ");
+    status.className = "status";
+
+    if (cleanStatus.toLowerCase() === "resolved") {
+      status.classList.add("resolved");
+    }
+
+    setText(
+      "resultReply",
+      ticket.admin_reply || "No reply has been added to your ticket yet. Please check again later."
+    );
+  }
+
+  document.getElementById("backButton").addEventListener("click", () => {
+    verifySection.classList.add("hidden");
+    hideMessage(verifyMessage);
+    codeInput.value = "";
+    requestSection.classList.remove("hidden");
+
+    requestSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+
+  document.getElementById("newSearchButton").addEventListener("click", () => {
+    resultSection.classList.add("hidden");
+    requestSection.classList.remove("hidden");
+    verifySection.classList.add("hidden");
+
+    requestForm.reset();
+    verifyForm.reset();
+
+    ticketNumber = "";
+    customerEmail = "";
+
+    hideMessage(requestMessage);
+    hideMessage(verifyMessage);
+
+    requestSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
