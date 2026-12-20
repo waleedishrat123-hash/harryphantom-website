@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <title>Submit a Support Ticket | HarryPhantom</title>
+  <meta name="description" content="Submit a technical support request to HarryPhantom. Get help with Windows, macOS, Microsoft 365, Google Workspace, networking and more.">
+  <link rel="canonical" href="https://harryphantom.com/support.html">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .support-wrap{max-width:850px;margin:65px auto;padding:0 22px 80px}
+    .support-card{background:#0c1321;border:1px solid #1d2b42;border-radius:20px;padding:32px}
+    .support-intro{text-align:center;margin-bottom:32px}
+    .support-intro h1{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
+    .support-intro p,.support-muted{color:#b8c9e8;line-height:1.7}
+    .support-form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .support-field{display:flex;flex-direction:column;gap:8px}
+    .support-field.full{grid-column:1/-1}
+    .support-field label{font-weight:600;color:#eaf1ff}
+    .support-field input,.support-field select,.support-field textarea{
+      width:100%;padding:14px;background:#080f1c;border:1px solid #30435e;
+      border-radius:10px;color:#fff;font:inherit;outline:none
+    }
+    .support-field input:focus,.support-field select:focus,.support-field textarea:focus{
+      border-color:#48aaff;box-shadow:0 0 0 3px #48aaff22
+    }
+    .support-field textarea{min-height:155px;resize:vertical}
+    .support-submit{grid-column:1/-1;width:100%;padding:16px;border:0;border-radius:10px;
+      background:linear-gradient(100deg,#1677e8,#16b8d5);color:white;font-weight:700;
+      font-size:16px;cursor:pointer}
+    .support-submit:disabled{opacity:.6;cursor:wait}
+    .support-feedback{grid-column:1/-1;padding:14px;border-radius:10px;display:none;line-height:1.6}
+    .support-feedback.success{display:block;background:#103b2c;color:#a9f5d0}
+    .support-feedback.error{display:block;background:#481d26;color:#ffc0c8}
+    .support-honeypot{position:absolute;left:-9999px}
+    .support-note{text-align:center;margin-top:22px;font-size:13px;color:#9baecc}
+    @media(max-width:600px){.support-form{grid-template-columns:1fr}.support-field.full,.support-submit,.support-feedback{grid-column:1}.support-card{padding:22px}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Harry<span>Phantom</span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html" aria-current="page">Support Desk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="support-wrap">
+    <div class="support-intro">
+      <p class="support-muted">HARRYPHANTOM · TECHNICAL ASSISTANCE</p>
+      <h1>How can we help?</h1>
+      <p>Submit a support request and our team will review your issue.</p>
+    </div>
+
+    <section class="support-card">
+      <form id="supportForm" class="support-form">
+        <div class="support-field">
+          <label for="name">Full name *</label>
+          <input id="name" name="name" maxlength="100" autocomplete="name" required>
+        </div>
+
+        <div class="support-field">
+          <label for="email">Email address *</label>
+          <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        </div>
+
+        <div class="support-field">
+          <label for="category">Support category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option>General IT Support</option>
+            <option>Windows Support</option>
+            <option>macOS Support</option>
+            <option>Microsoft 365</option>
+            <option>Google Workspace</option>
+            <option>Network &amp; Connectivity</option>
+            <option>Security &amp; Malware</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="support-field">
+          <label for="priority">Priority *</label>
+          <select id="priority" name="priority" required>
+            <option value="normal">Normal</option>
+            <option value="low">Low</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+
+        <div class="support-field full">
+          <label for="subject">Subject *</label>
+          <input id="subject" name="subject" maxlength="150" placeholder="Briefly describe your issue" required>
+        </div>
+
+        <div class="support-field full">
+          <label for="message">Describe your problem *</label>
+          <textarea id="message" name="message" maxlength="5000" placeholder="Tell us what happened, any error messages, and what you have already tried..." required></textarea>
+        </div>
+
+        <div class="support-honeypot" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="support-submit" id="submitButton" type="submit">Submit Support Ticket →</button>
+        <div id="feedback" class="support-feedback" role="status" aria-live="polite"></div>
+      </form>
+      <p class="support-note">Please do not include passwords, payment details or other sensitive information.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const form = document.getElementById("supportForm");
+    const button = document.getElementById("submitButton");
+    const feedback = document.getElementById("feedback");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = "Submitting...";
+      feedback.className = "support-feedback";
+      feedback.textContent = "";
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const response = await fetch("/api/tickets", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Submission failed. Please try again.");
+        }
+
+        feedback.className = "support-feedback success";
+        feedback.textContent = result.ticketNumber
+          ? `Your ticket has been submitted successfully! Your ticket number is ${result.ticketNumber}. Please save this number for future reference.`
+          : result.message;
+
+        form.reset();
+      } catch (error) {
+        feedback.className = "support-feedback error";
+        feedback.textContent = error.message || "Unable to submit your ticket. Please try again.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Submit Support Ticket →";
+      }
+    });
+  </script>
+</body>
+</html>
