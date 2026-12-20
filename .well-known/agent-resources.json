@@ -1,1 +1,36 @@
 
+{
+  "version": "1.0",
+  "resources": [
+    {
+      "name": "HarryPhantom Website",
+      "type": "website",
+      "url": "https://harryphantom.com/"
+    },
+    {
+      "name": "HarryPhantom Services",
+      "type": "webpage",
+      "url": "https://harryphantom.com/services.html"
+    },
+    {
+      "name": "Remote IT Support",
+      "type": "webpage",
+      "url": "https://harryphantom.com/remote-it-support.html"
+    },
+    {
+      "name": "IT Helpdesk",
+      "type": "webpage",
+      "url": "https://harryphantom.com/it-helpdesk.html"
+    },
+    {
+      "name": "Business IT Support",
+      "type": "webpage",
+      "url": "https://harryphantom.com/business-it-support.html"
+    },
+    {
+      "name": "Contact HarryPhantom",
+      "type": "webpage",
+      "url": "https://harryphantom.com/contact.html"
+    }
+  ]
+}
