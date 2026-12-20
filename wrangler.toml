@@ -1,0 +1,9 @@
+
+name = "harryphantom-website"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-20"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "harryphantom-support"
+database_id = "d21b81d3-2cc1-4851-9e2e-2dc1793b4914"
