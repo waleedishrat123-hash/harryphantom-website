@@ -23,16 +23,20 @@ function json(data, status = 200) {
 }
 
 function validText(value, max) {
-  return typeof value === "string" &&
+  return (
+    typeof value === "string" &&
     value.trim().length > 0 &&
-    value.trim().length <= max;
+    value.trim().length <= max
+  );
 }
 
+// CREATE SUPPORT TICKET
 export async function onRequestPost({ request, env }) {
   if (!env.DB) {
     return json({
       success: false,
-      error: "Support service is not configured."
+      error: "Support service is not configured.",
+      databaseBindingAvailable: false
     }, 500);
   }
 
@@ -87,7 +91,7 @@ export async function onRequestPost({ request, env }) {
   if (!ALLOWED_PRIORITIES.includes(data.priority)) {
     return json({
       success: false,
-      error: "Invalid priority."
+      error: "Invalid support priority."
     }, 400);
   }
 
@@ -126,6 +130,8 @@ export async function onRequestPost({ request, env }) {
     }, 201);
 
   } catch (error) {
+    console.error("Ticket database error:", error);
+
     return json({
       success: false,
       error: "We could not save your ticket. Please try again."
@@ -133,9 +139,11 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export async function onRequestGet() {
+// TEMPORARY DATABASE BINDING DIAGNOSTIC
+export async function onRequestGet({ env }) {
   return json({
-    success: false,
-    error: "Ticket lookup requires a secure verification process."
-  }, 405);
+    success: true,
+    databaseBindingAvailable: Boolean(env.DB),
+    databaseBindingType: typeof env.DB
+  });
 }
