@@ -23,11 +23,9 @@ function json(data, status = 200) {
 }
 
 function validText(value, max) {
-  return (
-    typeof value === "string" &&
+  return typeof value === "string" &&
     value.trim().length > 0 &&
-    value.trim().length <= max
-  );
+    value.trim().length <= max;
 }
 
 // CREATE SUPPORT TICKET
@@ -35,14 +33,11 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) {
     return json({
       success: false,
-      error: "Support service is not configured.",
-      databaseBindingAvailable: false
-    }, 500);
+      error: "Support service is temporarily unavailable."
+    }, 503);
   }
 
-  const contentType = request.headers.get("content-type") || "";
-
-  if (!contentType.includes("application/json")) {
+  if (!(request.headers.get("content-type") || "").includes("application/json")) {
     return json({
       success: false,
       error: "Invalid request format."
@@ -91,7 +86,7 @@ export async function onRequestPost({ request, env }) {
   if (!ALLOWED_PRIORITIES.includes(data.priority)) {
     return json({
       success: false,
-      error: "Invalid support priority."
+      error: "Invalid priority."
     }, 400);
   }
 
@@ -139,11 +134,10 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-// TEMPORARY DATABASE BINDING DIAGNOSTIC
-export async function onRequestGet({ env }) {
+// DISABLE PUBLIC TICKET LOOKUP
+export async function onRequestGet() {
   return json({
-    success: true,
-    databaseBindingAvailable: Boolean(env.DB),
-    databaseBindingType: typeof env.DB
-  });
+    success: false,
+    error: "Ticket lookup requires secure verification."
+  }, 405);
 }
