@@ -26,17 +26,63 @@
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/script.js"></script>
 
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "HarryPhantom",
-  "url": "https://harryphantom.com/",
-  "email": "waleedishrat123@gmail.com",
-  "sameAs": [],
-  "description": "Remote IT support, IT helpdesk and business technology services for clients worldwide."
-}
-</script>
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://harryphantom.com/#organization",
+      "name": "HarryPhantom",
+      "url": "https://harryphantom.com/",
+      "email": "waleedishrat123@gmail.com",
+      "description": "Remote IT support, IT helpdesk and business technology services for individuals and businesses worldwide.",
+      "areaServed": "Worldwide",
+      "founder": {
+        "@id": "https://harryphantom.com/#founder"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "waleedishrat123@gmail.com",
+        "availableLanguage": [
+          "English"
+        ]
+      },
+      "knowsAbout": [
+        "Remote IT support",
+        "IT helpdesk services",
+        "Windows support",
+        "macOS support",
+        "Microsoft 365",
+        "Google Workspace",
+        "Cloud and email support",
+        "Network troubleshooting",
+        "Cybersecurity basics",
+        "Software installation and configuration"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://harryphantom.com/#founder",
+      "name": "Waleed Ishrat",
+      "jobTitle": "Founder and CEO",
+      "worksFor": {
+        "@id": "https://harryphantom.com/#organization"
+      },
+      "url": "https://harryphantom.com/about.html"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://harryphantom.com/#website",
+      "url": "https://harryphantom.com/",
+      "name": "HarryPhantom",
+      "publisher": {
+        "@id": "https://harryphantom.com/#organization"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}</script>
 </head>
 
 <body id="top">
@@ -515,7 +561,7 @@ Request a Quote ↗
 <a href="/about.html">About</a>
 <a href="/contact.html">Contact</a>
 
-<a href="/privacy.html">Privacy Policy</a><a href="/privacy.html">Privacy Policy</a></div>
+<a href="/privacy.html">Privacy Policy</a></div>
 
 <div class="section-wrap footer-bottom">
 
