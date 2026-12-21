@@ -15,11 +15,11 @@
     h1{font-size:clamp(26px,4vw,36px);margin:0 0 5px}.sub{color:var(--muted);margin:0}
     button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 15px;background:linear-gradient(100deg,var(--blue),#1764d5);color:white;font-weight:700;cursor:pointer}button.secondary{background:#1b2b42;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
     .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:25px 0}.stat,.panel{background:linear-gradient(145deg,#111d30,#0c1422);border:1px solid var(--line);border-radius:14px}.stat{padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}
-    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.toolbar input{flex:1;min-width:220px}
+    .analytics{margin:18px 0 24px}.analytics-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 18px;border-bottom:1px solid var(--line)}.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}.analytics-box{background:#0a1423;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}.analytics-box h3{font-size:14px;margin:0 0 12px}.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 3fr 35px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.bar-track{height:8px;border-radius:10px;background:#1b2b42;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px}.recent-wrap{overflow:auto}.recent-table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}.recent-table th,.recent-table td{text-align:left;padding:10px;border-bottom:1px solid #1e2b3e;vertical-align:top}.recent-table th{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.toolbar input{flex:1;min-width:220px}
     .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px}.panel{overflow:hidden}.panel h2{font-size:17px;margin:0;padding:16px 18px;border-bottom:1px solid var(--line)}
     .ticket-list{max-height:680px;overflow:auto}.ticket{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:15px 18px}.ticket:hover,.ticket.active{background:#162943}.ticket strong{display:block}.ticket small{color:var(--muted)}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
     .detail{padding:18px}.detail h3{margin:0 0 5px}.detail p{white-space:pre-wrap;overflow-wrap:anywhere}.detail label{display:block;color:var(--muted);font-size:13px;margin:15px 0 6px}.detail select,.detail textarea{width:100%;padding:10px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.detail textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.empty{padding:25px;color:var(--muted)}#notice{margin:15px 0;color:var(--cyan);min-height:22px}.pill{display:inline-block;padding:2px 8px;border-radius:20px;background:#1c3555;color:#b8d9ff;font-size:11px}
-    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.ticket-list{max-height:420px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
+    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.analytics-grid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.ticket-list{max-height:420px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
   </style>
 </head>
 <body>
@@ -32,6 +32,18 @@
     <div class="stat"><small>Open</small><strong id="openCount">—</strong></div>
     <div class="stat"><small>In progress</small><strong id="progressCount">—</strong></div>
     <div class="stat"><small>Resolved / closed</small><strong id="doneCount">—</strong></div><div class="stat"><small>Urgent priority</small><strong id="urgentCount">—</strong></div>
+  </section>
+  <section class="panel analytics" aria-label="Website analytics">
+    <div class="analytics-head"><div><h2 style="padding:0;border:0">Website Analytics</h2><small class="sub">Anonymous traffic overview</small></div>
+      <div class="actions"><select id="analyticsDays" aria-label="Analytics period" style="background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select><button id="refreshAnalytics" class="secondary" type="button">Refresh analytics</button></div>
+    </div>
+    <div class="analytics-grid">
+      <div class="analytics-box"><h3>Daily traffic</h3><div id="dailyChart" class="empty">Loading analytics…</div></div>
+      <div class="analytics-box"><h3>Popular pages</h3><div id="popularPages" class="empty">Loading…</div></div>
+      <div class="analytics-box"><h3>Visitor countries</h3><div id="visitorCountries" class="empty">Loading…</div></div>
+      <div class="analytics-box"><h3>Devices</h3><div id="visitorDevices" class="empty">Loading…</div></div>
+    </div>
+    <div class="analytics-box" style="margin:0 16px 16px"><h3>Recent page visits</h3><div class="recent-wrap" id="recentVisits">Loading…</div></div>
   </section>
   <div class="toolbar">
     <input id="searchInput" type="search" placeholder="Search ticket, customer, email or subject…" aria-label="Search tickets">
@@ -58,6 +70,43 @@
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
+
+  function renderBars(targetId, rows, labelKey, valueKey) {
+    const target = document.getElementById(targetId);
+    if (!rows || !rows.length) { target.innerHTML = '<div class="empty">No data yet.</div>'; return; }
+    const max = Math.max(...rows.map(row => Number(row[valueKey]) || 0), 1);
+    target.innerHTML = rows.map(row => {
+      const label = esc(row[labelKey] || "Unknown");
+      const value = Number(row[valueKey]) || 0;
+      return '<div class="bar-row"><span title="' + label + '">' + label + '</span><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(2, value / max * 100) + '%"></div></div><strong>' + value + '</strong></div>';
+    }).join("");
+  }
+
+  async function loadAnalytics() {
+    const days = document.getElementById("analyticsDays").value;
+    const targets = ["dailyChart","popularPages","visitorCountries","visitorDevices","recentVisits"];
+    targets.forEach(id => document.getElementById(id).textContent = "Loading…");
+    try {
+      const response = await fetch("/api/admin/analytics?days=" + encodeURIComponent(days), {credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Analytics could not load.");
+      const totals = data.totals || {};
+      const previous = data.previous || {};
+      document.getElementById("dailyChart").innerHTML = '<p class="sub">' + (totals.page_views || 0) + ' page views · ' + (totals.visitors || 0) + ' unique sessions</p>';
+      renderBars("dailyChart", data.daily || [], "day", "views");
+      renderBars("popularPages", data.popular || [], "page_path", "views");
+      renderBars("visitorCountries", data.countries || [], "country", "views");
+      renderBars("visitorDevices", data.devices || [], "device", "views");
+      const recent = data.recent || [];
+      document.getElementById("recentVisits").innerHTML = recent.length ? '<table class="recent-table"><thead><tr><th>Page</th><th>Country</th><th>Device / browser</th><th>Referrer</th><th>Time (PKT)</th></tr></thead><tbody>' + recent.map(item => {
+        const time = item.created_at ? new Date(String(item.created_at).replace(" ","T") + "Z").toLocaleString("en-PK",{timeZone:"Asia/Karachi"}) : "—";
+        return '<tr><td>' + esc(item.page_path) + '<br><span class="sub">' + esc(item.page_title) + '</span></td><td>' + esc(item.country) + '</td><td>' + esc(item.device) + ' / ' + esc(item.browser) + '</td><td>' + esc(item.referrer) + '</td><td>' + esc(time) + '</td></tr>';
+      }).join("") + '</tbody></table>' : '<div class="empty">No page visits recorded yet.</div>';
+      notice.textContent = "Analytics updated. " + (totals.page_views || 0) + " page views in the last " + days + " days.";
+    } catch (error) {
+      targets.forEach(id => document.getElementById(id).textContent = error.message);
+    }
+  }
 
   async function loadTickets() {
     notice.textContent = "Loading secure ticket data…";
@@ -189,10 +238,13 @@
 
   document.getElementById("exportBtn").addEventListener("click", exportCsv);
   document.getElementById("refreshBtn").addEventListener("click", loadTickets);
+  document.getElementById("refreshAnalytics").addEventListener("click", loadAnalytics);
+  document.getElementById("analyticsDays").addEventListener("change", loadAnalytics);
   document.getElementById("searchBtn").addEventListener("click", loadTickets);
   searchInput.addEventListener("keydown", event => { if (event.key === "Enter") loadTickets(); });
   statusFilter.addEventListener("change", loadTickets);
   loadTickets();
+  loadAnalytics();
 })();
 </script>
 </body>
