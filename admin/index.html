@@ -268,14 +268,6 @@
     if (previous && tickets.some(t => t.ticket_number === previous)) select.value = previous;
     else if (selected && tickets.some(t => t.ticket_number === selected)) select.value = selected;
     else if (tickets.length) select.value = tickets[0].ticket_number;
-    updateInvoiceDescription();
-  }
-
-  function updateInvoiceDescription() {
-    const ticketNumber = document.getElementById("invoiceTicket").value;
-    const ticket = tickets.find(t => t.ticket_number === ticketNumber);
-    const description = document.getElementById("invoiceDescription");
-    if (ticket && !description.dataset.edited) description.value = "IT support services — " + ticket.subject;
   }
 
   function addInvoiceItem(description = "", amount = "") {
@@ -370,8 +362,13 @@
 
   document.getElementById("addInvoiceItem").addEventListener("click", () => addInvoiceItem());
   addInvoiceItem("IT support services", "");
-  document.getElementById("invoiceTicket").addEventListener("change", () => { document.getElementById("invoiceDescription").dataset.edited = ""; updateInvoiceDescription(); });
-  document.getElementById("invoiceDescription").addEventListener("input", event => { event.target.dataset.edited = "true"; });
+  document.getElementById("invoiceTicket").addEventListener("change", () => {
+    const ticket = tickets.find(t => t.ticket_number === document.getElementById("invoiceTicket").value);
+    const firstDescription = document.querySelector("#invoiceItems .invoice-item-description");
+    if (ticket && firstDescription && !firstDescription.value.trim()) {
+      firstDescription.value = "IT support services — " + ticket.subject;
+    }
+  });
   document.getElementById("printInvoice").addEventListener("click", printInvoice);
   document.getElementById("exportBtn").addEventListener("click", exportCsv);
   document.getElementById("refreshBtn").addEventListener("click", loadTickets);
