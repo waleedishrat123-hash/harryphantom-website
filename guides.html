@@ -7,7 +7,7 @@
 <title>IT Guides &amp; Tutorials | HarryPhantom</title>
 <meta name="description" content="Practical IT guides and tutorials from HarryPhantom covering Windows, macOS, Wi-Fi, networking, cybersecurity, email and cloud services.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://harryphantom.com/guides.html">
+<link rel="canonical" href="https://harryphantom.com/guides">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HarryPhantom">
 <meta property="og:title" content="IT Guides &amp; Tutorials | HarryPhantom">
@@ -29,7 +29,7 @@
 <a class="brand" href="/" aria-label="HarryPhantom home"><span class="brand-mark">H<span>P</span></span><span>HARRY<span class="brand-light">PHANTOM</span></span></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
 <nav class="nav" aria-label="Main navigation">
-<a href="/services.html">Services</a><a href="/help-center.html">Help Center</a><a href="/guides.html" aria-current="page">IT Guides</a><a href="/book-consultation.html">Book a consultation</a><a href="/remote-it-support.html">Remote IT Support</a><a href="/it-helpdesk.html">IT Helpdesk</a><a href="/packages.html">Packages</a><a class="nav-cta" href="/support.html">Get support <span>↗</span></a>
+<a href="/services"">Services</a><a href="/help-center"">Help Center</a><a href="/guides"" aria-current="page">IT Guides</a><a href="/book-consultation"">Book a consultation</a><a href="/remote-it-support"">Remote IT Support</a><a href="/it-helpdesk"">IT Helpdesk</a><a href="/packages"">Packages</a><a class="nav-cta" href="/support"">Get support <span>↗</span></a>
 </nav>
 </header>
 <main>
@@ -48,7 +48,7 @@
 </main>
 <footer class="footer">
 <div class="section-wrap footer-main"><a class="brand" href="/"><span class="brand-mark">H<span>P</span></span><span>HARRY<span class="brand-light">PHANTOM</span></span></a><p>Remote IT support and practical technology help, worldwide.</p><a href="#top" class="back-top">BACK TO TOP ↑</a></div>
-<div class="section-wrap footer-links"><a href="/services.html">IT Services</a><a href="/help-center.html">Help Center</a><a href="/guides.html">IT Guides</a><a href="/book-consultation.html">Book a consultation</a><a href="/support.html">Support Tickets</a><a href="/track.html">Track a Ticket</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div>
+<div class="section-wrap footer-links"><a href="/services"">IT Services</a><a href="/help-center"">Help Center</a><a href="/guides"">IT Guides</a><a href="/book-consultation"">Book a consultation</a><a href="/support"">Support Tickets</a><a href="/track"">Track a Ticket</a><a href="/contact"">Contact</a><a href="/privacy"">Privacy Policy</a></div>
 <div class="section-wrap footer-bottom"><span>© <span id="year"></span> HarryPhantom. All rights reserved.</span><span>REMOTE IT SUPPORT · WORLDWIDE</span><span>Built for a better-connected world.</span></div>
 </footer>
 <script>
@@ -70,7 +70,7 @@
     const response=await fetch("/api/guides?slug="+encodeURIComponent(slug));const data=await response.json();
     if(!response.ok||!data.success)throw new Error(data.error||"This guide could not be found.");
     const g=data.guide;document.title=g.title+" | HarryPhantom IT Guides";
-    article.innerHTML='<a class="guide-back" href="/guides.html">← All IT guides</a><p class="guide-tag" style="margin-top:24px">'+esc(g.category)+'</p><h1>'+esc(g.title)+'</h1><p class="article-excerpt">'+esc(g.excerpt)+'</p><p class="article-date">Updated '+esc(g.updated_at||"")+'</p><div class="article-body">'+g.content.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,"<br>")+'</p>').join("")+'</div><div class="guide-actions"><a href="/support.html">Need help with this? Submit a support ticket ↗</a><a href="/book-consultation.html">Book a consultation ↗</a></div>';
+    article.innerHTML='<a class="guide-back" href="/guides"">← All IT guides</a><p class="guide-tag" style="margin-top:24px">'+esc(g.category)+'</p><h1>'+esc(g.title)+'</h1><p class="article-excerpt">'+esc(g.excerpt)+'</p><p class="article-date">Updated '+esc(g.updated_at||"")+'</p><div class="article-body">'+g.content.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,"<br>")+'</p>').join("")+'</div><div class="guide-actions"><a href="/support"">Need help with this? Submit a support ticket ↗</a><a href="/book-consultation"">Book a consultation ↗</a></div>';
     return;
    }
    const response=await fetch("/api/guides");const data=await response.json();
@@ -78,7 +78,7 @@
    guides=data.guides||[];
    [...new Set(guides.map(g=>g.category))].sort().forEach(c=>{const option=document.createElement("option");option.value=c;option.textContent=c;category.appendChild(option);});
    renderList();search.addEventListener("input",renderList);category.addEventListener("change",renderList);
-  }catch(error){grid.innerHTML='<div class="guides-empty" style="grid-column:1/-1">'+esc(error.message)+'<br><br><a href="/support.html" style="color:#70caff">Contact support</a></div>';}
+  }catch(error){grid.innerHTML='<div class="guides-empty" style="grid-column:1/-1">'+esc(error.message)+'<br><br><a href="/support"" style="color:#70caff">Contact support</a></div>';}
  }
  init();
 })();
