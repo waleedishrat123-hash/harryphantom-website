@@ -176,9 +176,3 @@ export async function onRequestPatch({ request, env }) {
   }
 }
 
-export async function onRequest(context) {
-  if (!["GET", "PATCH"].includes(context.request.method)) {
-    return json({ success: false, error: "Method not allowed." }, 405);
-  }
-  return context.next();
-}
