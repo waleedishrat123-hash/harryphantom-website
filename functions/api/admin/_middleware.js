@@ -57,10 +57,10 @@ async function verifyAccessToken(request, env) {
   }
 
   const now = Math.floor(Date.now() / 1000);
-  if (typeof payload.exp !== "number" || payload.exp <= now - 60) {
+  if (typeof payload.exp !== "number" || payload.exp <= now) {
     throw new Error("Expired Access assertion.");
   }
-  if (typeof payload.nbf === "number" && payload.nbf > now + 60) {
+  if (typeof payload.nbf === "number" && payload.nbf > now) {
     throw new Error("Access assertion is not active yet.");
   }
 
@@ -83,7 +83,7 @@ async function verifyAccessToken(request, env) {
   const certs = await certsResponse.json();
   const jwk = certs.keys?.find((key) => key.kid === header.kid);
 
-  if (!jwk || jwk.kty !== "RSA" || (jwk.use && jwk.use !== "sig")) {
+  if (!jwk || jwk.kty !== "RSA" || (jwk.use && jwk.use !== "sig") || (jwk.alg && jwk.alg !== "RS256")) {
     throw new Error("Unrecognized Access signing key.");
   }
 
