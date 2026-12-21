@@ -1,58 +1,45 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://harryphantom.com/</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/services.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/remote-it-support.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/it-helpdesk.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/business-it-support.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/windows-mac-support.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/cloud-support.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/packages.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/about.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/contact.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/privacy.html</loc>
-  </url>
-
-  <url>
-    <loc>https://harryphantom.com/support.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-
+  <url><loc>https://harryphantom.com/</loc></url>
+  <url><loc>https://harryphantom.com/services.html</loc></url>
+  <url><loc>https://harryphantom.com/remote-it-support.html</loc></url>
+  <url><loc>https://harryphantom.com/it-helpdesk.html</loc></url>
+  <url><loc>https://harryphantom.com/business-it-support.html</loc></url>
+  <url><loc>https://harryphantom.com/windows-mac-support.html</loc></url>
+  <url><loc>https://harryphantom.com/cloud-support.html</loc></url>
+  <url><loc>https://harryphantom.com/packages.html</loc></url>
+  <url><loc>https://harryphantom.com/about.html</loc></url>
+  <url><loc>https://harryphantom.com/contact.html</loc></url>
+  <url><loc>https://harryphantom.com/privacy.html</loc></url>
+  <url><loc>https://harryphantom.com/support.html</loc></url>
   <url><loc>https://harryphantom.com/help-center.html</loc></url>
   <url><loc>https://harryphantom.com/guides.html</loc></url>
   <url><loc>https://harryphantom.com/book-consultation.html</loc></url>
+  <url><loc>https://harryphantom.com/guides/secure-your-windows-pc/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/protect-your-email-and-cloud-accounts/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/macos-update-and-backup-basics/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/fix-common-wifi-problems/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/speed-up-a-slow-windows-pc/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/troubleshoot-windows-update-errors/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/free-up-storage-safely-on-windows/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/create-a-windows-backup-plan/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/check-mac-storage-and-free-space/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/improve-mac-battery-life/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/secure-a-mac-with-filevault/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/fix-wifi-connected-no-internet/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/choose-a-safe-wifi-password/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/understand-dns-and-when-to-change-it/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/recognize-and-report-phishing-emails/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/set-up-multi-factor-authentication/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/what-to-do-after-a-ransomware-warning/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/review-account-sign-in-sessions/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/fix-email-not-sending-or-receiving/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/share-cloud-files-securely/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/troubleshoot-outlook-sync-problems/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/secure-microsoft-365-user-accounts/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/organize-google-drive-for-a-team/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/secure-google-workspace-admin-access/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/prepare-for-a-remote-it-support-session/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/create-a-basic-it-inventory/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harryphantom.com/guides/plan-safe-software-installations/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
