@@ -103,6 +103,29 @@
 </ol>
 <p>HarryPhantom is remote-first. Physical network work, hardware repair, vendor-side outages and some advanced tenant or compliance projects may require the platform provider, an onsite technician or a specialist. Availability and any recurring support arrangement are confirmed before work begins; 24/7 coverage is not automatically included.</p>
 
+<h2>Small-business setup checklist</h2>
+<p>Before configuring a new tenant or moving an existing team, make a short inventory. Record the business domain, user list, aliases, shared mailboxes or shared drives, devices, licensed applications, external integrations and any retention obligations. Identify the people who can approve changes and keep an independent recovery method for administrator accounts.</p>
+<ul>
+<li>Verify ownership of the domain and access to the DNS provider before changing mail records.</li>
+<li>Create named user accounts rather than sharing one login between employees.</li>
+<li>Give administrator roles only to people who need them, and use separate everyday and admin accounts where the platform supports it.</li>
+<li>Require MFA for administrators and, where practical, all staff. Prefer phishing-resistant methods when available.</li>
+<li>Review external file-sharing defaults and test access with a non-admin account.</li>
+<li>Document the onboarding and offboarding process so former staff do not retain access.</li>
+<li>Test email delivery, calendar sharing, file access and recovery before declaring setup complete.</li>
+</ul>
+<h2>Common problems and what they can indicate</h2>
+<ul>
+<li><strong>One user cannot sign in:</strong> check account status, the exact sign-in error, MFA method and recovery options. Avoid repeated password guesses that may trigger lockout.</li>
+<li><strong>Several users cannot sign in:</strong> check the provider's service status and whether a shared identity, network or conditional-access change is involved.</li>
+<li><strong>Email works in webmail but not Outlook:</strong> investigate the local Outlook profile, cached credentials, application updates and connectivity before changing tenant-wide mail settings.</li>
+<li><strong>Messages are not arriving for anyone:</strong> an authorized administrator may need to review domain MX records, mail routing, quarantine and provider-side delivery logs.</li>
+<li><strong>Shared files are unavailable:</strong> check whether the user is signed into the correct account, whether the file or shared drive still exists, and whether access was granted to the correct identity.</li>
+<li><strong>Unexpected forwarding or sharing appears:</strong> preserve relevant evidence, secure the affected account from a trusted device, review active sessions and administrator audit records, and follow the organization's incident process.</li>
+</ul>
+<p>These symptoms are starting points, not diagnoses. Provider interfaces and available controls vary by subscription and may change. Use current Microsoft and Google administrator documentation before applying tenant-wide settings.</p>
+<h2>Information to prepare before requesting support</h2>
+<p>A useful support request includes the platform, affected number of users, device and operating system, application or browser, exact error text, when the issue began, recent changes and the business impact. Include screenshots only after removing names, email contents, customer data, tokens and other confidential information. Never send passwords, MFA codes, recovery codes or private keys.</p>
 <h2>Frequently asked questions</h2>
 <h3>Can you help with both Microsoft 365 and Google Workspace?</h3>
 <p>Yes. We can discuss user, email, application, file-sharing and common configuration issues across both platforms. The scope depends on the problem and the customer's administrator permissions.</p>
