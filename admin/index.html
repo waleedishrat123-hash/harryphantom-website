@@ -302,6 +302,7 @@
       notice.textContent = data.reply_email_sent === true ? "Ticket saved and customer reply email sent." :
         data.reply_email_sent === false ? "Ticket saved, but the reply email could not be sent." : "Ticket saved.";
       await loadTickets();
+      await loadBookings();
     } catch (error) {
       notice.textContent = error.message;
       button.disabled = false;
