@@ -175,7 +175,7 @@
     const columns = ["ticket_number","customer_name","customer_email","subject","category","priority","status","message","admin_reply","created_at","updated_at"];
     const quote = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
     const csv = [columns.join(","), ...tickets.map(ticket => columns.map(key => quote(ticket[key])).join(","))].join("\r\n");
-    const blob = new Blob(["\\uFEFF", csv], {type:"text/csv;charset=utf-8"});
+    const blob = new Blob(["\uFEFF", csv], {type:"text/csv;charset=utf-8"});
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
