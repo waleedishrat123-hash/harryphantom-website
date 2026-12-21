@@ -60,7 +60,7 @@
  function renderList(){
   const q=search.value.trim().toLowerCase(),cat=category.value;
   const rows=guides.filter(g=>(!cat||g.category===cat)&&(!q||(g.title+" "+g.excerpt+" "+g.category).toLowerCase().includes(q)));
-  grid.innerHTML=rows.length?rows.map(g=>'<article class="guide-card"><span class="guide-tag">'+esc(g.category)+'</span><h2>'+esc(g.title)+'</h2><p>'+esc(g.excerpt)+'</p><a href="/guides.html?slug='+encodeURIComponent(g.slug)+'">Read guide ↗</a></article>').join(""):'<div class="guides-empty" style="grid-column:1/-1">No guides match your search. Try another keyword or category.</div>';
+  grid.innerHTML=rows.length?rows.map(g=>'<article class="guide-card"><span class="guide-tag">'+esc(g.category)+'</span><h2>'+esc(g.title)+'</h2><p>'+esc(g.excerpt)+'</p><a href="/guides/'+encodeURIComponent(g.slug)+'/">Read guide ↗</a></article>').join(""):'<div class="guides-empty" style="grid-column:1/-1">No guides match your search. Try another keyword or category.</div>';
  }
  async function init(){
   const slug=new URLSearchParams(location.search).get("slug");
