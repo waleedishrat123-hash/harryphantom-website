@@ -1,6 +1,7 @@
 const ADMIN_EMAIL = "waleedishrat123@gmail.com";
 const SENDER_EMAIL = "HarryPhantom Support <support@mail.harryphantom.com>";
 const ALLOWED_STATUSES = ["open", "in_progress", "resolved", "closed"];
+const ALLOWED_PRIORITIES = ["low", "normal", "high", "urgent"];
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -101,6 +102,10 @@ export async function onRequestGet({ request, env }) {
       `SELECT COUNT(*) AS total FROM tickets ${clause}`
     ).bind(...values).first();
 
+    const summary = await env.DB.prepare(
+      "SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open, SUM(CASE WHEN status = 'in_progress' THEN 1 ELSE 0 END) AS in_progress, SUM(CASE WHEN status IN ('resolved', 'closed') THEN 1 ELSE 0 END) AS completed, SUM(CASE WHEN priority = 'urgent' THEN 1 ELSE 0 END) AS urgent FROM tickets"
+    ).first();
+
     const rows = await env.DB.prepare(
       `SELECT id, ticket_number, customer_name, customer_email, subject, category, priority, message, status, admin_reply, created_at, updated_at
        FROM tickets ${clause}
@@ -112,6 +117,7 @@ export async function onRequestGet({ request, env }) {
       success: true,
       tickets: rows.results || [],
       total: countRow?.total || 0,
+      summary: { total: summary?.total || 0, open: summary?.open || 0, in_progress: summary?.in_progress || 0, completed: summary?.completed || 0, urgent: summary?.urgent || 0 },
       limit,
       offset,
     });
@@ -138,6 +144,7 @@ export async function onRequestPatch({ request, env }) {
   const ticketNumber = typeof data.ticket_number === "string" ? data.ticket_number.trim() : "";
   const status = typeof data.status === "string" ? data.status.trim() : "";
   const reply = typeof data.admin_reply === "string" ? data.admin_reply.trim() : "";
+  const priority = data.priority === undefined ? null : (typeof data.priority === "string" ? data.priority.trim() : "");
 
   if (!ticketNumber || ticketNumber.length > 64) {
     return json({ success: false, error: "A valid ticket number is required." }, 400);
@@ -145,20 +152,23 @@ export async function onRequestPatch({ request, env }) {
   if (!ALLOWED_STATUSES.includes(status)) {
     return json({ success: false, error: "Invalid ticket status." }, 400);
   }
+  if (priority !== null && !ALLOWED_PRIORITIES.includes(priority)) {
+    return json({ success: false, error: "Invalid ticket priority." }, 400);
+  }
   if (reply.length > 5000) {
     return json({ success: false, error: "Reply must be 5,000 characters or fewer." }, 400);
   }
 
   try {
     const ticket = await env.DB.prepare(
-      "SELECT ticket_number, customer_name, customer_email, subject FROM tickets WHERE ticket_number = ?"
+      "SELECT ticket_number, customer_name, customer_email, subject, priority FROM tickets WHERE ticket_number = ?"
     ).bind(ticketNumber).first();
 
     if (!ticket) return json({ success: false, error: "Ticket not found." }, 404);
 
     await env.DB.prepare(
-      "UPDATE tickets SET status = ?, admin_reply = ?, updated_at = CURRENT_TIMESTAMP WHERE ticket_number = ?"
-    ).bind(status, reply || null, ticketNumber).run();
+      "UPDATE tickets SET status = ?, priority = ?, admin_reply = ?, updated_at = CURRENT_TIMESTAMP WHERE ticket_number = ?"
+    ).bind(status, priority || ticket.priority || "normal", reply || null, ticketNumber).run();
 
     let emailSent = null;
     if (reply) emailSent = await sendReplyEmail(env, ticket, reply);
@@ -167,6 +177,7 @@ export async function onRequestPatch({ request, env }) {
       success: true,
       ticket_number: ticketNumber,
       status,
+      priority: priority || ticket.priority || "normal",
       reply_email_sent: emailSent,
       message: "Ticket updated.",
     });
