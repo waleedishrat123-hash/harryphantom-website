@@ -34,6 +34,11 @@
     <div class="stat"><small>In progress</small><strong id="progressCount">—</strong></div>
     <div class="stat"><small>Resolved / closed</small><strong id="doneCount">—</strong></div><div class="stat"><small>Urgent priority</small><strong id="urgentCount">—</strong></div>
   </section>
+  <section class="panel invoice-panel" aria-label="Consultation bookings">
+    <div class="analytics-head"><div><h2 style="padding:0;border:0">Consultation Bookings</h2><small class="sub">Requests submitted through the customer booking page. Manage each request in Ticket Details.</small></div><button id="refreshBookings" class="secondary" type="button">Refresh bookings</button></div>
+    <div class="analytics-kpis"><div class="analytics-kpi"><small>Total requests loaded</small><strong id="bookingCount">—</strong></div><div class="analytics-kpi"><small>Awaiting review</small><strong id="bookingOpen">—</strong></div><div class="analytics-kpi"><small>In progress</small><strong id="bookingProgress">—</strong></div></div>
+    <div class="recent-wrap" id="bookingList" style="padding:16px"><div class="empty">Loading consultation requests…</div></div>
+  </section>
   <section class="panel analytics" aria-label="Website analytics">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Website Analytics</h2><small class="sub">Anonymous traffic overview</small></div>
       <div class="actions"><select id="analyticsDays" aria-label="Analytics period" style="background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select><button id="refreshAnalytics" class="secondary" type="button">Refresh analytics</button></div>
@@ -160,6 +165,38 @@
       notice.textContent = "Analytics updated. " + (totals.page_views || 0) + " page views in the last " + days + " days.";
     } catch (error) {
       targets.forEach(id => document.getElementById(id).textContent = error.message);
+    }
+  }
+
+  async function loadBookings() {
+    const target = document.getElementById("bookingList");
+    target.innerHTML = '<div class="empty">Loading consultation requests…</div>';
+    try {
+      const response = await fetch("/api/admin/tickets?status=all&limit=100", {credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Bookings could not load.");
+      const bookings = (data.tickets || []).filter(t => String(t.subject || "").startsWith("Consultation Request - "));
+      document.getElementById("bookingCount").textContent = bookings.length;
+      document.getElementById("bookingOpen").textContent = bookings.filter(t => t.status === "open").length;
+      document.getElementById("bookingProgress").textContent = bookings.filter(t => t.status === "in_progress").length;
+      if (!bookings.length) {
+        target.innerHTML = '<div class="empty">No consultation requests found yet. New requests from the booking page will appear here.</div>';
+        return;
+      }
+      target.innerHTML = '<table class="recent-table" style="min-width:720px"><thead><tr><th>Customer</th><th>Consultation</th><th>Preferred date / time</th><th>Status</th><th>Received</th><th>Action</th></tr></thead><tbody>' +
+        bookings.map(t => {
+          const date = (t.message.match(/Preferred date:\s*([^\n]+)/i) || [,"—"])[1].trim();
+          const time = (t.message.match(/Preferred time:\s*([^\n]+)/i) || [,"—"])[1].trim();
+          return '<tr><td><strong>' + esc(t.customer_name) + '</strong><br><span class="sub">' + esc(t.customer_email) + '</span><br><span class="sub">' + esc(t.ticket_number) + '</span></td><td>' + esc(t.subject.replace("Consultation Request - ","")) + '</td><td>' + esc(date) + '<br>' + esc(time) + '</td><td><span class="pill">' + esc(t.status.replace("_"," ")) + '</span></td><td>' + esc(t.created_at || "—") + '</td><td><button type="button" class="secondary" data-manage-booking="' + esc(t.ticket_number) + '">Manage</button></td></tr>';
+        }).join("") + '</tbody></table>';
+      target.querySelectorAll("[data-manage-booking]").forEach(button => button.addEventListener("click", async () => {
+        searchInput.value = button.dataset.manageBooking;
+        statusFilter.value = "all";
+        await loadTickets();
+        document.getElementById("ticketDetail").scrollIntoView({behavior:"smooth",block:"start"});
+      }));
+    } catch(error) {
+      target.innerHTML = '<div class="empty">' + esc(error.message) + '</div>';
     }
   }
 
@@ -526,12 +563,14 @@
   document.getElementById("invoiceStatusFilter").addEventListener("change", loadInvoices);
   document.getElementById("exportBtn").addEventListener("click", exportCsv);
   document.getElementById("refreshBtn").addEventListener("click", loadTickets);
+  document.getElementById("refreshBookings").addEventListener("click", loadBookings);
   document.getElementById("refreshAnalytics").addEventListener("click", loadAnalytics);
   document.getElementById("analyticsDays").addEventListener("change", loadAnalytics);
   document.getElementById("searchBtn").addEventListener("click", loadTickets);
   searchInput.addEventListener("keydown", event => { if (event.key === "Enter") loadTickets(); });
   statusFilter.addEventListener("change", loadTickets);
   loadTickets();
+  loadBookings();
   loadAnalytics();
   loadInvoices();
   loadCustomers();
