@@ -81,9 +81,14 @@
       <label for="invoiceNotes" class="wide">Additional notes / terms
         <textarea id="invoiceNotes" maxlength="1000" placeholder="Thank you for your business. Please quote the invoice number when paying."></textarea>
       </label>
-      <div class="wide actions"><button id="printInvoice" type="button">Generate &amp; Print Invoice</button></div>
+      <div class="wide actions"><button id="saveInvoice" class="secondary" type="button">Save invoice to history</button><button id="printInvoice" type="button">Generate &amp; Print Invoice</button></div>
     </div>
-    <p class="invoice-help">Add multiple services, optional discount and tax, billing details and payment instructions. Totals are calculated automatically. In the print dialog, choose “Save as PDF”. Invoices are currently generated locally and are not stored in D1.</p>
+    <p class="invoice-help">Save invoices permanently to your D1 database, then track paid and unpaid records. Printing remains available separately.</p>
+  </section>
+  <section class="panel invoice-panel" aria-label="Invoice history">
+    <div class="analytics-head"><div><h2 style="padding:0;border:0">Invoice History &amp; Payments</h2><small class="sub">Saved invoices and outstanding balances.</small></div><div class="actions"><select id="invoiceStatusFilter" aria-label="Filter invoices" style="background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px"><option value="all">All invoices</option><option value="Unpaid">Unpaid</option><option value="Paid">Paid</option></select><button id="refreshInvoices" class="secondary" type="button">Refresh invoices</button></div></div>
+    <div class="analytics-kpis"><div class="analytics-kpi"><small>Total invoices</small><strong id="invoiceCount">0</strong></div><div class="analytics-kpi"><small>Paid total</small><strong id="invoicePaidTotal">—</strong></div><div class="analytics-kpi"><small>Unpaid total</small><strong id="invoiceUnpaidTotal">—</strong></div></div>
+    <div class="recent-wrap" style="padding:16px" id="invoiceHistory"><div class="empty">Loading invoices…</div></div>
   </section>
   <div class="toolbar">
     <input id="searchInput" type="search" placeholder="Search ticket, customer, email or subject…" aria-label="Search tickets">
@@ -340,6 +345,83 @@
     notice.textContent = "Invoice " + invoiceNumber + " generated. Total: " + money(total) + ". Use the print dialog to print or save as PDF.";
   }
 
+  function invoiceMoney(value,currency) {
+    try { return new Intl.NumberFormat("en-US",{style:"currency",currency}).format(Number(value)||0); }
+    catch { return (Number(value)||0).toFixed(2)+" "+currency; }
+  }
+
+  async function saveInvoice() {
+    const ticketNumber = document.getElementById("invoiceTicket").value;
+    const items = getInvoiceItems();
+    const payload = {
+      ticket_number: ticketNumber,
+      currency: document.getElementById("invoiceCurrency").value,
+      items,
+      discount: Number(document.getElementById("invoiceDiscount").value || 0),
+      tax_rate: Number(document.getElementById("invoiceTax").value || 0),
+      payment_status: document.getElementById("invoicePayment").value,
+      due_date: document.getElementById("invoiceDue").value,
+      customer_phone: document.getElementById("invoiceCustomerPhone").value.trim(),
+      billing_address: document.getElementById("invoiceCustomerAddress").value.trim(),
+      payment_method: document.getElementById("invoicePaymentMethod").value.trim(),
+      notes: document.getElementById("invoiceNotes").value.trim()
+    };
+    if (!ticketNumber) { notice.textContent = "Select a support ticket first."; return; }
+    if (!items.length || items.some(item => !item.description || !Number.isFinite(item.amount) || item.amount <= 0)) { notice.textContent = "Enter a description and valid positive amount for every line item."; return; }
+    const button = document.getElementById("saveInvoice");
+    button.disabled = true;
+    button.textContent = "Saving…";
+    try {
+      const response = await fetch("/api/admin/invoices", {
+        method:"POST", credentials:"same-origin",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Invoice could not be saved.");
+      notice.textContent = data.message + " " + data.invoice_number + " — " + invoiceMoney(data.total,data.currency);
+      await loadInvoices();
+    } catch(error) {
+      notice.textContent = error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = "Save invoice to history";
+    }
+  }
+
+  async function loadInvoices() {
+    const target = document.getElementById("invoiceHistory");
+    target.textContent = "Loading invoices…";
+    try {
+      const status = document.getElementById("invoiceStatusFilter").value;
+      const response = await fetch("/api/admin/invoices?status="+encodeURIComponent(status),{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Invoices could not load.");
+      const summary = data.summary || {};
+      document.getElementById("invoiceCount").textContent = summary.count || 0;
+      document.getElementById("invoicePaidTotal").textContent = invoiceMoney(summary.paid_total || 0,"USD") + " USD*";
+      document.getElementById("invoiceUnpaidTotal").textContent = invoiceMoney(summary.unpaid_total || 0,"USD") + " USD*";
+      const rows = data.invoices || [];
+      target.innerHTML = rows.length ? '<table class="recent-table"><thead><tr><th>Invoice</th><th>Customer / ticket</th><th>Total</th><th>Status</th><th>Due</th><th>Created</th><th>Action</th></tr></thead><tbody>' + rows.map(item => {
+        const created = item.created_at ? new Date(String(item.created_at).replace(" ","T")+"Z").toLocaleDateString("en-GB") : "—";
+        return '<tr><td><strong>'+esc(item.invoice_number)+'</strong></td><td>'+esc(item.customer_name)+'<br><span class="sub">'+esc(item.ticket_number)+'</span></td><td>'+esc(invoiceMoney(item.total,item.currency))+'</td><td>'+esc(item.payment_status)+'</td><td>'+esc(item.due_date || "—")+'</td><td>'+esc(created)+'</td><td>'+(item.payment_status==="Paid" ? '<button class="secondary invoice-status-btn" data-id="'+Number(item.id)+'" data-status="Unpaid" type="button">Mark unpaid</button>' : '<button class="secondary invoice-status-btn" data-id="'+Number(item.id)+'" data-status="Paid" type="button">Mark paid</button>')+'</td></tr>';
+      }).join("")+'</tbody></table><p class="invoice-help">*Paid/unpaid totals are shown in USD-equivalent labels only as a simple aggregate; invoices may use different currencies, so do not treat these combined totals as a converted balance.</p>' : '<div class="empty">No saved invoices yet. Create one above and select “Save invoice to history”.</div>';
+      target.querySelectorAll(".invoice-status-btn").forEach(button => button.addEventListener("click",async()=>{
+        button.disabled=true;
+        try {
+          const response=await fetch("/api/admin/invoices",{method:"PATCH",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({id:Number(button.dataset.id),payment_status:button.dataset.status})});
+          const result=await response.json();
+          if(!response.ok || !result.success) throw new Error(result.error || "Status update failed.");
+          notice.textContent=result.message;
+          await loadInvoices();
+        } catch(error) { notice.textContent=error.message; button.disabled=false; }
+      }));
+    } catch(error) {
+      target.innerHTML='<div class="empty">'+esc(error.message)+'</div>';
+      document.getElementById("invoiceCount").textContent="—";
+    }
+  }
+
   function exportCsv() {
     if (!tickets.length) {
       notice.textContent = "There are no loaded tickets to export.";
@@ -370,6 +452,9 @@
     }
   });
   document.getElementById("printInvoice").addEventListener("click", printInvoice);
+  document.getElementById("saveInvoice").addEventListener("click", saveInvoice);
+  document.getElementById("refreshInvoices").addEventListener("click", loadInvoices);
+  document.getElementById("invoiceStatusFilter").addEventListener("change", loadInvoices);
   document.getElementById("exportBtn").addEventListener("click", exportCsv);
   document.getElementById("refreshBtn").addEventListener("click", loadTickets);
   document.getElementById("refreshAnalytics").addEventListener("click", loadAnalytics);
@@ -379,6 +464,7 @@
   statusFilter.addEventListener("change", loadTickets);
   loadTickets();
   loadAnalytics();
+  loadInvoices();
 })();
 </script>
 </body>
