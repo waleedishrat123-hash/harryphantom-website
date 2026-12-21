@@ -115,7 +115,7 @@
    const result=await response.json();
    if(!response.ok||!result.success)throw new Error(result.error||"We could not submit your request.");
    feedback.className="booking-feedback success";
-   feedback.innerHTML="Your consultation request has been received. Your reference number is <strong>"+String(result.ticket_number||"").replace(/[&<>"]/g,"")+"</strong>. We will review your preferred time and contact you by email. <a href='/track.html' style='color:#a9f5d0;text-decoration:underline'>Track your request</a>.";
+   feedback.innerHTML="Your consultation request has been received. Your reference number is <strong>"+String(result.ticketNumber||"").replace(/[&<>"]/g,"")+"</strong>. We will review your preferred time and contact you by email. <a href='/track.html' style='color:#a9f5d0;text-decoration:underline'>Track your request</a>.";
    form.reset();
    date.min=localToday;
   }catch(error){
