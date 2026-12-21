@@ -111,6 +111,8 @@
   const statusFilter = document.getElementById("statusFilter");
   let tickets = [];
   let selected = null;
+  let savedInvoiceNumber = null;
+  let savedInvoiceSnapshot = null;
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -316,7 +318,20 @@
     const total = taxable + tax;
     const now = new Date();
     const dateText = now.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Karachi"});
-    const invoiceNumber = "HP-INV-" + now.toISOString().slice(0,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,7).toUpperCase();
+    const printSnapshot = JSON.stringify({
+      ticket_number: ticketNumber,
+      currency,
+      items,
+      discount,
+      tax_rate: taxRate,
+      payment_status: payment,
+      due_date: dueDate,
+      customer_phone: phone,
+      billing_address: address,
+      payment_method: paymentMethod,
+      notes
+    });
+    const invoiceNumber = savedInvoiceNumber && savedInvoiceSnapshot === printSnapshot ? savedInvoiceNumber : ("HP-INV-" + now.toISOString().slice(0,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,7).toUpperCase());
     const money = value => new Intl.NumberFormat("en-US",{style:"currency",currency}).format(value);
     const dueText = dueDate ? new Date(dueDate + "T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "On receipt";
     const safe = value => esc(value).replace(/\n/g,"<br>");
@@ -379,6 +394,8 @@
       });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || "Invoice could not be saved.");
+      savedInvoiceNumber = data.invoice_number;
+      savedInvoiceSnapshot = JSON.stringify(payload);
       notice.textContent = data.message + " " + data.invoice_number + " — " + invoiceMoney(data.total,data.currency);
       await loadInvoices();
     } catch(error) {
@@ -399,13 +416,18 @@
       if (!response.ok || !data.success) throw new Error(data.error || "Invoices could not load.");
       const summary = data.summary || {};
       document.getElementById("invoiceCount").textContent = summary.count || 0;
-      document.getElementById("invoicePaidTotal").textContent = invoiceMoney(summary.paid_total || 0,"USD") + " USD*";
-      document.getElementById("invoiceUnpaidTotal").textContent = invoiceMoney(summary.unpaid_total || 0,"USD") + " USD*";
+      const currencyGroups = summary.by_currency || [];
+      const formatGroups = status => {
+        const values = currencyGroups.filter(group => group.payment_status === status);
+        return values.length ? values.map(group => invoiceMoney(group.total,group.currency)).join(" · ") : "—";
+      };
+      document.getElementById("invoicePaidTotal").textContent = formatGroups("Paid");
+      document.getElementById("invoiceUnpaidTotal").textContent = formatGroups("Unpaid");
       const rows = data.invoices || [];
       target.innerHTML = rows.length ? '<table class="recent-table"><thead><tr><th>Invoice</th><th>Customer / ticket</th><th>Total</th><th>Status</th><th>Due</th><th>Created</th><th>Action</th></tr></thead><tbody>' + rows.map(item => {
         const created = item.created_at ? new Date(String(item.created_at).replace(" ","T")+"Z").toLocaleDateString("en-GB") : "—";
         return '<tr><td><strong>'+esc(item.invoice_number)+'</strong></td><td>'+esc(item.customer_name)+'<br><span class="sub">'+esc(item.ticket_number)+'</span></td><td>'+esc(invoiceMoney(item.total,item.currency))+'</td><td>'+esc(item.payment_status)+'</td><td>'+esc(item.due_date || "—")+'</td><td>'+esc(created)+'</td><td>'+(item.payment_status==="Paid" ? '<button class="secondary invoice-status-btn" data-id="'+Number(item.id)+'" data-status="Unpaid" type="button">Mark unpaid</button>' : '<button class="secondary invoice-status-btn" data-id="'+Number(item.id)+'" data-status="Paid" type="button">Mark paid</button>')+'</td></tr>';
-      }).join("")+'</tbody></table><p class="invoice-help">*Paid/unpaid totals are shown in USD-equivalent labels only as a simple aggregate; invoices may use different currencies, so do not treat these combined totals as a converted balance.</p>' : '<div class="empty">No saved invoices yet. Create one above and select “Save invoice to history”.</div>';
+      }).join("")+'</tbody></table>' : '<div class="empty">No saved invoices yet. Create one above and select “Save invoice to history”.</div>';
       target.querySelectorAll(".invoice-status-btn").forEach(button => button.addEventListener("click",async()=>{
         button.disabled=true;
         try {
