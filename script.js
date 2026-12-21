@@ -1,5 +1,5 @@
 // HarryPhantom site configuration
-const SITE_CONFIG = { email: "waleedishrat123@gmail.com", whatsappNumber: "923024990090" };
+const SITE_CONFIG = { email: "waleedishrat123@gmail.com", whatsappNumber: "923024890090" };
 const year = document.getElementById("year"); if (year) year.textContent = new Date().getFullYear();
 const menuButton = document.querySelector(".menu-toggle"); const navEl = document.querySelector(".nav");
 if (menuButton && navEl) { menuButton.addEventListener("click", () => { const open = navEl.classList.toggle("open"); menuButton.setAttribute("aria-expanded", String(open)); }); navEl.querySelectorAll("a").forEach(link => link.addEventListener("click", () => { navEl.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); })); }
