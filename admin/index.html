@@ -20,7 +20,7 @@
     .ticket-list{max-height:680px;overflow:auto}.ticket{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:15px 18px}.ticket:hover,.ticket.active{background:#162943}.ticket strong{display:block}.ticket small{color:var(--muted)}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
     .detail{padding:18px}.detail h3{margin:0 0 5px}.detail p{white-space:pre-wrap;overflow-wrap:anywhere}.detail label{display:block;color:var(--muted);font-size:13px;margin:15px 0 6px}.detail select,.detail textarea{width:100%;padding:10px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.detail textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.empty{padding:25px;color:var(--muted)}#notice{margin:15px 0;color:var(--cyan);min-height:22px}.pill{display:inline-block;padding:2px 8px;border-radius:20px;background:#1c3555;color:#b8d9ff;font-size:11px}
     .invoice-panel{margin:22px 0}.invoice-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:18px}.invoice-item-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(110px,1fr) auto;gap:8px;margin:9px 0}.invoice-item-row input{min-width:0;padding:10px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:8px}.invoice-item-row button{padding:7px 10px;background:#542b39}.invoice-totals{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:9px;color:var(--muted)}.invoice-totals strong{color:var(--text)}.invoice-form label{display:block;color:var(--muted);font-size:13px}.invoice-form input,.invoice-form select,.invoice-form textarea{display:block;width:100%;margin-top:6px;padding:11px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.invoice-form textarea{min-height:75px;resize:vertical}.invoice-form .wide{grid-column:1/-1}.invoice-help{padding:0 18px 16px;color:var(--muted);font-size:12px}
-    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.analytics-grid{grid-template-columns:1fr}.analytics-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:1fr}.ticket-list{max-height:420px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
+    .crm-panel{margin:22px 0}.crm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:14px;padding:16px}.crm-list{max-height:430px;overflow:auto}.crm-search{display:flex;gap:8px;padding:14px 16px}.crm-search input,.crm-fields input,.crm-fields textarea{background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.crm-search input{flex:1;min-width:0}.crm-customer{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:13px}.crm-customer:hover,.crm-customer.active{background:#162943}.crm-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crm-fields label{font-size:12px;color:var(--muted)}.crm-fields .wide{grid-column:1/-1}.crm-fields textarea{min-height:90px;resize:vertical}.crm-history{margin-top:16px}.crm-history h3{font-size:14px}.crm-history .recent-table{min-width:500px}@media(max-width:800px){.crm-grid{grid-template-columns:1fr}}\n    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.analytics-grid{grid-template-columns:1fr}.analytics-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:1fr}.ticket-list{max-height:420px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
   </style>
 </head>
 <body>
@@ -89,6 +89,12 @@
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Invoice History &amp; Payments</h2><small class="sub">Saved invoices and outstanding balances.</small></div><div class="actions"><select id="invoiceStatusFilter" aria-label="Filter invoices" style="background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px"><option value="all">All invoices</option><option value="Unpaid">Unpaid</option><option value="Paid">Paid</option></select><button id="refreshInvoices" class="secondary" type="button">Refresh invoices</button></div></div>
     <div class="analytics-kpis"><div class="analytics-kpi"><small>Total invoices</small><strong id="invoiceCount">0</strong></div><div class="analytics-kpi"><small>Paid total</small><strong id="invoicePaidTotal">—</strong></div><div class="analytics-kpi"><small>Unpaid total</small><strong id="invoiceUnpaidTotal">—</strong></div></div>
     <div class="recent-wrap" style="padding:16px" id="invoiceHistory"><div class="empty">Loading invoices…</div></div>
+  </section>
+  <section class="panel crm-panel" aria-label="Customer management">
+    <div class="analytics-head"><div><h2 style="padding:0;border:0">Customer Management (CRM)</h2><small class="sub">Customer profiles are built from your support tickets and invoices.</small></div><button id="refreshCustomers" class="secondary" type="button">Refresh customers</button></div>
+    <div class="crm-search"><input id="customerSearch" type="search" placeholder="Search customer name or email…" aria-label="Search customers"><button id="searchCustomers" type="button">Search</button></div>
+    <div class="crm-grid"><div class="analytics-box"><h3>Customer directory</h3><div class="crm-list" id="customerList"><div class="empty">Loading customers…</div></div></div>
+    <div class="analytics-box"><h3>Customer profile</h3><div id="customerDetail" class="empty">Select a customer to view their profile, tickets and invoices.</div></div></div>
   </section>
   <div class="toolbar">
     <input id="searchInput" type="search" placeholder="Search ticket, customer, email or subject…" aria-label="Search tickets">
@@ -444,6 +450,44 @@
     }
   }
 
+  let customers = [];
+  let selectedCustomerEmail = null;
+  async function loadCustomers(){
+    const target=document.getElementById("customerList");target.innerHTML='<div class="empty">Loading customers…</div>';
+    try{
+      const q=document.getElementById("customerSearch").value.trim();
+      const response=await fetch("/api/admin/customers?q="+encodeURIComponent(q),{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Customers could not load.");
+      customers=data.customers||[];
+      target.innerHTML=customers.length?customers.map(x=>'<button type="button" class="crm-customer '+(selectedCustomerEmail===x.customer_email?"active":"")+'" data-customer="'+esc(x.customer_email)+'"><strong>'+esc(x.customer_name)+'</strong><br><small>'+esc(x.customer_email)+'</small><div class="meta"><span>'+Number(x.ticket_count||0)+' ticket(s)</span><span>'+Number(x.invoice_count||0)+' invoice(s)</span></div></button>').join(""):'<div class="empty">No customers yet. Records appear when a support ticket or invoice exists.</div>';
+      target.querySelectorAll("[data-customer]").forEach(b=>b.addEventListener("click",()=>loadCustomerDetail(b.dataset.customer)));
+      if(selectedCustomerEmail&&customers.some(x=>x.customer_email.toLowerCase()===selectedCustomerEmail.toLowerCase()))await loadCustomerDetail(selectedCustomerEmail);
+      else if(customers.length)await loadCustomerDetail(customers[0].customer_email);
+      else document.getElementById("customerDetail").innerHTML='<div class="empty">No customer selected.</div>';
+    }catch(e){target.innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
+  }
+  async function loadCustomerDetail(email){
+    selectedCustomerEmail=email;const target=document.getElementById("customerDetail");target.innerHTML='<div class="empty">Loading profile…</div>';
+    try{
+      const response=await fetch("/api/admin/customers?email="+encodeURIComponent(email),{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Profile could not load.");
+      const x=data.customer,t=data.tickets||[],v=data.invoices||[];
+      target.innerHTML='<div class="crm-fields"><label>Name<input id="crmName" maxlength="120" value="'+esc(x.customer_name)+'"></label><label>Email<input value="'+esc(x.customer_email)+'" readonly></label><label>Phone<input id="crmPhone" maxlength="40" value="'+esc(x.customer_phone)+'"></label><label>Billing address<input id="crmAddress" maxlength="250" value="'+esc(x.billing_address)+'"></label><label class="wide">Internal notes<textarea id="crmNotes" maxlength="3000" placeholder="Private notes…">'+esc(x.notes)+'</textarea></label><div class="wide actions"><button id="saveCustomer" type="button">Save customer profile</button></div></div>'+
+      '<div class="crm-history"><h3>Support tickets ('+t.length+')</h3>'+(t.length?'<div class="recent-wrap"><table class="recent-table"><thead><tr><th>Ticket</th><th>Subject</th><th>Status</th><th>Priority</th></tr></thead><tbody>'+t.map(a=>'<tr><td>'+esc(a.ticket_number)+'</td><td>'+esc(a.subject)+'</td><td>'+esc(a.status)+'</td><td>'+esc(a.priority)+'</td></tr>').join("")+'</tbody></table></div>':'<p class="sub">No tickets.</p>')+
+      '<h3>Invoices ('+v.length+')</h3>'+(v.length?'<div class="recent-wrap"><table class="recent-table"><thead><tr><th>Invoice</th><th>Ticket</th><th>Total</th><th>Status</th></tr></thead><tbody>'+v.map(a=>'<tr><td>'+esc(a.invoice_number)+'</td><td>'+esc(a.ticket_number)+'</td><td>'+esc(invoiceMoney(a.total,a.currency))+'</td><td>'+esc(a.payment_status)+'</td></tr>').join("")+'</tbody></table></div>':'<p class="sub">No invoices.</p>')+'</div>';
+      document.querySelectorAll(".crm-customer").forEach(b=>b.classList.toggle("active",b.dataset.customer.toLowerCase()===email.toLowerCase()));
+      document.getElementById("saveCustomer").addEventListener("click",saveCustomerProfile);
+    }catch(e){target.innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
+  }
+  async function saveCustomerProfile(){
+    const b=document.getElementById("saveCustomer");b.disabled=true;b.textContent="Saving…";
+    try{
+      const response=await fetch("/api/admin/customers",{method:"PATCH",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({customer_email:selectedCustomerEmail,customer_name:document.getElementById("crmName").value,customer_phone:document.getElementById("crmPhone").value,billing_address:document.getElementById("crmAddress").value,notes:document.getElementById("crmNotes").value})});
+      const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Profile could not be saved.");
+      notice.textContent=data.message;await loadCustomers();
+    }catch(e){notice.textContent=e.message;b.disabled=false;b.textContent="Save customer profile";}
+  }
+
   function exportCsv() {
     if (!tickets.length) {
       notice.textContent = "There are no loaded tickets to export.";
@@ -464,7 +508,7 @@
     notice.textContent = "CSV export created for " + tickets.length + " currently loaded ticket(s).";
   }
 
-  document.getElementById("addInvoiceItem").addEventListener("click", () => addInvoiceItem());
+  document.getElementById("refreshCustomers").addEventListener("click",loadCustomers);\n  document.getElementById("searchCustomers").addEventListener("click",loadCustomers);\n  document.getElementById("customerSearch").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomers();});\n  document.getElementById("addInvoiceItem").addEventListener("click", () => addInvoiceItem());
   addInvoiceItem("IT support services", "");
   document.getElementById("invoiceTicket").addEventListener("change", () => {
     const ticket = tickets.find(t => t.ticket_number === document.getElementById("invoiceTicket").value);
