@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070b14">
+  <title>Admin Dashboard | HarryPhantom</title>
+  <style>
+    :root{color-scheme:dark;--bg:#070b14;--panel:#101827;--line:#26364e;--muted:#9fb0ca;--text:#edf4ff;--blue:#2584ff;--cyan:#42d7ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#102342 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(20px,calc((100% - 1200px)/2));border-bottom:1px solid var(--line);background:#080e19dd}
+    .brand{font-weight:800;letter-spacing:.4px}.brand span{color:var(--cyan)}header small{color:var(--muted)}
+    main{max-width:1200px;margin:34px auto;padding:0 20px 60px}.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+    h1{font-size:clamp(26px,4vw,36px);margin:0 0 5px}.sub{color:var(--muted);margin:0}
+    button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 15px;background:linear-gradient(100deg,var(--blue),#1764d5);color:white;font-weight:700;cursor:pointer}button.secondary{background:#1b2b42;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:25px 0}.stat,.panel{background:linear-gradient(145deg,#111d30,#0c1422);border:1px solid var(--line);border-radius:14px}.stat{padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.toolbar input{flex:1;min-width:220px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px}.panel{overflow:hidden}.panel h2{font-size:17px;margin:0;padding:16px 18px;border-bottom:1px solid var(--line)}
+    .ticket-list{max-height:680px;overflow:auto}.ticket{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:15px 18px}.ticket:hover,.ticket.active{background:#162943}.ticket strong{display:block}.ticket small{color:var(--muted)}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
+    .detail{padding:18px}.detail h3{margin:0 0 5px}.detail p{white-space:pre-wrap;overflow-wrap:anywhere}.detail label{display:block;color:var(--muted);font-size:13px;margin:15px 0 6px}.detail select,.detail textarea{width:100%;padding:10px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.detail textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.empty{padding:25px;color:var(--muted)}#notice{margin:15px 0;color:var(--cyan);min-height:22px}.pill{display:inline-block;padding:2px 8px;border-radius:20px;background:#1c3555;color:#b8d9ff;font-size:11px}
+    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.ticket-list{max-height:420px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
+  </style>
+</head>
+<body>
+<header><div class="brand">Harry<span>Phantom</span> <small> / ADMIN</small></div><small>Private support workspace</small></header>
+<main>
+  <div class="top"><div><h1>Support Dashboard</h1><p class="sub">Manage customer tickets and support replies.</p></div><button id="refreshBtn" type="button">Refresh tickets</button></div>
+  <div id="notice" role="status" aria-live="polite">Checking secure admin session…</div>
+  <section class="stats" aria-label="Ticket statistics">
+    <div class="stat"><small>Total loaded</small><strong id="totalCount">—</strong></div>
+    <div class="stat"><small>Open</small><strong id="openCount">—</strong></div>
+    <div class="stat"><small>In progress</small><strong id="progressCount">—</strong></div>
+    <div class="stat"><small>Resolved / closed</small><strong id="doneCount">—</strong></div>
+  </section>
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Search ticket, customer, email or subject…" aria-label="Search tickets">
+    <select id="statusFilter" aria-label="Filter by status">
+      <option value="all">All statuses</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option>
+    </select>
+    <button id="searchBtn" type="button">Search</button>
+  </div>
+  <div class="layout">
+    <section class="panel"><h2>Support tickets</h2><div class="ticket-list" id="ticketList"><div class="empty">Loading tickets…</div></div></section>
+    <section class="panel"><h2>Ticket details</h2><div class="detail" id="ticketDetail"><div class="empty">Select a ticket to view its details.</div></div></section>
+  </div>
+</main>
+<script>
+(() => {
+  const list = document.getElementById("ticketList");
+  const detail = document.getElementById("ticketDetail");
+  const notice = document.getElementById("notice");
+  const searchInput = document.getElementById("searchInput");
+  const statusFilter = document.getElementById("statusFilter");
+  let tickets = [];
+  let selected = null;
+
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+
+  async function loadTickets() {
+    notice.textContent = "Loading secure ticket data…";
+    list.innerHTML = '<div class="empty">Loading tickets…</div>';
+    try {
+      const params = new URLSearchParams({status:statusFilter.value,q:searchInput.value.trim(),limit:"100"});
+      const response = await fetch("/api/admin/tickets?" + params.toString(), {
+        credentials:"same-origin",
+        headers:{"Accept":"application/json"}
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Could not load tickets.");
+      tickets = data.tickets || [];
+      document.getElementById("totalCount").textContent = data.total ?? tickets.length;
+      document.getElementById("openCount").textContent = tickets.filter(t => t.status === "open").length;
+      document.getElementById("progressCount").textContent = tickets.filter(t => t.status === "in_progress").length;
+      document.getElementById("doneCount").textContent = tickets.filter(t => ["resolved","closed"].includes(t.status)).length;
+      renderList();
+      notice.textContent = "Secure connection active. " + tickets.length + " ticket(s) loaded.";
+    } catch (error) {
+      tickets = [];
+      list.innerHTML = '<div class="empty">' + esc(error.message) + '</div>';
+      notice.textContent = "Unable to load tickets. Check your Cloudflare Access session.";
+    }
+  }
+
+  function renderList() {
+    if (!tickets.length) {
+      list.innerHTML = '<div class="empty">No tickets found for this filter.</div>';
+      detail.innerHTML = '<div class="empty">Select a ticket to view its details.</div>';
+      selected = null;
+      return;
+    }
+    list.innerHTML = tickets.map(t => `
+      <button type="button" class="ticket ${selected === t.ticket_number ? "active" : ""}" data-ticket="${esc(t.ticket_number)}">
+        <strong>${esc(t.subject)}</strong>
+        <small>${esc(t.ticket_number)} · ${esc(t.customer_name)}</small>
+        <div class="meta"><span class="pill">${esc(t.status.replace("_"," "))}</span><span>${esc(t.priority)} priority</span><span>${esc(t.category)}</span></div>
+      </button>
+    `).join("");
+    list.querySelectorAll("[data-ticket]").forEach(button => {
+      button.addEventListener("click", () => showTicket(button.dataset.ticket));
+    });
+    if (selected && tickets.some(t => t.ticket_number === selected)) showTicket(selected);
+    else showTicket(tickets[0].ticket_number);
+  }
+
+  function showTicket(ticketNumber) {
+    const t = tickets.find(item => item.ticket_number === ticketNumber);
+    if (!t) return;
+    selected = ticketNumber;
+    list.querySelectorAll("[data-ticket]").forEach(button => button.classList.toggle("active", button.dataset.ticket === ticketNumber));
+    detail.innerHTML = `
+      <h3>${esc(t.subject)}</h3>
+      <p class="sub">${esc(t.ticket_number)} · ${esc(t.created_at)}</p>
+      <p><strong>${esc(t.customer_name)}</strong><br><a href="mailto:${esc(t.customer_email)}" style="color:#70cfff">${esc(t.customer_email)}</a></p>
+      <p><span class="pill">${esc(t.category)}</span> <span class="pill">${esc(t.priority)} priority</span></p>
+      <label>Customer message</label><p>${esc(t.message)}</p>
+      <label for="ticketStatus">Status</label>
+      <select id="ticketStatus">
+        <option value="open" ${t.status==="open"?"selected":""}>Open</option>
+        <option value="in_progress" ${t.status==="in_progress"?"selected":""}>In progress</option>
+        <option value="resolved" ${t.status==="resolved"?"selected":""}>Resolved</option>
+        <option value="closed" ${t.status==="closed"?"selected":""}>Closed</option>
+      </select>
+      <label for="adminReply">Reply to customer (optional)</label>
+      <textarea id="adminReply" maxlength="5000" placeholder="Write a response. Saving a non-empty reply will email the customer.">${esc(t.admin_reply || "")}</textarea>
+      <div class="actions"><button id="saveTicket" type="button">Save changes</button><button id="reloadTicket" class="secondary" type="button">Cancel / reload</button></div>
+      <p class="sub">Updated: ${esc(t.updated_at || "—")}</p>
+    `;
+    document.getElementById("saveTicket").addEventListener("click", saveTicket);
+    document.getElementById("reloadTicket").addEventListener("click", () => showTicket(ticketNumber));
+  }
+
+  async function saveTicket() {
+    const button = document.getElementById("saveTicket");
+    const status = document.getElementById("ticketStatus").value;
+    const reply = document.getElementById("adminReply").value.trim();
+    button.disabled = true;
+    button.textContent = "Saving…";
+    try {
+      const response = await fetch("/api/admin/tickets", {
+        method:"PATCH",
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify({ticket_number:selected,status,admin_reply:reply})
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Update failed.");
+      notice.textContent = data.reply_email_sent === true ? "Ticket saved and customer reply email sent." :
+        data.reply_email_sent === false ? "Ticket saved, but the reply email could not be sent." : "Ticket saved.";
+      await loadTickets();
+    } catch (error) {
+      notice.textContent = error.message;
+      button.disabled = false;
+      button.textContent = "Save changes";
+    }
+  }
+
+  document.getElementById("refreshBtn").addEventListener("click", loadTickets);
+  document.getElementById("searchBtn").addEventListener("click", loadTickets);
+  searchInput.addEventListener("keydown", event => { if (event.key === "Enter") loadTickets(); });
+  statusFilter.addEventListener("change", loadTickets);
+  loadTickets();
+})();
+</script>
+</body>
+</html>
