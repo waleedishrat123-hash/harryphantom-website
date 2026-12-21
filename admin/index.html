@@ -14,7 +14,7 @@
     main{max-width:1200px;margin:34px auto;padding:0 20px 60px}.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
     h1{font-size:clamp(26px,4vw,36px);margin:0 0 5px}.sub{color:var(--muted);margin:0}
     button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 15px;background:linear-gradient(100deg,var(--blue),#1764d5);color:white;font-weight:700;cursor:pointer}button.secondary{background:#1b2b42;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
-    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:25px 0}.stat,.panel{background:linear-gradient(145deg,#111d30,#0c1422);border:1px solid var(--line);border-radius:14px}.stat{padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}
+    .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:25px 0}.stat,.panel{background:linear-gradient(145deg,#111d30,#0c1422);border:1px solid var(--line);border-radius:14px}.stat{padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}
     .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.toolbar input{flex:1;min-width:220px}
     .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px}.panel{overflow:hidden}.panel h2{font-size:17px;margin:0;padding:16px 18px;border-bottom:1px solid var(--line)}
     .ticket-list{max-height:680px;overflow:auto}.ticket{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:15px 18px}.ticket:hover,.ticket.active{background:#162943}.ticket strong{display:block}.ticket small{color:var(--muted)}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
@@ -25,13 +25,13 @@
 <body>
 <header><div class="brand">Harry<span>Phantom</span> <small> / ADMIN</small></div><small>Private support workspace</small></header>
 <main>
-  <div class="top"><div><h1>Support Dashboard</h1><p class="sub">Manage customer tickets and support replies.</p></div><button id="refreshBtn" type="button">Refresh tickets</button></div>
+  <div class="top"><div><h1>Support Dashboard</h1><p class="sub">Manage customer tickets, priorities and customer replies.</p></div><div class="actions"><button id="exportBtn" class="secondary" type="button">Export CSV</button><button id="refreshBtn" type="button">Refresh tickets</button></div></div>
   <div id="notice" role="status" aria-live="polite">Checking secure admin session…</div>
   <section class="stats" aria-label="Ticket statistics">
     <div class="stat"><small>Total loaded</small><strong id="totalCount">—</strong></div>
     <div class="stat"><small>Open</small><strong id="openCount">—</strong></div>
     <div class="stat"><small>In progress</small><strong id="progressCount">—</strong></div>
-    <div class="stat"><small>Resolved / closed</small><strong id="doneCount">—</strong></div>
+    <div class="stat"><small>Resolved / closed</small><strong id="doneCount">—</strong></div><div class="stat"><small>Urgent priority</small><strong id="urgentCount">—</strong></div>
   </section>
   <div class="toolbar">
     <input id="searchInput" type="search" placeholder="Search ticket, customer, email or subject…" aria-label="Search tickets">
@@ -71,10 +71,12 @@
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || "Could not load tickets.");
       tickets = data.tickets || [];
-      document.getElementById("totalCount").textContent = data.total ?? tickets.length;
-      document.getElementById("openCount").textContent = tickets.filter(t => t.status === "open").length;
-      document.getElementById("progressCount").textContent = tickets.filter(t => t.status === "in_progress").length;
-      document.getElementById("doneCount").textContent = tickets.filter(t => ["resolved","closed"].includes(t.status)).length;
+      const summary = data.summary || {};
+      document.getElementById("totalCount").textContent = summary.total ?? data.total ?? tickets.length;
+      document.getElementById("openCount").textContent = summary.open ?? tickets.filter(t => t.status === "open").length;
+      document.getElementById("progressCount").textContent = summary.in_progress ?? tickets.filter(t => t.status === "in_progress").length;
+      document.getElementById("doneCount").textContent = summary.completed ?? tickets.filter(t => ["resolved","closed"].includes(t.status)).length;
+      document.getElementById("urgentCount").textContent = summary.urgent ?? tickets.filter(t => t.priority === "urgent").length;
       renderList();
       notice.textContent = "Secure connection active. " + tickets.length + " ticket(s) loaded.";
     } catch (error) {
@@ -116,6 +118,13 @@
       <p><strong>${esc(t.customer_name)}</strong><br><a href="mailto:${esc(t.customer_email)}" style="color:#70cfff">${esc(t.customer_email)}</a></p>
       <p><span class="pill">${esc(t.category)}</span> <span class="pill">${esc(t.priority)} priority</span></p>
       <label>Customer message</label><p>${esc(t.message)}</p>
+      <label for="ticketPriority">Priority</label>
+      <select id="ticketPriority">
+        <option value="low" ${t.priority==="low"?"selected":""}>Low</option>
+        <option value="normal" ${t.priority==="normal"?"selected":""}>Normal</option>
+        <option value="high" ${t.priority==="high"?"selected":""}>High</option>
+        <option value="urgent" ${t.priority==="urgent"?"selected":""}>Urgent</option>
+      </select>
       <label for="ticketStatus">Status</label>
       <select id="ticketStatus">
         <option value="open" ${t.status==="open"?"selected":""}>Open</option>
@@ -135,6 +144,7 @@
   async function saveTicket() {
     const button = document.getElementById("saveTicket");
     const status = document.getElementById("ticketStatus").value;
+    const priority = document.getElementById("ticketPriority").value;
     const reply = document.getElementById("adminReply").value.trim();
     button.disabled = true;
     button.textContent = "Saving…";
@@ -143,7 +153,7 @@
         method:"PATCH",
         credentials:"same-origin",
         headers:{"Content-Type":"application/json","Accept":"application/json"},
-        body:JSON.stringify({ticket_number:selected,status,admin_reply:reply})
+        body:JSON.stringify({ticket_number:selected,status,priority,admin_reply:reply})
       });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || "Update failed.");
@@ -157,6 +167,27 @@
     }
   }
 
+  function exportCsv() {
+    if (!tickets.length) {
+      notice.textContent = "There are no loaded tickets to export.";
+      return;
+    }
+    const columns = ["ticket_number","customer_name","customer_email","subject","category","priority","status","message","admin_reply","created_at","updated_at"];
+    const quote = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+    const csv = [columns.join(","), ...tickets.map(ticket => columns.map(key => quote(ticket[key])).join(","))].join("\r\n");
+    const blob = new Blob(["\\uFEFF", csv], {type:"text/csv;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "harryphantom-tickets-" + new Date().toISOString().slice(0,10) + ".csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    notice.textContent = "CSV export created for " + tickets.length + " currently loaded ticket(s).";
+  }
+
+  document.getElementById("exportBtn").addEventListener("click", exportCsv);
   document.getElementById("refreshBtn").addEventListener("click", loadTickets);
   document.getElementById("searchBtn").addEventListener("click", loadTickets);
   searchInput.addEventListener("keydown", event => { if (event.key === "Enter") loadTickets(); });
