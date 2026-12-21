@@ -13,7 +13,7 @@ export async function onRequestGet({request,env}){
       return json({success:true,customer:{customer_email:email,customer_name:profile?.customer_name||firstTicket?.customer_name||firstInvoice?.customer_name||email,customer_phone:profile?.customer_phone||"",billing_address:profile?.billing_address||"",notes:profile?.notes||""},tickets:ticketRows.results||[],invoices:invoiceRows.results||[]});
     }
     const pattern="%"+q+"%";
-    const rows=await env.DB.prepare(\`WITH all_customers AS (
+    const rows=await env.DB.prepare(`WITH all_customers AS (
       SELECT customer_email, customer_name, created_at FROM tickets
       UNION ALL SELECT customer_email, customer_name, created_at FROM invoices
     ), grouped AS (
@@ -26,7 +26,7 @@ export async function onRequestGet({request,env}){
       (SELECT COUNT(*) FROM invoices i WHERE i.customer_email=g.customer_email) AS invoice_count
     FROM grouped g LEFT JOIN customer_profiles p ON p.customer_email=g.customer_email COLLATE NOCASE
     WHERE (?='' OR g.customer_email LIKE ? OR COALESCE(p.customer_name,g.customer_name) LIKE ?)
-    ORDER BY datetime(g.last_activity) DESC LIMIT 200\`).bind(q,pattern,pattern).all();
+    ORDER BY datetime(g.last_activity) DESC LIMIT 200`).bind(q,pattern,pattern).all();
     return json({success:true,customers:rows.results||[],total:(rows.results||[]).length});
   }catch(error){console.error("Customer CRM read error:",error);return json({success:false,error:"Could not load customer records."},500);}
 }
@@ -40,8 +40,8 @@ export async function onRequestPatch({request,env}){
   if(!email||email.length>254||at<1||email.lastIndexOf(".")<at+2)return json({success:false,error:"Enter a valid customer email."},400);
   if(!name)return json({success:false,error:"Customer name is required."},400);
   try{
-    await env.DB.prepare(\`INSERT INTO customer_profiles (customer_email,customer_name,customer_phone,billing_address,notes)
-      VALUES (?,?,?,?,?) ON CONFLICT(customer_email) DO UPDATE SET customer_name=excluded.customer_name,customer_phone=excluded.customer_phone,billing_address=excluded.billing_address,notes=excluded.notes,updated_at=CURRENT_TIMESTAMP\`).bind(email,name,phone,address,notes).run();
+    await env.DB.prepare(`INSERT INTO customer_profiles (customer_email,customer_name,customer_phone,billing_address,notes)
+      VALUES (?,?,?,?,?) ON CONFLICT(customer_email) DO UPDATE SET customer_name=excluded.customer_name,customer_phone=excluded.customer_phone,billing_address=excluded.billing_address,notes=excluded.notes,updated_at=CURRENT_TIMESTAMP`).bind(email,name,phone,address,notes).run();
     return json({success:true,message:"Customer profile saved."});
   }catch(error){console.error("Customer CRM save error:",error);return json({success:false,error:"Could not save customer profile."},500);}
 }
