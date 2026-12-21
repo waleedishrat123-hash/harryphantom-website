@@ -20,6 +20,7 @@
     .ticket-list{max-height:680px;overflow:auto}.ticket{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:15px 18px}.ticket:hover,.ticket.active{background:#162943}.ticket strong{display:block}.ticket small{color:var(--muted)}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
     .detail{padding:18px}.detail h3{margin:0 0 5px}.detail p{white-space:pre-wrap;overflow-wrap:anywhere}.detail label{display:block;color:var(--muted);font-size:13px;margin:15px 0 6px}.detail select,.detail textarea{width:100%;padding:10px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.detail textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.empty{padding:25px;color:var(--muted)}#notice{margin:15px 0;color:var(--cyan);min-height:22px}.pill{display:inline-block;padding:2px 8px;border-radius:20px;background:#1c3555;color:#b8d9ff;font-size:11px}
     .invoice-panel{margin:22px 0}.invoice-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:18px}.invoice-item-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(110px,1fr) auto;gap:8px;margin:9px 0}.invoice-item-row input{min-width:0;padding:10px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:8px}.invoice-item-row button{padding:7px 10px;background:#542b39}.invoice-totals{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:9px;color:var(--muted)}.invoice-totals strong{color:var(--text)}.invoice-form label{display:block;color:var(--muted);font-size:13px}.invoice-form input,.invoice-form select,.invoice-form textarea{display:block;width:100%;margin-top:6px;padding:11px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.invoice-form textarea{min-height:75px;resize:vertical}.invoice-form .wide{grid-column:1/-1}.invoice-help{padding:0 18px 16px;color:var(--muted);font-size:12px}
+    .guides-admin{margin:22px 0}.guides-admin-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:15px;padding:16px}.guide-editor{display:grid;grid-template-columns:1fr 1fr;gap:11px}.guide-editor label{display:block;color:var(--muted);font-size:12px}.guide-editor input,.guide-editor select,.guide-editor textarea{display:block;width:100%;margin-top:6px;padding:10px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.guide-editor textarea{min-height:100px;resize:vertical}.guide-editor .wide{grid-column:1/-1}.guide-admin-list{max-height:590px;overflow:auto}.guide-admin-item{padding:13px;border-bottom:1px solid #1e2b3e}.guide-admin-item strong{display:block}.guide-admin-item small{color:var(--muted)}.guide-admin-item .actions{margin-top:8px}.guide-admin-item button{padding:7px 10px;font-size:12px}@media(max-width:800px){.guides-admin-grid{grid-template-columns:1fr}}
     .crm-panel{margin:22px 0}.crm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:14px;padding:16px}.crm-list{max-height:430px;overflow:auto}.crm-search{display:flex;gap:8px;padding:14px 16px}.crm-search input,.crm-fields input,.crm-fields textarea{background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.crm-search input{flex:1;min-width:0}.crm-customer{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:13px}.crm-customer:hover,.crm-customer.active{background:#162943}.crm-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crm-fields label{font-size:12px;color:var(--muted)}.crm-fields .wide{grid-column:1/-1}.crm-fields textarea{min-height:90px;resize:vertical}.crm-history{margin-top:16px}.crm-history h3{font-size:14px}.crm-history .recent-table{min-width:500px}@media(max-width:800px){.crm-grid{grid-template-columns:1fr}}\n    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.analytics-grid{grid-template-columns:1fr}.analytics-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:1fr}.ticket-list{max-height:420px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
   </style>
 </head>
@@ -38,6 +39,26 @@
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Consultation Bookings</h2><small class="sub">Requests submitted through the customer booking page. Manage each request in Ticket Details.</small></div><button id="refreshBookings" class="secondary" type="button">Refresh bookings</button></div>
     <div class="analytics-kpis"><div class="analytics-kpi"><small>Total requests loaded</small><strong id="bookingCount">—</strong></div><div class="analytics-kpi"><small>Awaiting review</small><strong id="bookingOpen">—</strong></div><div class="analytics-kpi"><small>In progress</small><strong id="bookingProgress">—</strong></div></div>
     <div class="recent-wrap" id="bookingList" style="padding:16px"><div class="empty">Loading consultation requests…</div></div>
+  </section>
+  <section class="panel guides-admin" aria-label="IT guides management">
+    <div class="analytics-head"><div><h2 style="padding:0;border:0">IT Guides &amp; Tutorials</h2><small class="sub">Write, edit, publish or remove customer-facing knowledge-base articles.</small></div><div class="actions"><a href="/guides.html" target="_blank" style="color:#70caff">View public guides ↗</a><button id="refreshGuides" class="secondary" type="button">Refresh guides</button></div></div>
+    <div class="guides-admin-grid">
+      <div class="analytics-box">
+        <h3 id="guideEditorHeading">Create a guide</h3>
+        <form id="guideEditor" class="guide-editor">
+          <input id="guideId" type="hidden">
+          <label class="wide">Guide title<input id="guideTitle" maxlength="180" required placeholder="e.g. How to improve Wi-Fi reliability"></label>
+          <label>URL slug<input id="guideSlug" maxlength="120" required placeholder="improve-wifi-reliability"></label>
+          <label>Category<select id="guideCategoryAdmin"><option>Windows</option><option>macOS</option><option>Networking</option><option>Security &amp; Privacy</option><option>Email &amp; Cloud</option><option>Microsoft 365</option><option>Google Workspace</option><option>General IT</option></select></label>
+          <label class="wide">Short summary<textarea id="guideExcerpt" maxlength="320" required placeholder="A short description shown on the public guides page."></textarea></label>
+          <label class="wide">Guide content<textarea id="guideContent" maxlength="20000" required style="min-height:220px" placeholder="Write clear steps. Separate paragraphs with a blank line."></textarea></label>
+          <label>Publishing status<select id="guideStatus"><option value="draft">Draft — private</option><option value="published">Published — public</option></select></label>
+          <div class="wide actions"><button id="saveGuide" type="submit">Save guide</button><button id="newGuide" class="secondary" type="button">New guide</button><button id="deleteGuide" class="secondary" type="button" style="background:#542b39" disabled>Delete</button></div>
+        </form>
+        <p class="invoice-help">Only published guides appear on the public website. Use blank lines to separate paragraphs. Slugs become the article URL.</p>
+      </div>
+      <div class="analytics-box"><h3>Saved guides</h3><div id="guideAdminList" class="guide-admin-list"><div class="empty">Loading guides…</div></div></div>
+    </div>
   </section>
   <section class="panel analytics" aria-label="Website analytics">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Website Analytics</h2><small class="sub">Anonymous traffic overview</small></div>
@@ -166,6 +187,65 @@
     } catch (error) {
       targets.forEach(id => document.getElementById(id).textContent = error.message);
     }
+  }
+
+  let adminGuides=[];
+  function resetGuideEditor(){
+    document.getElementById("guideEditor").reset();
+    document.getElementById("guideId").value="";
+    document.getElementById("guideEditorHeading").textContent="Create a guide";
+    document.getElementById("deleteGuide").disabled=true;
+    document.getElementById("saveGuide").textContent="Save guide";
+  }
+  function slugifyGuide(value){
+    return String(value||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,120);
+  }
+  function editGuide(id){
+    const g=adminGuides.find(x=>Number(x.id)===Number(id));if(!g)return;
+    document.getElementById("guideId").value=g.id;
+    document.getElementById("guideTitle").value=g.title;
+    document.getElementById("guideSlug").value=g.slug;
+    document.getElementById("guideCategoryAdmin").value=g.category;
+    document.getElementById("guideExcerpt").value=g.excerpt;
+    document.getElementById("guideContent").value=g.content;
+    document.getElementById("guideStatus").value=g.status;
+    document.getElementById("guideEditorHeading").textContent="Edit: "+g.title;
+    document.getElementById("deleteGuide").disabled=false;
+    document.getElementById("saveGuide").textContent="Update guide";
+    document.getElementById("guideEditor").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  async function loadGuides(){
+    const target=document.getElementById("guideAdminList");target.innerHTML='<div class="empty">Loading guides…</div>';
+    try{
+      const response=await fetch("/api/admin/guides",{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Guides could not load.");
+      adminGuides=data.guides||[];
+      target.innerHTML=adminGuides.length?adminGuides.map(g=>'<div class="guide-admin-item"><strong>'+esc(g.title)+'</strong><small>'+esc(g.category)+' · '+esc(g.status)+' · /guides.html?slug='+esc(g.slug)+'</small><div class="actions"><button class="secondary" type="button" data-edit-guide="'+Number(g.id)+'">Edit</button>'+(g.status==="published"?' <a href="/guides.html?slug='+encodeURIComponent(g.slug)+'" target="_blank" style="color:#70caff;font-size:12px">View ↗</a>':'')+'</div></div>').join(""):'<div class="empty">No guides found.</div>';
+      target.querySelectorAll("[data-edit-guide]").forEach(b=>b.addEventListener("click",()=>editGuide(b.dataset.editGuide)));
+    }catch(error){target.innerHTML='<div class="empty">'+esc(error.message)+'</div>';}
+  }
+  async function saveGuide(event){
+    event.preventDefault();
+    const id=document.getElementById("guideId").value;
+    const payload={slug:document.getElementById("guideSlug").value.trim(),title:document.getElementById("guideTitle").value.trim(),category:document.getElementById("guideCategoryAdmin").value,excerpt:document.getElementById("guideExcerpt").value.trim(),content:document.getElementById("guideContent").value.trim(),status:document.getElementById("guideStatus").value};
+    if(!payload.slug)payload.slug=slugifyGuide(payload.title);
+    const button=document.getElementById("saveGuide");button.disabled=true;button.textContent="Saving…";
+    try{
+      const response=await fetch("/api/admin/guides",{method:id?"PATCH":"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(id?{...payload,id:Number(id)}:payload)});
+      const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Guide could not be saved.");
+      notice.textContent=data.message;resetGuideEditor();await loadGuides();
+    }catch(error){notice.textContent=error.message;}
+    finally{button.disabled=false;button.textContent=id?"Update guide":"Save guide";}
+  }
+  async function deleteGuide(){
+    const id=Number(document.getElementById("guideId").value);if(!id)return;
+    if(!window.confirm("Delete this guide permanently?"))return;
+    const button=document.getElementById("deleteGuide");button.disabled=true;
+    try{
+      const response=await fetch("/api/admin/guides",{method:"DELETE",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({id})});
+      const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Guide could not be deleted.");
+      notice.textContent=data.message;resetGuideEditor();await loadGuides();
+    }catch(error){notice.textContent=error.message;button.disabled=false;}
   }
 
   async function loadBookings() {
@@ -546,6 +626,11 @@
     notice.textContent = "CSV export created for " + tickets.length + " currently loaded ticket(s).";
   }
 
+  document.getElementById("refreshGuides").addEventListener("click",loadGuides);
+  document.getElementById("guideEditor").addEventListener("submit",saveGuide);
+  document.getElementById("newGuide").addEventListener("click",resetGuideEditor);
+  document.getElementById("deleteGuide").addEventListener("click",deleteGuide);
+  document.getElementById("guideTitle").addEventListener("input",()=>{const slug=document.getElementById("guideSlug");if(!document.getElementById("guideId").value)slug.value=slugifyGuide(document.getElementById("guideTitle").value);});
   document.getElementById("refreshCustomers").addEventListener("click",loadCustomers);
   document.getElementById("searchCustomers").addEventListener("click",loadCustomers);
   document.getElementById("customerSearch").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomers();});
@@ -572,6 +657,7 @@
   statusFilter.addEventListener("change", loadTickets);
   loadTickets();
   loadBookings();
+  loadGuides();
   loadAnalytics();
   loadInvoices();
   loadCustomers();
