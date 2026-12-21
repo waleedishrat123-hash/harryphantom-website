@@ -19,6 +19,7 @@
     .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px}.panel{overflow:hidden}.panel h2{font-size:17px;margin:0;padding:16px 18px;border-bottom:1px solid var(--line)}
     .ticket-list{max-height:680px;overflow:auto}.ticket{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:15px 18px}.ticket:hover,.ticket.active{background:#162943}.ticket strong{display:block}.ticket small{color:var(--muted)}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
     .detail{padding:18px}.detail h3{margin:0 0 5px}.detail p{white-space:pre-wrap;overflow-wrap:anywhere}.detail label{display:block;color:var(--muted);font-size:13px;margin:15px 0 6px}.detail select,.detail textarea{width:100%;padding:10px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.detail textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.empty{padding:25px;color:var(--muted)}#notice{margin:15px 0;color:var(--cyan);min-height:22px}.pill{display:inline-block;padding:2px 8px;border-radius:20px;background:#1c3555;color:#b8d9ff;font-size:11px}
+    .invoice-panel{margin:22px 0}.invoice-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:18px}.invoice-form label{display:block;color:var(--muted);font-size:13px}.invoice-form input,.invoice-form select,.invoice-form textarea{display:block;width:100%;margin-top:6px;padding:11px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px}.invoice-form textarea{min-height:75px;resize:vertical}.invoice-form .wide{grid-column:1/-1}.invoice-help{padding:0 18px 16px;color:var(--muted);font-size:12px}
     @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.analytics-grid{grid-template-columns:1fr}.analytics-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:1fr}.ticket-list{max-height:420px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
   </style>
 </head>
@@ -45,6 +46,31 @@
       <div class="analytics-box"><h3>Devices</h3><div id="visitorDevices" class="empty">Loading…</div></div>
     </div>
     <div class="analytics-box" style="margin:0 16px 16px"><h3>Recent page visits</h3><div class="recent-wrap" id="recentVisits">Loading…</div></div>
+  </section>
+  <section class="panel invoice-panel" aria-label="Invoice generator">
+    <div class="analytics-head"><div><h2 style="padding:0;border:0">Invoice Generator</h2><small class="sub">Create a printable invoice from an existing support ticket.</small></div></div>
+    <div class="invoice-form">
+      <label class="wide" for="invoiceTicket">Select support ticket
+        <select id="invoiceTicket"><option value="">Load tickets first…</option></select>
+      </label>
+      <label for="invoiceAmount">Amount
+        <input id="invoiceAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 150.00" inputmode="decimal">
+      </label>
+      <label for="invoiceCurrency">Currency
+        <select id="invoiceCurrency"><option value="USD">USD — US Dollar</option><option value="PKR">PKR — Pakistani Rupee</option><option value="GBP">GBP — British Pound</option><option value="AUD">AUD — Australian Dollar</option><option value="EUR">EUR — Euro</option><option value="CAD">CAD — Canadian Dollar</option><option value="AED">AED — UAE Dirham</option><option value="SAR">SAR — Saudi Riyal</option></select>
+      </label>
+      <label for="invoiceDescription" class="wide">Invoice description
+        <textarea id="invoiceDescription" maxlength="500" placeholder="IT support services provided…"></textarea>
+      </label>
+      <label for="invoicePayment">Payment status
+        <select id="invoicePayment"><option value="Unpaid">Unpaid</option><option value="Paid">Paid</option></select>
+      </label>
+      <label for="invoiceDue">Due date (optional)
+        <input id="invoiceDue" type="date">
+      </label>
+      <div class="wide actions"><button id="printInvoice" type="button">Generate &amp; Print Invoice</button></div>
+    </div>
+    <p class="invoice-help">Customer details and ticket information are filled from the selected ticket. In the print dialog, choose “Save as PDF” to keep a digital copy. Generated invoices are printed locally and are not stored in the ticket database.</p>
   </section>
   <div class="toolbar">
     <input id="searchInput" type="search" placeholder="Search ticket, customer, email or subject…" aria-label="Search tickets">
@@ -130,6 +156,7 @@
       document.getElementById("doneCount").textContent = summary.completed ?? tickets.filter(t => ["resolved","closed"].includes(t.status)).length;
       document.getElementById("urgentCount").textContent = summary.urgent ?? tickets.filter(t => t.priority === "urgent").length;
       renderList();
+    populateInvoiceTickets();
       notice.textContent = "Secure connection active. " + tickets.length + " ticket(s) loaded.";
     } catch (error) {
       tickets = [];
@@ -219,6 +246,61 @@
     }
   }
 
+  function populateInvoiceTickets() {
+    const select = document.getElementById("invoiceTicket");
+    const previous = select.value;
+    select.innerHTML = '<option value="">Choose a support ticket…</option>' + tickets.map(t =>
+      '<option value="' + esc(t.ticket_number) + '">' + esc(t.ticket_number + " — " + t.customer_name + " — " + t.subject) + '</option>'
+    ).join("");
+    if (previous && tickets.some(t => t.ticket_number === previous)) select.value = previous;
+    else if (selected && tickets.some(t => t.ticket_number === selected)) select.value = selected;
+    else if (tickets.length) select.value = tickets[0].ticket_number;
+    updateInvoiceDescription();
+  }
+
+  function updateInvoiceDescription() {
+    const ticketNumber = document.getElementById("invoiceTicket").value;
+    const ticket = tickets.find(t => t.ticket_number === ticketNumber);
+    const description = document.getElementById("invoiceDescription");
+    if (ticket && !description.dataset.edited) description.value = "IT support services — " + ticket.subject;
+  }
+
+  function printInvoice() {
+    const ticketNumber = document.getElementById("invoiceTicket").value;
+    const ticket = tickets.find(t => t.ticket_number === ticketNumber);
+    const amountRaw = document.getElementById("invoiceAmount").value;
+    const amount = Number(amountRaw);
+    const currency = document.getElementById("invoiceCurrency").value;
+    const description = document.getElementById("invoiceDescription").value.trim();
+    const payment = document.getElementById("invoicePayment").value;
+    const dueDate = document.getElementById("invoiceDue").value;
+    if (!ticket) { notice.textContent = "Select a support ticket first."; return; }
+    if (!amountRaw || !Number.isFinite(amount) || amount <= 0) { notice.textContent = "Enter a valid invoice amount greater than zero."; document.getElementById("invoiceAmount").focus(); return; }
+    if (!description) { notice.textContent = "Enter a short invoice description."; document.getElementById("invoiceDescription").focus(); return; }
+
+    const now = new Date();
+    const dateText = now.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Karachi"});
+    const invoiceNumber = "HP-INV-" + now.toISOString().slice(0,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,7).toUpperCase();
+    const money = new Intl.NumberFormat("en-US",{style:"currency",currency}).format(amount);
+    const dueText = dueDate ? new Date(dueDate + "T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "On receipt";
+    const safe = value => esc(value).replace(/\n/g,"<br>");
+    const popup = window.open("", "_blank", "width=900,height=750");
+    if (!popup) { notice.textContent = "Your browser blocked the invoice window. Allow pop-ups for harryphantom.com and try again."; return; }
+    popup.document.open();
+    popup.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(invoiceNumber)} — HarryPhantom Invoice</title><style>
+      *{box-sizing:border-box}body{margin:0;padding:36px;background:#eef2f7;color:#172033;font:14px/1.55 Arial,sans-serif}.sheet{max-width:820px;margin:0 auto;background:#fff;padding:48px;border:1px solid #dce3ed}.top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #1677e8;padding-bottom:24px}.brand{font-size:27px;font-weight:800;letter-spacing:.5px;color:#101a2b}.brand span{color:#1677e8}.muted{color:#637187}.label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#718096;font-weight:bold}.meta{text-align:right}.meta h1{margin:0 0 8px;font-size:30px}.parties{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:32px 0}.parties p{margin:5px 0}.ticket{padding:14px;background:#f3f7fc;border-radius:8px;margin-bottom:24px}.ticket strong{color:#1769d2}.items{width:100%;border-collapse:collapse;margin-top:15px}.items th,.items td{padding:14px 10px;border-bottom:1px solid #e1e7ef;text-align:left}.items th:last-child,.items td:last-child{text-align:right}.total{margin:22px 0 0 auto;width:min(100%,300px);display:flex;justify-content:space-between;padding:15px;background:#f3f7fc;font-size:18px;font-weight:bold}.status{display:inline-block;padding:5px 12px;border-radius:20px;background:${payment==="Paid"?"#dcfce7":"#fff3cd"};color:${payment==="Paid"?"#166534":"#805b00"};font-weight:bold}.foot{margin-top:55px;padding-top:18px;border-top:1px solid #e1e7ef;color:#637187;font-size:12px;text-align:center}.print{position:fixed;right:24px;top:18px;padding:11px 18px;background:#1769d2;color:#fff;border:0;border-radius:7px;font-weight:bold;cursor:pointer}@media print{body{padding:0;background:#fff}.sheet{max-width:none;border:0;padding:20mm}.print{display:none}}@media(max-width:600px){body{padding:0}.sheet{padding:22px}.top{flex-direction:column}.meta{text-align:left}.parties{grid-template-columns:1fr}}
+    </style></head><body><button class="print" onclick="window.print()">Print / Save PDF</button><main class="sheet">
+      <div class="top"><div><div class="brand">Harry<span>Phantom</span></div><p class="muted">Remote IT Support &amp; Business Technology Services<br>Worldwide</p><p class="muted">waleedishrat123@gmail.com<br>+92 302 4890090<br>harryphantom.com</p></div><div class="meta"><h1>INVOICE</h1><p><b>${esc(invoiceNumber)}</b></p><p class="muted">Invoice date: ${esc(dateText)}<br>Due: ${esc(dueText)}</p><span class="status">${esc(payment)}</span></div></div>
+      <div class="parties"><div><div class="label">Bill to</div><p><b>${safe(ticket.customer_name)}</b></p><p>${safe(ticket.customer_email)}</p></div><div><div class="label">Service ticket</div><p><b>${safe(ticket.ticket_number)}</b></p><p>${safe(ticket.subject)}</p></div></div>
+      <div class="ticket"><div class="label">Service reference</div><strong>${safe(ticket.category)}</strong><div>${safe(ticket.message)}</div></div>
+      <table class="items"><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody><tr><td>${safe(description)}</td><td>${esc(money)}</td></tr></tbody></table>
+      <div class="total"><span>Total due</span><span>${esc(money)}</span></div>
+      <div class="foot">Thank you for choosing HarryPhantom.<br>For questions about this invoice, contact waleedishrat123@gmail.com.<br>This invoice was generated electronically.</div>
+    </main><script>window.addEventListener("load",()=>setTimeout(()=>window.print(),350));<\/script></body></html>`);
+    popup.document.close();
+    notice.textContent = "Invoice " + invoiceNumber + " generated. Use the print dialog to print or save as PDF.";
+  }
+
   function exportCsv() {
     if (!tickets.length) {
       notice.textContent = "There are no loaded tickets to export.";
@@ -239,6 +321,9 @@
     notice.textContent = "CSV export created for " + tickets.length + " currently loaded ticket(s).";
   }
 
+  document.getElementById("invoiceTicket").addEventListener("change", () => { document.getElementById("invoiceDescription").dataset.edited = ""; updateInvoiceDescription(); });
+  document.getElementById("invoiceDescription").addEventListener("input", event => { event.target.dataset.edited = "true"; });
+  document.getElementById("printInvoice").addEventListener("click", printInvoice);
   document.getElementById("exportBtn").addEventListener("click", exportCsv);
   document.getElementById("refreshBtn").addEventListener("click", loadTickets);
   document.getElementById("refreshAnalytics").addEventListener("click", loadAnalytics);
