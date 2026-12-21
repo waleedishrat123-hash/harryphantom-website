@@ -1,24 +1,33 @@
 User-agent: *
 Allow: /
-
-# Keep private admin routes out of crawlers.
 Disallow: /admin
 Disallow: /api/admin
 
-# AI search crawlers: allow discovery and user-requested retrieval.
+# Allow public-page discovery in ChatGPT Search; keep private admin routes excluded.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin
 
+# User-triggered page retrieval; never expose private admin routes.
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin
+Disallow: /api/admin
 
+# Allow public-page discovery in Claude search.
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin
 
+# Allow public-page discovery in Perplexity search.
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin
 
-# Training crawlers are separate from search crawlers.
+# Keep training crawlers separate from search crawlers.
 User-agent: GPTBot
 Disallow: /
 
@@ -28,7 +37,7 @@ Disallow: /
 User-agent: anthropic-ai
 Disallow: /
 
-# Content usage signals
+# Content usage preference signal; support varies by crawler.
 Content-Signal: search=yes, ai-train=no, ai-input=yes
 
 Sitemap: https://harryphantom.com/sitemap.xml
