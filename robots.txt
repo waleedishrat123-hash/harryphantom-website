@@ -1,4 +1,9 @@
+
 User-agent: *
 Allow: /
 
+# Content usage signals
+Content-Signal: search=yes, ai-train=no, ai-input=yes
+
+# Sitemap location
 Sitemap: https://harryphantom.com/sitemap.xml
