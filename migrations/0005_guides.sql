@@ -50,4 +50,4 @@ Treat unexpected password-reset messages, file-sharing invitations and payment r
 
 For Microsoft 365 or Google Workspace administrators, review account sign-in alerts, user access, forwarding rules and third-party application permissions regularly.
 
-Never send passwords, one-time codes or recovery codes to a support agent. If you believe an account is compromised, use the the official recovery process provided by the service and contact your administrator or trusted IT support.', 'published');
+Never send passwords, one-time codes or recovery codes to a support agent. If you believe an account is compromised, use the official account recovery process and contact your administrator or trusted IT support.', 'published');
