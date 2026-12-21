@@ -1,6 +1,3 @@
--- HarryPhantom: additional published IT guides
--- Safe to run more than once. Existing slugs are left unchanged.
-
 INSERT OR IGNORE INTO guides
 (slug, title, category, excerpt, content, status)
 VALUES
