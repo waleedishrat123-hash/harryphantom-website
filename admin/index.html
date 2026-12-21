@@ -508,7 +508,10 @@
     notice.textContent = "CSV export created for " + tickets.length + " currently loaded ticket(s).";
   }
 
-  document.getElementById("refreshCustomers").addEventListener("click",loadCustomers);\n  document.getElementById("searchCustomers").addEventListener("click",loadCustomers);\n  document.getElementById("customerSearch").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomers();});\n  document.getElementById("addInvoiceItem").addEventListener("click", () => addInvoiceItem());
+  document.getElementById("refreshCustomers").addEventListener("click",loadCustomers);
+  document.getElementById("searchCustomers").addEventListener("click",loadCustomers);
+  document.getElementById("customerSearch").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomers();});
+  document.getElementById("addInvoiceItem").addEventListener("click", () => addInvoiceItem());
   addInvoiceItem("IT support services", "");
   document.getElementById("invoiceTicket").addEventListener("change", () => {
     const ticket = tickets.find(t => t.ticket_number === document.getElementById("invoiceTicket").value);
