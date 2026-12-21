@@ -27,7 +27,10 @@ Allow: /
 Disallow: /admin
 Disallow: /api/admin
 
-# Keep training crawlers separate from search crawlers.
+# Keep training crawlers separate from search crawlers. This does not block Google Search.
+User-agent: Google-Extended
+Disallow: /
+
 User-agent: GPTBot
 Disallow: /
 
