@@ -15,3 +15,12 @@ Message:
 ${data.get("message")}
 
 — Sent from HarryPhantom website`); const feedback = form.querySelector(".form-feedback"); if (feedback) feedback.textContent = "Opening your email app with the enquiry details…"; window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`; }); }
+
+// Anonymous website analytics: one event for every page load.
+if (!document.querySelector('script[data-hp-analytics]')) {
+  const analyticsScript = document.createElement("script");
+  analyticsScript.src = "/analytics-client.js";
+  analyticsScript.defer = true;
+  analyticsScript.dataset.hpAnalytics = "true";
+  document.head.appendChild(analyticsScript);
+}
