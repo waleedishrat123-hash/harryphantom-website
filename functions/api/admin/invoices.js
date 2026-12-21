@@ -25,8 +25,9 @@ export async function onRequestGet({ request, env }) {
     const where = status === "all" ? "" : "WHERE payment_status = ?";
     const query = env.DB.prepare("SELECT id,invoice_number,ticket_number,customer_name,customer_email,currency,total,payment_status,due_date,created_at FROM invoices "+where+" ORDER BY id DESC LIMIT 100");
     const result = status === "all" ? await query.all() : await query.bind(status).all();
-    const summary = await env.DB.prepare("SELECT COUNT(*) AS count, COALESCE(SUM(total),0) AS total, SUM(CASE WHEN payment_status='Paid' THEN 1 ELSE 0 END) AS paid_count, SUM(CASE WHEN payment_status='Unpaid' THEN 1 ELSE 0 END) AS unpaid_count, COALESCE(SUM(CASE WHEN payment_status='Paid' THEN total ELSE 0 END),0) AS paid_total, COALESCE(SUM(CASE WHEN payment_status='Unpaid' THEN total ELSE 0 END),0) AS unpaid_total FROM invoices").first();
-    return json({success:true,invoices:result.results || [],summary:summary || {}});
+    const summary = await env.DB.prepare("SELECT currency,payment_status,COUNT(*) AS count,COALESCE(SUM(total),0) AS total FROM invoices GROUP BY currency,payment_status ORDER BY currency,payment_status").all();
+    const count = await env.DB.prepare("SELECT COUNT(*) AS count FROM invoices").first();
+    return json({success:true,invoices:result.results || [],summary:{count:count?.count || 0,by_currency:summary.results || []}});
   } catch (error) {
     console.error("Invoice list error:",error);
     return json({success:false,error:"Could not load invoices."},500);
