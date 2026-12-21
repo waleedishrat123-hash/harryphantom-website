@@ -13,7 +13,7 @@ export async function onRequestGet({request,env}){
       const firstInvoice=invoiceRows.results?.[0];
       return json({success:true,customer:{customer_email:email,customer_name:profile?.customer_name||firstTicket?.customer_name||firstInvoice?.customer_name||email,customer_phone:profile?.customer_phone||"",billing_address:profile?.billing_address||"",notes:profile?.notes||"",created_at:profile?.created_at||null,updated_at:profile?.updated_at||null},tickets:ticketRows.results||[],invoices:invoiceRows.results||[]});
     }
-    const pattern="%"+q.replace(/[\\%_]/g,"\\$&")+"%";
+    const pattern="%"+q+"%";
     const rows=await env.DB.prepare(`WITH all_customers AS (
       SELECT customer_email, customer_name, created_at FROM tickets
       UNION ALL SELECT customer_email, customer_name, created_at FROM invoices
