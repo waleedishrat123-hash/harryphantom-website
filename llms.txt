@@ -131,3 +131,14 @@ For technical assistance, business enquiries or customised IT support quotations
 - [AI Image Prompt Builder](https://harryphantom.com/ai-image-prompt-builder): Create detailed text prompts for image-generation tools; does not generate images itself.
 - [Unix Timestamp Converter](https://harryphantom.com/unix-timestamp-converter): Convert Unix seconds or milliseconds and local date-time values.
 - [JSON to CSV Converter](https://harryphantom.com/json-to-csv-converter): Convert arrays of JSON objects into CSV locally in the browser.
+
+
+## More Free Online Utilities
+- [Word Counter](https://harryphantom.com/word-counter): Count words, characters, sentences, paragraphs and reading time.
+- [Text Case Converter](https://harryphantom.com/case-converter): Convert text to uppercase, lowercase, title case and sentence case.
+- [Percentage Calculator](https://harryphantom.com/percentage-calculator): Calculate percentages, percentage change and values.
+- [Age Calculator](https://harryphantom.com/age-calculator): Calculate age in years, months and days from a date of birth.
+- [Date Difference Calculator](https://harryphantom.com/date-difference-calculator): Find the number of days and weeks between two dates.
+- [Unit Converter](https://harryphantom.com/unit-converter): Convert length, weight and temperature units.
+- [Image Compressor](https://harryphantom.com/image-compressor): Compress JPG, PNG and WebP images locally in your browser.
+- [HEX to RGB and HSL Color Converter](https://harryphantom.com/color-converter): Convert HEX colors to RGB and HSL and preview the result.
