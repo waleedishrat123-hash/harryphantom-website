@@ -18,24 +18,29 @@ if (navEl) {
   trigger.setAttribute("aria-expanded", "false");
   const panel = document.createElement("div");
   panel.className = "nav-dropdown-panel";
+  panel.hidden = true;
   secondary.forEach(a => panel.appendChild(a));
   if (secondary.length) {
     explore.append(trigger, panel);
     navEl.replaceChildren(...primary, explore, ...(cta ? [cta] : []));
     trigger.addEventListener("click", event => {
       event.stopPropagation();
-      const open = explore.classList.toggle("is-open");
+      const open = panel.hidden;
+      panel.hidden = !open;
+      explore.classList.toggle("is-open", open);
       trigger.setAttribute("aria-expanded", String(open));
     });
     document.addEventListener("click", event => {
       if (!explore.contains(event.target)) {
         explore.classList.remove("is-open");
+        panel.hidden = true;
         trigger.setAttribute("aria-expanded", "false");
       }
     });
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") {
         explore.classList.remove("is-open");
+        panel.hidden = true;
         trigger.setAttribute("aria-expanded", "false");
         trigger.focus();
       }
@@ -44,6 +49,7 @@ if (navEl) {
   navEl.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
     navEl.classList.remove("open");
     explore.classList.remove("is-open");
+    panel.hidden = true;
     if (menuButton) menuButton.setAttribute("aria-expanded", "false");
   }));
 }
