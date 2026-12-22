@@ -6,9 +6,9 @@ if (navEl) {
   // Keep the main navigation short; group useful secondary destinations under Explore.
   const primaryPaths = ["/services", "/packages", "/about", "/contact", "/support", "/book-consultation"];
   const links = Array.from(navEl.querySelectorAll("a"));
-  const primary = links.filter(a => primaryPaths.some(path => a.getAttribute("href") === path));
-  const secondary = links.filter(a => !primary.includes(a) && !a.classList.contains("nav-cta"));
   const cta = links.find(a => a.classList.contains("nav-cta")) || links.find(a => a.getAttribute("href") === "/support");
+  const primary = links.filter(a => a !== cta && primaryPaths.some(path => a.getAttribute("href") === path));
+  const secondary = links.filter(a => !primary.includes(a) && a !== cta);
   const explore = document.createElement("div");
   explore.className = "nav-dropdown";
   const trigger = document.createElement("button");
