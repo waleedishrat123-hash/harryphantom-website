@@ -1129,3 +1129,16 @@ main{isolation:isolate}
 .tools-directory-page .tools-empty{padding:24px;border:1px dashed rgba(120,185,185,.22);border-radius:14px;color:#9bb6b9}
 @media(max-width:850px){.tools-directory-page .page-hero{grid-template-columns:1fr;min-height:0}.tools-directory-page .page-hero-media{grid-column:1;grid-row:auto;height:260px;margin-top:25px}.tools-directory-page .tool-category-nav{top:68px}.tools-directory-page .tool-category .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tools-directory-page .page-hero{padding-top:82px}.tools-directory-page .page-hero h1{font-size:clamp(42px,12vw,60px)}.tools-directory-page .tools-search{grid-template-columns:1fr}.tools-directory-page .search-meta{white-space:normal}.tools-directory-page .tool-category .package-grid{grid-template-columns:1fr}.tools-directory-page .tool-category .package-card{min-height:0}.tools-directory-page .tool-category-nav{position:relative;top:auto}.tools-directory-page .tool-category-nav .hero-actions{max-height:110px;overflow:auto}}
+
+/* Catalogue controls: native controls styled as a real product library */
+.tools-directory-page .catalog-search{display:grid;gap:7px;min-width:0}
+.tools-directory-page .catalog-search>span{font-size:9px;letter-spacing:.13em;font-weight:800;color:#9abfc0}
+.tools-directory-page .catalog-filters{display:flex;gap:10px;align-items:end}
+.tools-directory-page .catalog-filters label{display:grid;gap:6px;color:#9abfc0;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.tools-directory-page .catalog-filters select{min-width:150px;max-width:190px;min-height:46px;padding:0 34px 0 12px;border:1px solid rgba(133,191,195,.2);border-radius:10px;background:#091b28;color:#e7f5f4;font:600 12px var(--font)}
+.tools-directory-page .catalog-search input:focus,.tools-directory-page .catalog-filters select:focus{outline:2px solid rgba(110,224,205,.55);outline-offset:2px}
+.tools-directory-page .tool-category .package-card[hidden],.tools-directory-page .tool-category[hidden]{display:none!important}
+.tools-directory-page .tools-empty{display:none}
+.tools-directory-page .tools-empty.show{display:block}
+@media(max-width:900px){.tools-directory-page .tools-search{grid-template-columns:1fr}.tools-directory-page .catalog-filters{flex-wrap:wrap}.tools-directory-page .search-meta{display:flex;gap:6px;align-items:baseline}}
+@media(max-width:560px){.tools-directory-page .catalog-filters{display:grid;grid-template-columns:1fr 1fr}.tools-directory-page .catalog-filters select{min-width:0;width:100%;max-width:none}}
