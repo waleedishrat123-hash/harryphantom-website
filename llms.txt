@@ -119,3 +119,6 @@ For technical assistance, business enquiries or customised IT support quotations
 ## Network and MikroTik Services
 - [MikroTik RouterOS Configuration](https://harryphantom.com/mikrotik-configuration): Remote-first support scoping for MikroTik router setup, firewall and NAT, VLANs, DHCP, wireless, VPN, routing, bandwidth management and troubleshooting. Device model, RouterOS version and authorized access are reviewed before work.
 - Network and connectivity troubleshooting, LAN and Wi-Fi planning, firewall and VPN configuration discussions, DNS and DHCP troubleshooting.
+
+- [Password Generator](https://harryphantom.com/password-generator): Generate random passwords locally in the browser; generated passwords are not submitted to HarryPhantom.
+- [URL Encoder and Decoder](https://harryphantom.com/url-encoder-decoder): Encode and decode URL components locally in the browser.
