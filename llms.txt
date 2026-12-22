@@ -186,3 +186,8 @@ For technical assistance, business enquiries or customised IT support quotations
 - [PDF Editor and Signer](https://harryphantom.com/pdf-editor): Add text, highlights, rectangles and drawn signature images to PDF pages. It does not provide cryptographic signing or secure redaction.
 - [Website Broken Link Checker](https://harryphantom.com/website-broken-link-checker): Scan links on a webpage and check same-origin links where browser security allows.
 - [Website Speed Analyzer](https://harryphantom.com/website-speed-analyzer): Run Google Lighthouse audits through PageSpeed Insights.
+
+
+## Batch Processing and Data Workflows
+- [Batch Image Converter](https://harryphantom.com/batch-image-converter): Convert and resize multiple images locally and download results as a ZIP archive.
+- [CSV Data Cleaner and Analyzer](https://harryphantom.com/csv-data-cleaner): Clean CSV rows, remove duplicates and empty rows, review column statistics, and export CSV or JSON.
