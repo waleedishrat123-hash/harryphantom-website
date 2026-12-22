@@ -24,3 +24,16 @@ if (!document.querySelector('script[data-hp-analytics]')) {
   analyticsScript.dataset.hpAnalytics = "true";
   document.head.appendChild(analyticsScript);
 }
+
+
+// Site-wide WhatsApp contact shortcut (opens WhatsApp; not an always-on live-chat service).
+if (!document.querySelector(".hp-chat-fab")) {
+  const chatLink = document.createElement("a");
+  chatLink.className = "hp-chat-fab";
+  chatLink.href = "https://wa.me/" + SITE_CONFIG.whatsappNumber;
+  chatLink.target = "_blank";
+  chatLink.rel = "noopener noreferrer";
+  chatLink.setAttribute("aria-label", "Chat with HarryPhantom on WhatsApp");
+  chatLink.innerHTML = '<span aria-hidden="true">✆</span><span>Chat on WhatsApp</span>';
+  document.body.appendChild(chatLink);
+}
