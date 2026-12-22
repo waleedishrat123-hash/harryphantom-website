@@ -24,10 +24,11 @@
     .crm-panel{margin:22px 0}.crm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:14px;padding:16px}.crm-list{max-height:430px;overflow:auto}.crm-search{display:flex;gap:8px;padding:14px 16px}.crm-search input,.crm-fields input,.crm-fields textarea{background:#091321;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.crm-search input{flex:1;min-width:0}.crm-customer{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid #1e2b3e;border-radius:0;padding:13px}.crm-customer:hover,.crm-customer.active{background:#162943}.crm-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crm-fields label{font-size:12px;color:var(--muted)}.crm-fields .wide{grid-column:1/-1}.crm-fields textarea{min-height:90px;resize:vertical}.crm-history{margin-top:16px}.crm-history h3{font-size:14px}.crm-history .recent-table{min-width:500px}@media(max-width:800px){.crm-grid{grid-template-columns:1fr}}\n    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.analytics-grid{grid-template-columns:1fr}.analytics-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:1fr}.ticket-list{max-height:420px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
   </style>
   <link rel="stylesheet" href="/admin/admin-ui.css">
+  <link rel="stylesheet" href="/admin/operations-ui.css">
 </head>
 <body>
 <header><div class="brand">Harry<span>Phantom</span> <small> / ADMIN</small></div><small>Private support workspace</small></header>
-<nav class="admin-quicknav" aria-label="Admin sections"><a href="#overview">Overview</a><a href="#analytics">Analytics</a><a href="#bookings">Bookings</a><a href="#customers">Customers</a><a href="#invoice-create">Invoices</a><a href="#guides">Guides</a><a href="/admin/communications.html">Communications ↗</a></nav>
+<nav class="admin-quicknav" aria-label="Admin sections"><a href="#overview">Overview</a><a href="#operations">Operations</a><a href="#analytics">Analytics</a><a href="#bookings">Bookings</a><a href="#customers">Customers</a><a href="#invoice-create">Invoices</a><a href="#guides">Guides</a><a href="/admin/communications.html">Communications ↗</a></nav>
 <main>
   <div class="top"><div><h1>Support Dashboard</h1><p><a href="/admin/communications.html">Open Customer Communications ↗</a></p><p class="sub">Manage customer tickets, priorities and customer replies.</p></div><div class="actions"><button id="exportBtn" class="secondary" type="button">Export CSV</button><button id="refreshBtn" type="button">Refresh tickets</button></div></div>
   <div id="notice" role="status" aria-live="polite">Checking secure admin session…</div>
@@ -36,6 +37,24 @@
     <div class="stat"><small>Open</small><strong id="openCount">—</strong></div>
     <div class="stat"><small>In progress</small><strong id="progressCount">—</strong></div>
     <div class="stat"><small>Resolved / closed</small><strong id="doneCount">—</strong></div><div class="stat"><small>Urgent priority</small><strong id="urgentCount">—</strong></div>
+  </section>
+  <section id="operations" class="panel ops-shell" aria-label="Operations centre">
+    <div class="ops-head"><div><h2>Operations centre</h2><p>Live workload, customer activity and cash collection signals from your records.</p></div><div class="ops-range"><label for="opsDays" class="sub">Reporting period</label><select id="opsDays"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select><button id="refreshOps" class="secondary" type="button">Refresh report</button></div></div>
+    <div class="ops-kpis">
+      <div class="ops-kpi"><small>Active tickets</small><strong id="opsActive">—</strong><span id="opsUrgent">Urgent: —</span></div>
+      <div class="ops-kpi"><small>Needs attention</small><strong id="opsAttention">—</strong><span id="opsAging">Older than 48h: —</span></div>
+      <div class="ops-kpi"><small>Invoices in period</small><strong id="opsInvoices">—</strong><span id="opsUnpaid">Unpaid: —</span></div>
+      <div class="ops-kpi"><small>Customer base</small><strong id="opsCustomers">—</strong><span id="opsNewCustomers">New in period: —</span></div>
+    </div>
+    <div class="ops-grid">
+      <div class="ops-box"><h3>Ticket workload by category</h3><div id="opsCategories" class="ops-bars"><div class="ops-empty">Loading report…</div></div></div>
+      <div class="ops-box"><h3>Open ticket priorities</h3><div id="opsPriorities" class="ops-bars"><div class="ops-empty">Loading report…</div></div></div>
+      <div class="ops-box"><h3>Tickets requiring attention</h3><div class="ops-table-wrap" id="opsAttentionList"><div class="ops-empty">Loading…</div></div></div>
+      <div class="ops-box"><h3>Overdue invoices</h3><div class="ops-table-wrap" id="opsOverdue"><div class="ops-empty">Loading…</div></div></div>
+      <div class="ops-box"><h3>Invoice totals by currency</h3><div class="ops-table-wrap" id="opsRevenue"><div class="ops-empty">Loading…</div></div></div>
+      <div class="ops-box"><h3>Most active customers</h3><div class="ops-table-wrap" id="opsTopCustomers"><div class="ops-empty">Loading…</div></div></div>
+    </div>
+    <div class="ops-foot" id="opsUpdated">Report values are calculated from existing tickets, invoices, customer records and anonymous traffic data. Currency totals remain separate.</div>
   </section>
   <section id="bookings" class="panel invoice-panel" aria-label="Consultation bookings">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Consultation Bookings</h2><small class="sub">Requests submitted through the customer booking page. Manage each request in Ticket Details.</small></div><button id="refreshBookings" class="secondary" type="button">Refresh bookings</button></div>
@@ -189,6 +208,42 @@
     } catch (error) {
       targets.forEach(id => document.getElementById(id).textContent = error.message);
     }
+  }
+
+
+  function opsBars(targetId,rows,labelKey,valueKey){
+    const el=document.getElementById(targetId);if(!rows||!rows.length){el.innerHTML='<div class="ops-empty">No records for this period.</div>';return;}
+    const max=Math.max(1,...rows.map(r=>Number(r[valueKey])||0));
+    el.innerHTML=rows.map(r=>{const label=esc(r[labelKey]||"Unknown"),v=Number(r[valueKey])||0;return '<div class="ops-bar"><span title="'+label+'">'+label+'</span><div class="ops-track"><div class="ops-fill" style="width:'+Math.max(2,v/max*100)+'%"></div></div><strong>'+v+'</strong></div>';}).join("");
+  }
+  function opsTable(targetId,headers,rows,empty){
+    const el=document.getElementById(targetId);if(!rows||!rows.length){el.innerHTML='<div class="ops-empty">'+empty+'</div>';return;}
+    el.innerHTML='<table class="ops-table"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+  }
+  async function loadOperations(){
+    const days=document.getElementById("opsDays").value;
+    ["opsCategories","opsPriorities","opsAttentionList","opsOverdue","opsRevenue","opsTopCustomers"].forEach(id=>document.getElementById(id).innerHTML='<div class="ops-empty">Loading report…</div>');
+    try{
+      const response=await fetch("/api/admin/operations?days="+encodeURIComponent(days),{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const d=await response.json();if(!response.ok||!d.success)throw new Error(d.error||"Operations report failed.");
+      const t=d.tickets||{},i=d.invoices||{},c=d.customers||{};
+      document.getElementById("opsActive").textContent=(Number(t.open)||0)+(Number(t.in_progress)||0);
+      document.getElementById("opsUrgent").textContent="Urgent active: "+(t.urgent||0);
+      document.getElementById("opsAttention").textContent=(t.attention||[]).length;
+      document.getElementById("opsAging").textContent="Older than 48h: "+(t.aging?.older_48h||0)+" · 7d: "+(t.aging?.older_7d||0);
+      document.getElementById("opsInvoices").textContent=i.count||0;
+      document.getElementById("opsUnpaid").textContent="Unpaid invoices: "+(i.unpaid_count||0);
+      document.getElementById("opsCustomers").textContent=c.total||0;
+      document.getElementById("opsNewCustomers").textContent="Active/new in period: "+(c.new_in_period||0);
+      opsBars("opsCategories",t.categories||[],"category","count");
+      opsBars("opsPriorities",t.priorities||[],"priority","count");
+      opsTable("opsAttentionList",["Ticket / customer","Priority","Age"],(t.attention||[]).map(x=>'<tr><td><strong>'+esc(x.ticket_number)+'</strong><br>'+esc(x.customer_name)+'</td><td><span class="ops-tag '+esc(x.priority)+'">'+esc(x.priority)+'</span></td><td>'+esc(x.age_hours)+'h</td></tr>'),"No tickets currently flagged for attention.");
+      opsTable("opsOverdue",["Invoice","Customer","Amount","Due"],(i.overdue||[]).map(x=>'<tr><td><strong>'+esc(x.invoice_number)+'</strong><br><span class="ops-tag overdue">Overdue</span></td><td>'+esc(x.customer_name)+'</td><td>'+esc(invoiceMoney(x.total,x.currency))+'</td><td>'+esc(x.due_date)+'</td></tr>'),"No overdue unpaid invoices with due dates.");
+      opsTable("opsRevenue",["Currency","Status","Invoices","Total"],(i.currencies||[]).map(x=>'<tr><td><strong>'+esc(x.currency)+'</strong></td><td>'+esc(x.payment_status)+'</td><td>'+esc(x.count)+'</td><td>'+esc(invoiceMoney(x.amount,x.currency))+'</td></tr>'),"No invoices in this reporting period.");
+      opsTable("opsTopCustomers",["Customer","Tickets","Last activity"],(c.top||[]).map(x=>'<tr><td>'+esc(x.customer_name||x.customer_email)+'<br><span class="sub">'+esc(x.customer_email)+'</span></td><td>'+esc(x.ticket_count)+'</td><td>'+esc(x.last_seen||"—")+'</td></tr>'),"No customer ticket activity in this period.");
+      const stamp=d.generated_at?new Date(d.generated_at).toLocaleString("en-PK",{timeZone:"Asia/Karachi"}):"";
+      document.getElementById("opsUpdated").textContent="Report updated "+stamp+". Invoice totals are grouped by currency and are not combined.";
+    }catch(e){["opsCategories","opsPriorities","opsAttentionList","opsOverdue","opsRevenue","opsTopCustomers"].forEach(id=>document.getElementById(id).innerHTML='<div class="ops-empty">'+esc(e.message)+'</div>');}
   }
 
   let adminGuides=[];
@@ -629,6 +684,8 @@
   }
 
   document.getElementById("refreshGuides").addEventListener("click",loadGuides);
+  document.getElementById("refreshOps").addEventListener("click",loadOperations);
+  document.getElementById("opsDays").addEventListener("change",loadOperations);
   document.getElementById("guideEditor").addEventListener("submit",saveGuide);
   document.getElementById("newGuide").addEventListener("click",resetGuideEditor);
   document.getElementById("deleteGuide").addEventListener("click",deleteGuide);
@@ -658,6 +715,7 @@
   searchInput.addEventListener("keydown", event => { if (event.key === "Enter") loadTickets(); });
   statusFilter.addEventListener("change", loadTickets);
   loadTickets();
+  loadOperations();
   loadBookings();
   loadGuides();
   loadAnalytics();
