@@ -114,3 +114,8 @@ For technical assistance, business enquiries or customised IT support quotations
 - [What Is My IP Address](https://harryphantom.com/what-is-my-ip): View the public IP address and available approximate network details.
 - [DNS Lookup](https://harryphantom.com/dns-lookup): Query A, AAAA, MX, NS, TXT and CNAME records using a public DNS resolver.
 - [Browser and Device Check](https://harryphantom.com/browser-check): View browser-provided platform, language, screen and timezone details.
+
+
+## Network and MikroTik Services
+- [MikroTik RouterOS Configuration](https://harryphantom.com/mikrotik-configuration): Remote-first support scoping for MikroTik router setup, firewall and NAT, VLANs, DHCP, wireless, VPN, routing, bandwidth management and troubleshooting. Device model, RouterOS version and authorized access are reviewed before work.
+- Network and connectivity troubleshooting, LAN and Wi-Fi planning, firewall and VPN configuration discussions, DNS and DHCP troubleshooting.
