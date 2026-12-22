@@ -122,3 +122,7 @@ For technical assistance, business enquiries or customised IT support quotations
 
 - [Password Generator](https://harryphantom.com/password-generator): Generate random passwords locally in the browser; generated passwords are not submitted to HarryPhantom.
 - [URL Encoder and Decoder](https://harryphantom.com/url-encoder-decoder): Encode and decode URL components locally in the browser.
+
+- [QR Code Generator](https://harryphantom.com/qr-code-generator): Create and download QR codes for links or text in the browser.
+- [JSON Formatter and Validator](https://harryphantom.com/json-formatter): Format, minify and validate JSON locally in the browser.
+- [Base64 Encoder and Decoder](https://harryphantom.com/base64-converter): Encode and decode UTF-8 text using Base64 in the browser.
