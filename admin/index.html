@@ -237,7 +237,8 @@
       document.getElementById("opsUnpaid").textContent="Unpaid invoices: "+(i.unpaid_count||0);
       document.getElementById("opsCustomers").textContent=c.total||0;
       document.getElementById("opsNewCustomers").textContent="Active/new in period: "+(c.new_in_period||0);
-      opsTable("opsTrend",["Date","Created","Completed"],(t.trend||[]).map(x=>"<tr><td>"+esc(x.day)+"</td><td>"+esc(x.created)+"</td><td>"+esc(x.completed)+"</td></tr>"),"No ticket activity in this period.");\n      opsBars("opsCategories",t.categories||[],"category","count");
+      opsTable("opsTrend",["Date","Created","Completed"],(t.trend||[]).map(x=>"<tr><td>"+esc(x.day)+"</td><td>"+esc(x.created)+"</td><td>"+esc(x.completed)+"</td></tr>"),"No ticket activity in this period.");
+      opsBars("opsCategories",t.categories||[],"category","count");
       opsBars("opsPriorities",t.priorities||[],"priority","count");
       opsTable("opsAttentionList",["Ticket / customer","Priority","Age"],(t.attention||[]).map(x=>'<tr><td><button type="button" class="secondary ops-open-ticket" data-ticket="'+esc(x.ticket_number)+'">'+esc(x.ticket_number)+'</button><br>'+esc(x.customer_name)+'</td><td><span class="ops-tag '+esc(x.priority)+'">'+esc(x.priority)+'</span></td><td>'+esc(x.age_hours)+'h</td></tr>'),"No tickets currently flagged for attention.");
       opsTable("opsOverdue",["Invoice","Customer","Amount","Due"],(i.overdue||[]).map(x=>'<tr><td><strong>'+esc(x.invoice_number)+'</strong><br><span class="ops-tag overdue">Overdue</span></td><td>'+esc(x.customer_name)+'</td><td>'+esc(invoiceMoney(x.total,x.currency))+'</td><td>'+esc(x.due_date)+'</td></tr>'),"No overdue unpaid invoices with due dates.");
