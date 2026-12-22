@@ -283,3 +283,10 @@ textarea{resize:vertical}
 .footer-bottom span{
   color:#b8c9e8;
 }
+
+
+/* Persistent customer contact shortcut */
+.hp-chat-fab{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;padding:13px 17px;border:1px solid rgba(112,226,255,.45);border-radius:999px;background:linear-gradient(120deg,#102b42,#0b1b2b);color:#eaf8ff;box-shadow:0 12px 36px #0008;font:600 12px var(--font);transition:transform .2s,border-color .2s}
+.hp-chat-fab span:first-child{font-size:18px;color:#70e2ff}.hp-chat-fab:hover{transform:translateY(-3px);border-color:#70e2ff}
+@media(max-width:600px){.hp-chat-fab{right:12px;bottom:12px;padding:12px 14px;font-size:11px}}
+@media print{.hp-chat-fab,.site-header,.footer{display:none!important}}
