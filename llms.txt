@@ -167,3 +167,7 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Project Cost Estimator](https://harryphantom.com/project-cost-estimator): Estimate labour, expenses, contingency and discounts for project planning.
 - [PDF Page Organizer](https://harryphantom.com/pdf-page-organizer): Reorder, rotate and remove PDF pages in the browser before exporting a new document.
 - [PDF Page Number and Watermark Tool](https://harryphantom.com/pdf-page-number-watermark): Add page numbers or visible text watermarks to PDF documents in the browser.
+- [CSV to JSON Converter](https://harryphantom.com/csv-to-json-converter): Convert CSV data into JSON objects locally in the browser.
+- [Regular Expression Tester](https://harryphantom.com/regex-tester): Test JavaScript regular expressions, flags, matches and capture groups against sample text.
+- [Text to URL Slug Generator](https://harryphantom.com/text-to-slug-generator): Create lowercase, URL-friendly slugs from titles and phrases.
+- [HTML Entity Encoder and Decoder](https://harryphantom.com/html-entity-encoder-decoder): Encode special characters as HTML entities or decode entities into text.
