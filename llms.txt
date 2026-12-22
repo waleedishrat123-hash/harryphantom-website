@@ -229,3 +229,12 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Cron Expression Builder & Explainer](https://harryphantom.com/cron-expression-explainer): Build common cron schedules and inspect the five standard fields with presets.
 - [Project Time Tracker & Timesheet](https://harryphantom.com/time-tracker-timesheet): Track project work sessions, calculate billable time and export a timesheet CSV.
 - [Project Timeline & Milestone Planner](https://harryphantom.com/project-timeline-planner): Plan tasks, owners, start dates and durations, calculate finish dates and export a project plan.
+
+
+## Advanced Workflow Tools
+- [Cash Flow Forecast & Scenario Planner](https://harryphantom.com/cashflow-scenario-planner): Model monthly cash flow with best, base and worst-case scenarios and export a forecast.
+- [IT Change & Rollback Planner](https://harryphantom.com/it-change-rollback-planner): Create risk-scored change plans with implementation, validation, communications and rollback steps.
+- [Image Contact Sheet & Proofing Board](https://harryphantom.com/image-contact-sheet-maker): Create a labelled contact sheet from multiple images and export one PNG proofing board.
+- [SEO Keyword Cannibalization Mapper](https://harryphantom.com/seo-keyword-cannibalization-mapper): Find keywords mapped to multiple URLs from CSV data and export a review report.
+- [JSON Schema Workbench & Validator](https://harryphantom.com/json-schema-workbench): Validate JSON against a practical schema subset and generate starter schemas from sample data.
+- [RACI Responsibility Matrix Builder](https://harryphantom.com/raci-matrix-builder): Create project responsibility matrices and export assignments for teams.
