@@ -238,3 +238,15 @@ For technical assistance, business enquiries or customised IT support quotations
 - [SEO Keyword Cannibalization Mapper](https://harryphantom.com/seo-keyword-cannibalization-mapper): Find keywords mapped to multiple URLs from CSV data and export a review report.
 - [JSON Schema Workbench & Validator](https://harryphantom.com/json-schema-workbench): Validate JSON against a practical schema subset and generate starter schemas from sample data.
 - [RACI Responsibility Matrix Builder](https://harryphantom.com/raci-matrix-builder): Create project responsibility matrices and export assignments for teams.
+
+## New Accounting and Finance Tools
+- [VAT & GST Calculator](https://harryphantom.com/vat-gst-calculator): Calculate tax-exclusive and tax-inclusive totals using a configurable rate and discount.
+- [Budget vs Actual Analyzer](https://harryphantom.com/budget-vs-actual): Compare planned and actual business revenue or expenses and calculate variance.
+- [Sales Commission Calculator](https://harryphantom.com/sales-commission-calculator): Calculate commission payouts and target bonuses.
+- [Financial Ratio Analyzer](https://harryphantom.com/financial-ratio-analyzer): Calculate liquidity, leverage and profitability ratios from entered figures.
+- [MRR & ARR Revenue Calculator](https://harryphantom.com/mrr-arr-calculator): Estimate recurring revenue and churn-adjusted revenue movement.
+
+## New IT and Productivity Tools
+- [IT Asset Register](https://harryphantom.com/it-asset-register): Create a browser-based hardware and software inventory and export it.
+- [SLA Response & Resolution Planner](https://harryphantom.com/sla-response-planner): Estimate ticket deadlines using working hours and target durations.
+- [Meeting Minutes & Action Tracker](https://harryphantom.com/meeting-action-tracker): Record decisions, owners, due dates and action statuses.
