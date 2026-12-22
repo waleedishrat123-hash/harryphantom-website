@@ -1,0 +1,35 @@
+/* HarryPhantom premium tools workspace */
+:root{--tool-accent:#58baff;--tool-accent-rgb:88,186,255}
+body[data-tool-category="accounting-finance"]{--tool-accent:#6ee0b2;--tool-accent-rgb:110,224,178}
+body[data-tool-category="it-networking"]{--tool-accent:#63c8ff;--tool-accent-rgb:99,200,255}
+body[data-tool-category="editing-design"]{--tool-accent:#c39aff;--tool-accent-rgb:195,154,255}
+body[data-tool-category="seo-website"]{--tool-accent:#f2bd68;--tool-accent-rgb:242,189,104}
+body[data-tool-category="developer-data"]{--tool-accent:#75d8e6;--tool-accent-rgb:117,216,230}
+body[data-tool-category="productivity"]{--tool-accent:#ff9eb6;--tool-accent-rgb:255,158,182}
+.tool-workspace{position:relative;isolation:isolate;max-width:1100px;margin:0 auto}
+.tool-workspace:before{content:"";position:absolute;z-index:-1;inset:0 -5vw auto;height:360px;pointer-events:none;background:radial-gradient(ellipse at 15% 0%,rgba(var(--tool-accent-rgb),.14),transparent 60%)}
+.tool-workspace .page-hero{padding-top:112px;padding-bottom:54px}
+.tool-workspace .page-hero h1{max-width:900px}
+.tool-workspace .tool{max-width:1100px}
+.tool-workspace .panel,.tool-workspace .content-card{position:relative;border:1px solid rgba(var(--tool-accent-rgb),.22);border-radius:18px;background:linear-gradient(145deg,rgba(16,29,48,.96),rgba(9,17,30,.98));box-shadow:0 22px 65px rgba(0,0,0,.18);padding:clamp(19px,3vw,30px)}
+.tool-workspace .panel:before,.tool-workspace .content-card:before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--tool-accent),transparent);opacity:.65}
+.tool-workspace .panel h2,.tool-workspace .panel h3,.tool-workspace .content-card h2{font-family:var(--display);letter-spacing:-.035em}
+.tool-workspace .panel label,.tool-workspace .content-card label{color:#c7d5e8;font-size:.78rem;font-weight:600;letter-spacing:.01em}
+.tool-workspace .panel input,.tool-workspace .panel select,.tool-workspace .panel textarea,.tool-workspace .content-card input,.tool-workspace .content-card select,.tool-workspace .content-card textarea{background:#080f1b;border:1px solid rgba(151,181,218,.24);border-radius:9px;padding:13px 14px;min-height:45px;transition:border-color .2s,box-shadow .2s}
+.tool-workspace .panel input:focus,.tool-workspace .panel select:focus,.tool-workspace .panel textarea:focus{border-color:var(--tool-accent);box-shadow:0 0 0 3px rgba(var(--tool-accent-rgb),.12)}
+.tool-workspace .button-primary{background:linear-gradient(110deg,var(--tool-accent),#d4f4ff);color:#06111c}
+.tool-workspace .button-outline{border-color:rgba(var(--tool-accent-rgb),.45)}
+.tool-workspace .result,.tool-workspace .out{border:1px solid rgba(var(--tool-accent-rgb),.24);background:rgba(var(--tool-accent-rgb),.055);border-radius:12px;padding:17px}
+.tool-workspace table{border-collapse:separate;border-spacing:0;width:100%;overflow:hidden;border:1px solid rgba(151,181,218,.16);border-radius:12px}
+.tool-workspace th{background:rgba(var(--tool-accent-rgb),.10);color:#dcecff;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.tool-workspace td,.tool-workspace th{padding:12px;border-bottom:1px solid rgba(151,181,218,.13)}
+.tool-workspace tr:last-child td{border-bottom:0}
+.tool-workspace .muted,.tool-workspace .form-hint{color:#9aabc2;line-height:1.7}
+.tool-workspace .tool-back{display:inline-flex;gap:8px;align-items:center;color:#a8d9ff;font-size:.82rem;margin:18px 0}
+.tool-workspace .tool-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.tool-workspace .tool-toolbar .eyebrow{color:var(--tool-accent)}
+.tool-workspace .tool-status{display:inline-flex;align-items:center;gap:8px;color:#9cb1c9;font-size:.75rem}
+.tool-workspace .tool-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#63dfb0;box-shadow:0 0 12px #63dfb0}
+.tool-workspace .package-grid{gap:14px}
+@media(max-width:650px){.tool-workspace .page-hero{padding-top:80px}.tool-workspace table{display:block;overflow-x:auto;white-space:nowrap}.tool-workspace .panel,.tool-workspace .content-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){.tool-workspace *{transition:none!important}}
