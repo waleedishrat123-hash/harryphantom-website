@@ -32,7 +32,7 @@ if (!document.querySelector('script[data-hp-analytics]')) {
 (function(){
  if(document.querySelector(".hp-chat-launcher"))return;
  const root=document.createElement("div");root.className="hp-chat-widget";
- root.innerHTML='<button class="hp-chat-launcher" type="button" aria-expanded="false">Chat with support <span aria-hidden="true">↗</span></button><section class="hp-chat-panel" hidden aria-label="HarryPhantom chat"><header><strong>HarryPhantom Support</strong><button type="button" class="hp-chat-close" aria-label="Close chat">×</button><small>Send a message. Replies may not be instant.</small></header><div class="hp-chat-content"></div></section>';
+ root.innerHTML='<a class="hp-whatsapp-launcher" href="https://wa.me/923024890090" target="_blank" rel="noopener noreferrer" aria-label="Chat with HarryPhantom on WhatsApp"><span aria-hidden="true">◉</span> WhatsApp</a><button class="hp-chat-launcher" type="button" aria-expanded="false">Chat with support <span aria-hidden="true">↗</span></button><section class="hp-chat-panel" hidden aria-label="HarryPhantom chat"><header><strong>HarryPhantom Support</strong><button type="button" class="hp-chat-close" aria-label="Close chat">×</button><small>Send a message. Replies may not be instant.</small></header><div class="hp-chat-content"></div></section>';
  document.body.appendChild(root);
  const launcher=root.querySelector(".hp-chat-launcher"),panel=root.querySelector(".hp-chat-panel"),content=root.querySelector(".hp-chat-content"),close=root.querySelector(".hp-chat-close");
  let token=localStorage.getItem("hp_chat_token")||"",poller=null,lastId=0;
