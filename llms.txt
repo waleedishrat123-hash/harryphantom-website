@@ -191,3 +191,12 @@ For technical assistance, business enquiries or customised IT support quotations
 ## Batch Processing and Data Workflows
 - [Batch Image Converter](https://harryphantom.com/batch-image-converter): Convert and resize multiple images locally and download results as a ZIP archive.
 - [CSV Data Cleaner and Analyzer](https://harryphantom.com/csv-data-cleaner): Clean CSV rows, remove duplicates and empty rows, review column statistics, and export CSV or JSON.
+
+
+## Advanced Accounting and Finance Tools
+- [Cash Flow Forecast Planner](https://harryphantom.com/cash-flow-forecast): Forecast 6–24 months of cash inflows, outflows and closing balances, test revenue growth and identify potential cash shortfalls.
+- [Bank Statement Reconciliation](https://harryphantom.com/bank-reconciliation-tool): Compare bank statement CSV transactions with your book records, suggest date/amount matches and export unmatched items.
+- [Accounts Receivable & Payable Tracker](https://harryphantom.com/receivables-payables-tracker): Track customer invoices and supplier bills, partial payments, due dates, overdue balances and outstanding totals.
+- [Asset Depreciation Calculator](https://harryphantom.com/asset-depreciation-calculator): Build straight-line or declining-balance depreciation schedules and review annual book values.
+- [Break-Even & Contribution Analysis](https://harryphantom.com/break-even-analysis-calculator): Calculate break-even units and revenue, contribution per unit, target-profit sales and margin of safety.
+- [Loan & EMI Amortization Calculator](https://harryphantom.com/loan-amortization-calculator): Estimate monthly repayments, total interest, payoff duration and a full amortization schedule with extra payments.
