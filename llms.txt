@@ -200,3 +200,17 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Asset Depreciation Calculator](https://harryphantom.com/asset-depreciation-calculator): Build straight-line or declining-balance depreciation schedules and review annual book values.
 - [Break-Even & Contribution Analysis](https://harryphantom.com/break-even-analysis-calculator): Calculate break-even units and revenue, contribution per unit, target-profit sales and margin of safety.
 - [Loan & EMI Amortization Calculator](https://harryphantom.com/loan-amortization-calculator): Estimate monthly repayments, total interest, payoff duration and a full amortization schedule with extra payments.
+
+
+## More IT, Creative, SEO, Developer and Productivity Tools
+- [Network Bandwidth & Transfer Time Calculator](https://harryphantom.com/network-bandwidth-calculator): Estimate transfer duration from file size, connection speed and expected network efficiency.
+- [IPv6 Address Validator](https://harryphantom.com/ipv6-address-checker): Check IPv6 address syntax and identify common address types.
+- [Favicon & App Icon Generator](https://harryphantom.com/favicon-generator): Create branded PNG favicon icons from initials and custom colors.
+- [SVG Optimizer & Cleaner](https://harryphantom.com/svg-optimizer): Remove comments and redundant whitespace, compare file size and download cleaned SVG.
+- [Search Snippet & Meta Tag Preview](https://harryphantom.com/meta-tag-preview): Preview page titles and descriptions and generate copy-ready meta tags.
+- [Keyword Density & Content Analyzer](https://harryphantom.com/keyword-density-checker): Count words, unique terms and target keyword occurrences in page copy.
+- [XML Sitemap Validator](https://harryphantom.com/sitemap-xml-validator): Validate sitemap XML parsing and check absolute URL entries.
+- [JWT Decoder & Claims Inspector](https://harryphantom.com/jwt-decoder): Decode JWT headers and claims locally; signature verification is not performed.
+- [Markdown Editor & Preview](https://harryphantom.com/markdown-preview): Write Markdown and preview basic headings, paragraphs, lists and emphasis.
+- [Meeting Cost Calculator](https://harryphantom.com/meeting-cost-calculator): Estimate meeting, monthly and annual costs from attendees, rates and duration.
+- [Pomodoro Focus Timer](https://harryphantom.com/pomodoro-focus-timer): Run configurable focus and break sessions with a completed-session counter.
