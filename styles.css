@@ -330,3 +330,89 @@ textarea{resize:vertical}
 .nav .nav-dropdown-panel a{display:block!important;width:100%!important;box-sizing:border-box!important;padding:10px 12px!important;margin:0!important;border:0!important;border-radius:7px!important;color:#c3d2e7!important;font-size:12px!important;line-height:1.45!important;text-align:left!important;white-space:normal!important}
 .nav .nav-dropdown-panel a:hover{background:#142b44!important;color:#fff!important}
 @media(max-width:800px){.nav .nav-dropdown{width:100%!important;align-self:stretch!important}.nav .nav-dropdown-trigger{width:100%!important;justify-content:flex-start!important;padding:13px 12px!important}.nav .nav-dropdown-panel{position:static!important;width:100%!important;max-width:none!important;max-height:42vh!important;margin:6px 0 10px!important;box-shadow:none!important}}
+
+
+/* HarryPhantom visual refresh — varied page identities, richer surfaces */
+:root{
+ --bg:#080b12;--panel:#101722;--panel2:#151e2b;--text:#f6f5f1;--muted:#a6adba;
+ --blue:#70a7ff;--cyan:#7ce4dc;--line:rgba(190,202,220,.15);
+ --accent:#80aaff;--accent-soft:rgba(128,170,255,.13);
+}
+body{background:radial-gradient(ellipse at 82% 4%,rgba(50,74,117,.19),transparent 34%),#080b12}
+.site-header{width:min(1320px,calc(100% - 64px));border-bottom-color:rgba(190,202,220,.11)}
+.brand-mark{border-radius:12px;background:linear-gradient(145deg,#172d4b,#101a2a);border-color:#7faeff;box-shadow:0 8px 30px #4179ce22}
+.nav{gap:clamp(13px,1.65vw,26px);font-size:11px}
+.nav a{white-space:nowrap}
+.nav .nav-cta{background:linear-gradient(135deg,#172944,#101b2c);border-color:#759eea70;border-radius:999px;padding:12px 18px}
+.button{border-radius:999px;padding:15px 22px}
+.button-primary{background:linear-gradient(110deg,#b4d2ff,#80e1db);box-shadow:0 9px 28px #75b5ff20}
+.hero{min-height:720px}
+.hero h1{font-size:clamp(60px,7.3vw,96px);letter-spacing:-.085em}
+.hero-visual{filter:saturate(.88)}
+.core-card{border-radius:24px;background:linear-gradient(145deg,#1a2b43eF,#0c1422f5);border-color:#8bb7ef45}
+.service-card,.content-card,.package-card,.contact-form{border-radius:18px;box-shadow:0 18px 60px #00000018}
+.service-card{background:linear-gradient(145deg,#131e2d,#0c131e);padding:30px}
+.service-card:hover{transform:translateY(-7px);box-shadow:0 22px 60px #0005}
+.service-icon{border-radius:13px;background:linear-gradient(145deg,#203b5b,#152438);border-color:#719edb55}
+.trust-strip{background:linear-gradient(90deg,#111a28,#0c1420 50%,#151b28)}
+.section{padding-block:135px}
+.approach-section,.faq-section{background:linear-gradient(120deg,#111a27,#0c121d 65%,#101b27)}
+.cta-band{border-radius:24px;background:radial-gradient(ellipse at 15% 110%,#276b6a55,transparent 48%),radial-gradient(ellipse at 85% 0%,#37588c55,transparent 45%),#111b2a}
+.footer{background:#05080e}
+.page-hero{padding-top:125px;padding-bottom:95px}
+.page-hero h1{max-width:1000px;font-size:clamp(3.2rem,6.5vw,6.1rem);letter-spacing:-.075em}
+.page-hero p{font-size:1.05rem;max-width:690px}
+.content-card{background:linear-gradient(145deg,#151e2b,#0d141f)}
+.ceo-panel{border-radius:28px;background:radial-gradient(circle at 8% 50%,#a47b4422,transparent 42%),linear-gradient(125deg,#20202a,#101720 70%);border-color:#c6a16a55}
+.ceo-monogram{border-radius:26px;background:linear-gradient(145deg,#765b3e,#29232a);border:1px solid #d6b47b66;color:#fff1d7}
+.package-card{background:linear-gradient(155deg,#17202d,#0d141e);border:1px solid #9aa9c322;padding:34px}
+.package-card.featured{background:radial-gradient(ellipse at 50% 0%,#426a9b55,transparent 65%),linear-gradient(155deg,#1b2b42,#111a27);border-color:#9bbfff80;transform:translateY(-10px)}
+.package-card .price{color:#a8c9ff}
+.contact-section{gap:clamp(40px,8vw,120px)}
+.contact-copy{padding:35px 0}
+.contact-form{background:linear-gradient(145deg,#192333,#0e151f);border-color:#83a7d044;padding:36px}
+input,select,textarea{border-radius:10px;background:#0b121c;border-color:#39475a;padding:14px 15px}
+input:focus,select:focus,textarea:focus{border-color:#91b8ff;box-shadow:0 0 0 3px #91b8ff18}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px 24px;padding-bottom:22px}
+
+/* Services page: editorial service catalogue with emerald details */
+body:has(.service-grid) .section-heading .eyebrow{color:#8fe0c4}
+body:has(.service-grid) .service-card:nth-child(3n+1) .service-icon{background:#17372f;color:#9aebc9;border-color:#4a9d7a66}
+body:has(.service-grid) .service-card:nth-child(3n+2) .service-icon{background:#202c48;color:#a8c2ff;border-color:#6687c866}
+body:has(.service-grid) .service-card:nth-child(3n) .service-icon{background:#382b42;color:#e1b2ed;border-color:#a56db566}
+body:has(.service-grid) .service-card-feature{background:linear-gradient(145deg,#17352f,#101c22)}
+
+/* Packages: premium proposal feel, amber accent */
+body:has(.package-grid){background:radial-gradient(ellipse at 75% 5%,#80613b22,transparent 36%),#0c0d12}
+body:has(.package-grid) .eyebrow,body:has(.package-grid) .breadcrumb a{color:#e6bd82}
+body:has(.package-grid) .button-primary{background:linear-gradient(110deg,#f1d2a0,#c99c68);color:#21170d}
+body:has(.package-grid) .package-card.featured{border-color:#d6ae7b88;background:radial-gradient(ellipse at 50% 0%,#a47b4444,transparent 65%),linear-gradient(155deg,#29231e,#15151a)}
+body:has(.package-grid) .package-card .price{color:#e7c28e}
+
+/* About: warmer founder-story palette */
+body:has(.ceo-panel){background:radial-gradient(ellipse at 18% 12%,#76563a26,transparent 35%),#0d0e13}
+body:has(.ceo-panel) .eyebrow{color:#dfb783}
+body:has(.ceo-panel) .page-hero h1 .gradient-text{background-image:linear-gradient(100deg,#fff0d8,#d8ad79,#e6c9a1)}
+body:has(.ceo-panel) .ceo-panel{padding:clamp(28px,5vw,62px)}
+
+/* Contact: light, high-contrast editorial panel */
+body:has(.contact-direct){background:radial-gradient(ellipse at 80% 20%,#345b7133,transparent 36%),#0b1118}
+body:has(.contact-direct) .contact-copy h2{font-size:clamp(48px,6vw,76px)}
+body:has(.contact-direct) .contact-form{background:#f0f3f5;color:#17202c;border:0;box-shadow:0 28px 90px #0005}
+body:has(.contact-direct) .contact-form label{color:#39485a}
+body:has(.contact-direct) .contact-form input,body:has(.contact-direct) .contact-form select,body:has(.contact-direct) .contact-form textarea{background:#fff;color:#17202c;border-color:#cbd3dc}
+body:has(.contact-direct) .contact-form input::placeholder,body:has(.contact-direct) .contact-form textarea::placeholder{color:#8793a1}
+body:has(.contact-direct) .contact-form .form-top{color:#596a7e}
+body:has(.contact-direct) .contact-form .form-hint{color:#68788a}
+
+/* Homepage: more open space and layered contrast */
+body:has(.hero-visual) .trust-strip{border-color:#273449}
+body:has(.hero-visual) .hero-copy{max-width:650px}
+body:has(.hero-visual) .hero-visual:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#3b75ae30,transparent 68%);filter:blur(8px)}
+body:has(.hero-visual) .service-card:nth-child(4n){background:linear-gradient(145deg,#172b30,#0c171b)}
+body:has(.hero-visual) .service-card:nth-child(4n) .service-icon{background:#1d403c;color:#9de6d0;border-color:#4a9b8a}
+
+/* Responsive refinements */
+@media(max-width:1050px){.site-header{width:calc(100% - 40px)}.nav{gap:12px}.nav a{font-size:10px}}
+@media(max-width:850px){.site-header{width:calc(100% - 36px)}.nav{gap:0}.package-card.featured{transform:none}.section{padding-block:95px}}
+@media(max-width:600px){.page-hero{padding-top:90px;padding-bottom:65px}.page-hero h1{font-size:clamp(2.7rem,13vw,4rem)}.contact-form{padding:24px}.package-card{padding:27px}.site-header{width:calc(100% - 36px)}}
