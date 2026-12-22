@@ -214,3 +214,18 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Markdown Editor & Preview](https://harryphantom.com/markdown-preview): Write Markdown and preview basic headings, paragraphs, lists and emphasis.
 - [Meeting Cost Calculator](https://harryphantom.com/meeting-cost-calculator): Estimate meeting, monthly and annual costs from attendees, rates and duration.
 - [Pomodoro Focus Timer](https://harryphantom.com/pomodoro-focus-timer): Run configurable focus and break sessions with a completed-session counter.
+
+
+## Advanced Business and Professional Tools
+- [Invoice Aging & Collections Report](https://harryphantom.com/invoice-aging-report): Import invoice data and create aging buckets, overdue balances and a downloadable collections report.
+- [Inventory & Stock Profit Dashboard](https://harryphantom.com/inventory-profit-dashboard): Track quantities, stock value, potential gross profit and reorder alerts with CSV export.
+- [Firewall Rule Planner & Documentation](https://harryphantom.com/firewall-rule-planner): Build firewall rule inventories with source, destination, protocol, ports and actions; export documentation.
+- [Server Log Analyzer & Incident Triage](https://harryphantom.com/server-log-analyzer): Summarize log severity, identify error lines and export filtered troubleshooting data.
+- [Batch Image Resizer & Format Exporter](https://harryphantom.com/image-batch-resizer): Resize multiple images to common dimensions and export PNG, JPEG or WebP files.
+- [Color Contrast & Accessibility Checker](https://harryphantom.com/contrast-accessibility-checker): Test text/background contrast against WCAG AA and AAA thresholds with a live preview.
+- [Hreflang Tag Generator](https://harryphantom.com/hreflang-tag-generator): Generate language and regional alternate link tags for international SEO pages.
+- [HTTP Redirect Rule Generator](https://harryphantom.com/redirect-rule-generator): Generate redirect rule templates for Apache, Nginx and Cloudflare documentation.
+- [API Request Workbench](https://harryphantom.com/api-request-workbench): Send browser-based HTTP requests and inspect status, headers and response bodies; CORS applies.
+- [Cron Expression Builder & Explainer](https://harryphantom.com/cron-expression-explainer): Build common cron schedules and inspect the five standard fields with presets.
+- [Project Time Tracker & Timesheet](https://harryphantom.com/time-tracker-timesheet): Track project work sessions, calculate billable time and export a timesheet CSV.
+- [Project Timeline & Milestone Planner](https://harryphantom.com/project-timeline-planner): Plan tasks, owners, start dates and durations, calculate finish dates and export a project plan.
