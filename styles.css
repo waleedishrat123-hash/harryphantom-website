@@ -617,3 +617,38 @@ body:has(.hero-visual) .service-card:nth-child(4n) .service-icon{background:#1d4
 .industry-agency-page .content-card,.industry-remote-page .content-card,.industry-smb-page .content-card,.industry-startup-page .content-card,.case-studies-page .content-card,.status-page .content-card,.quick-fix-page .content-card,.checklist-page .content-card{border-radius:18px;background:linear-gradient(145deg,#18232c,#101720);border:1px solid color-mix(in srgb,var(--industry-accent) 18%,transparent);padding:clamp(24px,3vw,36px)}
 .industry-agency-page .eyebrow,.industry-remote-page .eyebrow,.industry-smb-page .eyebrow,.industry-startup-page .eyebrow,.case-studies-page .eyebrow,.status-page .eyebrow,.quick-fix-page .eyebrow,.checklist-page .eyebrow{color:var(--industry-accent)}
 @media(max-width:600px){.industry-agency-page .page-hero,.industry-remote-page .page-hero,.industry-smb-page .page-hero,.industry-startup-page .page-hero,.case-studies-page .page-hero,.status-page .page-hero,.quick-fix-page .page-hero,.checklist-page .page-hero{padding-top:95px}}
+
+
+/* Editorial photography layer — meaningful imagery, responsive crops and readable overlays */
+.home-page .hero-visual{isolation:isolate;border-radius:28px;overflow:hidden}
+.home-page .hero-photo{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:cover;object-position:center 45%;border-radius:24px;opacity:.42;filter:saturate(.78) contrast(1.06);z-index:0}
+.home-page .hero-visual:after{content:"";position:absolute;inset:10px;border-radius:24px;background:linear-gradient(180deg,#09121b12 0%,#09121b6b 100%),linear-gradient(90deg,#09121b45,transparent 70%);pointer-events:none;z-index:1}
+.home-page .hero-visual .orbit{z-index:1}.home-page .hero-visual .core-card{z-index:2;backdrop-filter:blur(12px)}
+.page-hero{isolation:isolate}
+.page-hero-media{position:absolute;z-index:0;right:0;top:13%;width:39%;height:75%;margin:0;border-radius:22px;overflow:hidden;border:1px solid #ffffff24;box-shadow:0 25px 80px #0005}
+.page-hero-media img,.editorial-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.page-hero-media:after,.editorial-hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,15,23,.38),transparent 48%),linear-gradient(0deg,rgba(9,15,23,.24),transparent 65%);pointer-events:none}
+.page-hero-media figcaption{position:absolute;z-index:2;bottom:9px;right:12px;font-size:10px;color:#e5edf8;background:#07101bbd;padding:5px 8px;border-radius:6px}
+.page-hero-media figcaption a{color:#b6d8ff;text-decoration:underline}
+.page-hero>:not(.page-hero-media){position:relative;z-index:1;max-width:64%}
+.page-hero .breadcrumb{max-width:100%}
+.page-hero .hero-actions{max-width:70%}
+.guides-hero,.help-hero{position:relative;isolation:isolate;overflow:hidden}
+.editorial-hero-media{position:absolute;z-index:0;right:0;top:10%;width:39%;height:82%;margin:0;border-radius:22px;overflow:hidden;border:1px solid #ffffff24;box-shadow:0 25px 80px #0005}
+.guides-hero>:not(.editorial-hero-media),.help-hero>:not(.editorial-hero-media){position:relative;z-index:1;max-width:62%}
+.guides-hero .eyebrow,.help-hero .eyebrow{max-width:100%}
+.guides-hero h1,.help-hero h1{max-width:62%}
+.guides-hero p,.help-hero p{max-width:58%}
+.about-page .page-hero-media{border-color:#d9b77d40}
+.packages-page .page-hero-media{border-color:#7ecaff38}
+.tools-directory-page .page-hero-media{border-color:#78c9f044}
+.network-support-page .page-hero-media{border-color:#9bd99444}
+@media(max-width:760px){
+ .home-page .hero-visual{min-height:360px;height:360px}
+ .page-hero>:not(.page-hero-media){max-width:100%}
+ .page-hero .hero-actions{max-width:100%}
+ .page-hero-media{position:relative;right:auto;top:auto;width:100%;height:230px;margin:28px 0 0}
+ .guides-hero>:not(.editorial-hero-media),.help-hero>:not(.editorial-hero-media),.guides-hero h1,.help-hero h1,.guides-hero p,.help-hero p{max-width:100%}
+ .editorial-hero-media{position:relative;right:auto;top:auto;width:100%;height:220px;margin:24px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.home-page .hero-visual .orbit{animation:none}}
