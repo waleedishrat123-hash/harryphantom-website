@@ -45,8 +45,10 @@
       <div class="ops-kpi"><small>Needs attention</small><strong id="opsAttention">—</strong><span id="opsAging">Older than 48h: —</span></div>
       <div class="ops-kpi"><small>Invoices in period</small><strong id="opsInvoices">—</strong><span id="opsUnpaid">Unpaid: —</span></div>
       <div class="ops-kpi"><small>Customer base</small><strong id="opsCustomers">—</strong><span id="opsNewCustomers">New in period: —</span></div>
+      <div class="ops-kpi"><small>Website demand</small><strong id="opsViews">—</strong><span id="opsVisitors">Unique sessions: —</span></div>
     </div>
     <div class="ops-grid">
+      <div class="ops-box"><h3>Ticket activity trend</h3><div class="ops-table-wrap" id="opsTrend"><div class="ops-empty">Loading…</div></div></div>
       <div class="ops-box"><h3>Ticket workload by category</h3><div id="opsCategories" class="ops-bars"><div class="ops-empty">Loading report…</div></div></div>
       <div class="ops-box"><h3>Open ticket priorities</h3><div id="opsPriorities" class="ops-bars"><div class="ops-empty">Loading report…</div></div></div>
       <div class="ops-box"><h3>Tickets requiring attention</h3><div class="ops-table-wrap" id="opsAttentionList"><div class="ops-empty">Loading…</div></div></div>
@@ -222,7 +224,7 @@
   }
   async function loadOperations(){
     const days=document.getElementById("opsDays").value;
-    ["opsCategories","opsPriorities","opsAttentionList","opsOverdue","opsRevenue","opsTopCustomers"].forEach(id=>document.getElementById(id).innerHTML='<div class="ops-empty">Loading report…</div>');
+    ["opsTrend","opsCategories","opsPriorities","opsAttentionList","opsOverdue","opsRevenue","opsTopCustomers"].forEach(id=>document.getElementById(id).innerHTML='<div class="ops-empty">Loading report…</div>');
     try{
       const response=await fetch("/api/admin/operations?days="+encodeURIComponent(days),{credentials:"same-origin",headers:{"Accept":"application/json"}});
       const d=await response.json();if(!response.ok||!d.success)throw new Error(d.error||"Operations report failed.");
@@ -235,7 +237,7 @@
       document.getElementById("opsUnpaid").textContent="Unpaid invoices: "+(i.unpaid_count||0);
       document.getElementById("opsCustomers").textContent=c.total||0;
       document.getElementById("opsNewCustomers").textContent="Active/new in period: "+(c.new_in_period||0);
-      opsBars("opsCategories",t.categories||[],"category","count");
+      opsTable("opsTrend",["Date","Created","Completed"],(t.trend||[]).map(x=>"<tr><td>"+esc(x.day)+"</td><td>"+esc(x.created)+"</td><td>"+esc(x.completed)+"</td></tr>"),"No ticket activity in this period.");\n      opsBars("opsCategories",t.categories||[],"category","count");
       opsBars("opsPriorities",t.priorities||[],"priority","count");
       opsTable("opsAttentionList",["Ticket / customer","Priority","Age"],(t.attention||[]).map(x=>'<tr><td><button type="button" class="secondary ops-open-ticket" data-ticket="'+esc(x.ticket_number)+'">'+esc(x.ticket_number)+'</button><br>'+esc(x.customer_name)+'</td><td><span class="ops-tag '+esc(x.priority)+'">'+esc(x.priority)+'</span></td><td>'+esc(x.age_hours)+'h</td></tr>'),"No tickets currently flagged for attention.");
       opsTable("opsOverdue",["Invoice","Customer","Amount","Due"],(i.overdue||[]).map(x=>'<tr><td><strong>'+esc(x.invoice_number)+'</strong><br><span class="ops-tag overdue">Overdue</span></td><td>'+esc(x.customer_name)+'</td><td>'+esc(invoiceMoney(x.total,x.currency))+'</td><td>'+esc(x.due_date)+'</td></tr>'),"No overdue unpaid invoices with due dates.");
