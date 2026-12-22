@@ -98,3 +98,10 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Reviews](https://harryphantom.com/reviews): Genuine feedback policy and invitation to share customer feedback.
 - [Support Status](https://harryphantom.com/status): Contact channels and ticket tracking; no automated live monitoring is currently claimed.
 - [IT Updates](https://harryphantom.com/updates): Email opt-in request handled manually by email.
+
+
+## Customer Communications
+- [Customer Reviews](https://harryphantom.com/reviews): Visitors can submit genuine customer feedback; submissions are moderated before public display.
+- [IT Updates](https://harryphantom.com/updates): Double opt-in email subscription for occasional IT tips and service updates.
+- [Live Chat](https://harryphantom.com/): Website visitors can start an asynchronous support conversation through the site chat widget; replies depend on staff availability.
+- [Customer Communications Admin](https://harryphantom.com/admin/communications.html): Private admin interface for chat, review moderation and newsletter subscriber export; not for public indexing.
