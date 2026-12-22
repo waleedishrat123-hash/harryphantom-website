@@ -26,14 +26,22 @@ if (!document.querySelector('script[data-hp-analytics]')) {
 }
 
 
-// Site-wide WhatsApp contact shortcut (opens WhatsApp; not an always-on live-chat service).
-if (!document.querySelector(".hp-chat-fab")) {
-  const chatLink = document.createElement("a");
-  chatLink.className = "hp-chat-fab";
-  chatLink.href = "https://wa.me/" + SITE_CONFIG.whatsappNumber;
-  chatLink.target = "_blank";
-  chatLink.rel = "noopener noreferrer";
-  chatLink.setAttribute("aria-label", "Chat with HarryPhantom on WhatsApp");
-  chatLink.innerHTML = '<span aria-hidden="true">✆</span><span>Chat on WhatsApp</span>';
-  document.body.appendChild(chatLink);
-}
+
+
+// Persistent customer contact shortcut and asynchronous support chat.
+(function(){
+ if(document.querySelector(".hp-chat-launcher"))return;
+ const root=document.createElement("div");root.className="hp-chat-widget";
+ root.innerHTML='<button class="hp-chat-launcher" type="button" aria-expanded="false">Chat with support <span aria-hidden="true">↗</span></button><section class="hp-chat-panel" hidden aria-label="HarryPhantom chat"><header><strong>HarryPhantom Support</strong><button type="button" class="hp-chat-close" aria-label="Close chat">×</button><small>Send a message. Replies may not be instant.</small></header><div class="hp-chat-content"></div></section>';
+ document.body.appendChild(root);
+ const launcher=root.querySelector(".hp-chat-launcher"),panel=root.querySelector(".hp-chat-panel"),content=root.querySelector(".hp-chat-content"),close=root.querySelector(".hp-chat-close");
+ let token=localStorage.getItem("hp_chat_token")||"",poller=null,lastId=0;
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ function open(){panel.hidden=false;launcher.setAttribute("aria-expanded","true");if(token)renderThread();else renderStart();}
+ function shut(){panel.hidden=true;launcher.setAttribute("aria-expanded","false");if(poller){clearInterval(poller);poller=null;}}
+ launcher.addEventListener("click",()=>panel.hidden?open():shut());close.addEventListener("click",shut);
+ async function api(data){const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Chat request failed.");return d;}
+ function renderStart(){content.replaceChildren();const intro=el("p","hp-chat-intro","Leave your name, email and question. We will reply when a team member is available.");const form=el("form","hp-chat-form");form.innerHTML='<label>Your name<input name="name" maxlength="100" required autocomplete="name"></label><label>Email address<input name="email" type="email" maxlength="254" required autocomplete="email"></label><label>How can we help?<textarea name="message" maxlength="2000" required rows="3"></textarea></label><button type="submit">Start conversation</button><p class="hp-chat-status" role="status"></p>';content.append(intro,form);form.addEventListener("submit",async e=>{e.preventDefault();const b=form.querySelector("button"),status=form.querySelector(".hp-chat-status"),fd=new FormData(form);b.disabled=true;status.textContent="Sending…";try{const d=await api({action:"start",name:fd.get("name"),email:fd.get("email"),message:fd.get("message")});token=d.token;localStorage.setItem("hp_chat_token",token);renderThread();}catch(err){status.textContent=err.message;b.disabled=false;}});}
+ function renderThread(){content.replaceChildren();const log=el("div","hp-chat-log");log.setAttribute("aria-live","polite");const form=el("form","hp-chat-form hp-chat-send");form.innerHTML='<label>Message<textarea name="message" maxlength="2000" required rows="2" placeholder="Write a message…"></textarea></label><button type="submit">Send</button><p class="hp-chat-status" role="status"></p>';content.append(log,form);form.addEventListener("submit",async e=>{e.preventDefault();const input=form.elements.message,b=form.querySelector("button"),status=form.querySelector(".hp-chat-status");b.disabled=true;try{await api({action:"message",token,message:input.value});input.value="";status.textContent="Message sent." ;await poll();}catch(err){status.textContent=err.message;}finally{b.disabled=false;}});poll();if(poller)clearInterval(poller);poller=setInterval(poll,7000);}
+ async function poll(){if(!token)return;try{const d=await api({action:"poll",token});const log=content.querySelector(".hp-chat-log");if(!log)return;log.replaceChildren();for(const m of d.messages||[]){lastId=Math.max(lastId,Number(m.id));const b=el("div","hp-chat-bubble "+(m.sender==="admin"?"hp-chat-agent":"hp-chat-visitor"),m.message);log.append(b);}if(d.status==="closed"){const n=el("p","hp-chat-status","This conversation is closed. Please start a new support request.");content.append(n);}log.scrollTop=log.scrollHeight;}catch(e){if(e.message.includes("session")){localStorage.removeItem("hp_chat_token");token="";if(poller)clearInterval(poller);renderStart();}}}
+})();
