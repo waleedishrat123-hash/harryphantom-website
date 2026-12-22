@@ -1,7 +1,5 @@
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import url('/tool-ui.css');
-500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root{--bg:#070b14;--panel:#0c1321;--panel2:#101a2b;--text:#f4f7ff;--muted:#9ba8bd;--blue:#54a8ff;--cyan:#70e2ff;--line:rgba(157,185,225,.14);--font:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
 
