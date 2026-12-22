@@ -998,3 +998,49 @@ hr{border:0;border-top:1px solid rgba(157,185,225,.14)}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* HarryPhantom 2027 visual system — editorial + product interface refinement */
+:root{--hp-ink:#07111e;--hp-panel:#0d1a2b;--hp-panel-raised:#12243a;--hp-line:rgba(151,190,225,.16);--hp-glow:rgba(69,169,255,.17);--hp-ease:cubic-bezier(.2,.75,.25,1)}
+body{background-color:var(--hp-ink);background-image:radial-gradient(ellipse at 75% -12%,rgba(25,105,160,.17),transparent 42%),linear-gradient(180deg,#07111e 0%,#081321 52%,#07101b 100%)}
+.site-header{backdrop-filter:blur(18px);background:rgba(7,15,26,.78);border-bottom-color:rgba(151,190,225,.12)}
+.brand-mark{box-shadow:0 0 0 5px rgba(84,168,255,.045),0 0 30px rgba(84,168,255,.16)}
+.nav{gap:clamp(15px,2.3vw,32px)}
+.nav a{font-weight:600}
+.nav .nav-cta{background:linear-gradient(130deg,rgba(43,117,183,.2),rgba(20,54,84,.35));border-color:rgba(112,226,255,.35);border-radius:10px}
+.hero,.page-hero{position:relative}
+.hero:before,.page-hero:before{content:"";position:absolute;z-index:-1;inset:-30px -4vw auto;height:440px;pointer-events:none;background:radial-gradient(ellipse at 35% 0%,rgba(44,126,196,.13),transparent 65%)}
+.hero h1,.page-hero h1{max-width:920px;text-wrap:balance}
+.hero .eyebrow,.page-hero .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(112,226,255,.2);border-radius:999px;background:rgba(16,43,65,.48)}
+.hero .eyebrow:before,.page-hero .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#66dfc1;box-shadow:0 0 12px #66dfc1}
+.page-hero-media,.editorial-hero-media{border-radius:22px;overflow:hidden}
+.page-hero-media:after,.editorial-hero-media:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(6,17,29,.05),rgba(6,17,29,.34))}
+.section-heading{margin-bottom:28px}
+.section-heading h2{letter-spacing:-.05em}
+.content-card,.service-card,.package-card,.guide-card,.industry-card,.tool-card{border-radius:18px;background:linear-gradient(145deg,rgba(17,34,54,.96),rgba(8,18,31,.98))}
+.content-card,.service-card,.package-card,.guide-card,.industry-card,.tool-card{padding:clamp(19px,2.5vw,28px)}
+.service-card h3,.package-card h3,.guide-card h3,.industry-card h3,.tool-card h3{letter-spacing:-.035em}
+button,.button,.nav-cta{transition:transform .2s var(--hp-ease),box-shadow .2s ease,filter .2s ease}
+button:hover,.button:hover{filter:brightness(1.07)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgba(112,226,255,.75);outline-offset:3px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{border-radius:11px}
+input[type=checkbox],input[type=radio]{accent-color:#59c5ff}
+blockquote{border-left:2px solid #5bc9ef;padding:12px 18px;background:rgba(56,139,192,.055);border-radius:0 12px 12px 0}
+table{border-collapse:collapse}
+thead th{color:#a9bfd4;text-transform:uppercase;letter-spacing:.07em;font-size:.72rem}
+tbody tr:hover{background:rgba(92,169,224,.045)}
+/* Legacy and newer tool pages share this product-grade surface language */
+.tool-workspace .tool,.tool-wrap,.support-wrap,.booking-layout{position:relative}
+.tool-workspace .tool-panel,.tool-workspace .panel,.tool-wrap .tool-panel,.tool-wrap .panel,.tool-panel{border:1px solid rgba(151,190,225,.16);border-radius:18px;background:linear-gradient(145deg,rgba(17,35,56,.96),rgba(8,18,31,.98));box-shadow:0 18px 55px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025)}
+.tool-workspace .tool-panel h2,.tool-workspace .panel h2,.tool-wrap .tool-panel h2{font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:-.04em}
+.tool-workspace .tool-panel input,.tool-workspace .tool-panel select,.tool-workspace .tool-panel textarea,.tool-panel input,.tool-panel select,.tool-panel textarea{border:1px solid rgba(151,190,225,.2);border-radius:10px;background:#091727;color:#edf6ff}
+.tool-workspace .tool-actions button,.tool-workspace .actions button,.tool-panel button{border-radius:10px;min-height:42px}
+.tool-workspace .result-card,.tool-workspace .result,.tool-workspace .out,.tool-panel .result-card{border:1px solid rgba(112,226,255,.16);border-radius:13px;background:linear-gradient(145deg,rgba(19,45,67,.72),rgba(9,21,35,.9))}
+.tool-workspace .tool-table,.tool-panel table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid rgba(151,190,225,.13);border-radius:12px}
+.tool-workspace .tool-table th,.tool-workspace .tool-table td,.tool-panel th,.tool-panel td{padding:11px 12px;border-bottom:1px solid rgba(151,190,225,.1)}
+.tool-workspace .tool-status,.tool-workspace .status,.tool-panel .tool-status{border-radius:9px;padding:11px 13px}
+.tool-workspace .page-hero{padding-top:clamp(72px,9vw,116px)}
+/* Booking, support, customer-facing workflows */
+.booking-card,.booking-side,.support-card,.support-guidance{border:1px solid rgba(151,190,225,.16)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(17,35,56,.97),rgba(8,18,31,.98))!important;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.support-card,.booking-card{padding:clamp(20px,3vw,34px)!important}
+.support-guidance{background:linear-gradient(145deg,rgba(14,31,50,.95),rgba(8,18,31,.98))!important}
+@media(max-width:760px){.hero:before,.page-hero:before{height:300px}.site-header{backdrop-filter:blur(12px)}.nav{gap:14px}.tool-workspace .tool-panel,.tool-workspace .panel,.tool-panel{border-radius:15px}}
