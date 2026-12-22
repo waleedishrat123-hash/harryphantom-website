@@ -1419,3 +1419,125 @@ body{background:var(--hp-ink);color:var(--hp-white)}
 .tools-directory-page .page-hero-media{width:calc(100% - 40px);right:20px;height:220px}
 .tools-directory-page .tool-category{padding:24px 18px}
 }
+
+
+/* HARRYphantom / STAGE 2 — bespoke page compositions */
+:root{--hp-glass:rgba(12,27,40,.72);--hp-stroke:rgba(151,218,235,.2);--hp-muted:#a9bdc9;--hp-glow:rgba(74,183,225,.22)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 82% 12%,rgba(18,104,153,.13),transparent 35%),linear-gradient(115deg,transparent 45%,rgba(43,115,151,.035) 100%)}
+main{overflow:clip}
+section{scroll-margin-top:100px}
+.section-wrap{width:min(1320px,calc(100% - 72px))}
+.page-hero,.guides-hero,.help-hero,.booking-hero{position:relative;isolation:isolate}
+.page-hero:before,.guides-hero:before,.help-hero:before,.booking-hero:before{content:"";position:absolute;z-index:-2;pointer-events:none;width:56vw;height:56vw;max-width:760px;max-height:760px;right:-18vw;top:-24vw;border-radius:50%;background:radial-gradient(circle,rgba(42,150,203,.18),rgba(25,94,145,.07) 38%,transparent 68%);filter:blur(8px)}
+.page-hero:after{content:"";position:absolute;z-index:-2;pointer-events:none;right:2%;top:16%;width:34%;height:70%;border:1px solid rgba(136,218,237,.12);border-radius:48% 48% 22px 22px;transform:rotate(8deg);box-shadow:0 0 90px rgba(48,158,207,.08),inset 0 0 80px rgba(48,158,207,.05)}
+.eyebrow{letter-spacing:.2em!important;text-transform:uppercase}
+.breadcrumb{font-size:11px;letter-spacing:.08em;color:#829ba9}
+.page-hero h1,.guides-hero h1,.help-hero h1,.booking-hero h1{max-width:850px;text-wrap:balance}
+.page-hero>p{max-width:590px}
+.page-hero .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.page-hero-media,.editorial-hero-media{box-shadow:0 35px 110px rgba(0,0,0,.48),0 0 55px rgba(60,170,215,.12)!important}
+.page-hero-media img,.editorial-hero-media img{transform:scale(1.025);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .8s}
+.page-hero-media:hover img,.editorial-hero-media:hover img{transform:scale(1.075);filter:saturate(.95) contrast(1.08)}
+/* editorial service pages: strong split layouts and oversized section typography */
+.services-page .page-hero,.remote-support-page .page-hero,.helpdesk-page .page-hero,.business-support-page .page-hero,.device-support-page .page-hero,.cloud-services-page .page-hero,.network-support-page .page-hero{min-height:740px}
+.services-page .page-content,.packages-page .page-content{position:relative}
+.services-page .page-content:before,.packages-page .page-content:before{content:"";display:block;height:1px;margin:0 0 48px;background:linear-gradient(90deg,transparent,rgba(143,220,239,.42),transparent)}
+.services-page .content-card,.services-page .service-card,.services-page .content-grid>article{transition:transform .35s,border-color .35s,box-shadow .35s}
+.services-page .content-card:hover,.services-page .content-grid>article:hover{transform:translateY(-7px);border-color:rgba(126,222,239,.48);box-shadow:0 24px 70px rgba(0,0,0,.3),0 0 35px rgba(67,169,207,.09)}
+.remote-support-page .page-hero h1,.helpdesk-page .page-hero h1,.business-support-page .page-hero h1,.device-support-page .page-hero h1,.cloud-services-page .page-hero h1,.network-support-page .page-hero h1{max-width:760px}
+.remote-support-page .page-hero:after{border-color:rgba(99,213,231,.22);box-shadow:0 0 100px rgba(48,184,207,.13)}
+.helpdesk-page .page-hero:after{border-radius:28px;transform:rotate(-8deg);border-color:rgba(114,170,255,.22)}
+.business-support-page .page-hero:after{border-radius:50%;transform:scale(.9);border-color:rgba(107,222,192,.2)}
+.device-support-page .page-hero:after{border-radius:28px;transform:rotate(12deg);border-color:rgba(151,177,255,.24)}
+.cloud-services-page .page-hero:after{border-radius:50% 50% 12px 12px;transform:rotate(-5deg);border-color:rgba(127,173,255,.24)}
+.network-support-page .page-hero:after{border-radius:18px;transform:skewY(-9deg);border-color:rgba(104,230,197,.24)}
+/* packages: premium comparison table feeling without invented prices */
+.packages-page .page-hero{min-height:570px}
+.packages-page .package-card{position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.packages-page .package-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#70d7ec,transparent);opacity:.55}
+.packages-page .package-card:hover{transform:translateY(-8px);border-color:rgba(132,218,237,.5);box-shadow:0 35px 90px rgba(0,0,0,.36)}
+.packages-page .package-card.featured:hover{transform:translateY(-23px)}
+.packages-page .package-card ul{padding-left:0;list-style:none}
+.packages-page .package-card li:before{content:"✳";color:#91e7ed;margin-right:10px}
+.packages-page .notice{max-width:920px}
+/* founder story: quieter, cinematic, human */
+.about-page .page-hero{min-height:680px}
+.about-page .ceo-panel{position:relative;overflow:hidden;box-shadow:0 35px 110px rgba(0,0,0,.3)}
+.about-page .ceo-panel:after{content:"HP";position:absolute;right:3%;bottom:-22%;font:700 clamp(180px,28vw,390px)/1 'Space Grotesk';letter-spacing:-.12em;color:rgba(178,231,240,.035);pointer-events:none}
+.about-page .ceo-monogram{position:relative;z-index:1;background:radial-gradient(circle at 35% 25%,rgba(119,228,235,.2),rgba(6,18,29,.9) 68%)}
+/* contact: make the enquiry journey feel like a premium product */
+.contact-page .page-hero{position:relative}
+.contact-page .contact-section{align-items:start}
+.contact-page .contact-copy{position:sticky;top:120px}
+.contact-page .contact-form{background:linear-gradient(145deg,rgba(17,39,55,.96),rgba(6,15,24,.98));border:1px solid var(--hp-stroke)}
+.contact-page .contact-form input,.contact-page .contact-form select,.contact-page .contact-form textarea{background:#07131e;border-color:rgba(152,206,221,.22);border-radius:12px}
+.contact-page .contact-form button{box-shadow:0 12px 38px rgba(68,168,214,.2)}
+/* tools directory: polished SaaS resource catalogue */
+.tools-directory-page .page-hero{box-shadow:0 35px 100px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.07)}
+.tools-directory-page .page-hero:after{content:"";position:absolute;z-index:0;right:4%;top:12%;width:34%;height:60%;border:1px solid rgba(146,225,239,.2);border-radius:24px;transform:rotate(7deg);box-shadow:0 0 75px rgba(62,174,216,.12),inset 0 0 65px rgba(62,174,216,.08);pointer-events:none}
+.tools-directory-page .tool-category{position:relative;overflow:hidden}
+.tools-directory-page .tool-category:before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(127,219,237,.45),transparent)}
+.tools-directory-page .package-card{position:relative}
+.tools-directory-page .package-card:after{content:"↗";position:absolute;right:17px;bottom:15px;color:#8bdde9;opacity:.7}
+.tools-directory-page .package-card:hover{box-shadow:0 20px 55px rgba(0,0,0,.3),0 0 28px rgba(75,176,216,.1)}
+/* editorial libraries and learning pages */
+.guides-editorial-page .guides-hero,.help-center-page .help-hero{padding-top:100px;padding-bottom:65px;text-align:left;max-width:1320px}
+.guides-editorial-page .guides-hero h1,.help-center-page .help-hero h1{margin-left:0;max-width:900px;font-size:clamp(54px,7vw,94px);letter-spacing:-.085em}
+.guides-editorial-page .guides-hero p,.help-center-page .help-hero p{margin-left:0;max-width:650px;font-size:16px}
+.guides-editorial-page .guides-hero .editorial-hero-media,.help-center-page .help-hero .editorial-hero-media{margin-top:38px;width:100%;height:360px;border-radius:24px;overflow:hidden}
+.guides-editorial-page .guides-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.guides-editorial-page .guide-card,.help-center-page .help-category,.help-center-page .help-item{border-color:rgba(148,211,229,.18);background:linear-gradient(145deg,rgba(17,39,55,.9),rgba(5,14,23,.96));box-shadow:0 16px 50px rgba(0,0,0,.15)}
+.guides-editorial-page .guide-card{min-height:260px;padding:28px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.guides-editorial-page .guide-card:hover,.help-center-page .help-category:hover{transform:translateY(-6px);border-color:rgba(127,221,237,.48);box-shadow:0 25px 65px rgba(0,0,0,.3)}
+.help-center-page .help-search{max-width:760px;margin-left:0;background:rgba(9,25,37,.9);border-color:rgba(149,216,233,.24)}
+/* industry and proof pages */
+.industries-page .page-hero,.case-studies-page .page-hero{min-height:650px}
+.industries-page .content-card,.case-studies-page .content-card{background:linear-gradient(145deg,#102b3b,#07131e);border:1px solid var(--hp-stroke);border-radius:20px}
+.case-studies-page .content-card{position:relative;overflow:hidden}
+.case-studies-page .content-card:before{content:"FIELD NOTE / HARRYPHANTOM";display:block;color:#87dce8;font-size:10px;letter-spacing:.18em;margin-bottom:20px}
+/* customer workflows: product-like portals, not plain forms */
+.support-app-page,.ticket-tracking-page,.booking-app-page{background:radial-gradient(ellipse at 50% 0%,rgba(20,102,154,.22),transparent 45%),#03080e}
+.support-app-page .support-wrap{max-width:1180px;margin:55px auto;display:grid;grid-template-columns:.78fr 1.22fr;gap:28px;align-items:start}
+.support-app-page .support-intro{grid-column:1/-1;text-align:left;padding:30px 0 10px}
+.support-app-page .support-intro h1{font:700 clamp(54px,7vw,88px)/.95 'Space Grotesk';letter-spacing:-.08em;max-width:800px}
+.support-app-page .support-guidance,.support-app-page .support-card{border:1px solid var(--hp-stroke);border-radius:22px;background:linear-gradient(145deg,rgba(17,39,55,.92),rgba(5,14,23,.98));box-shadow:0 28px 80px rgba(0,0,0,.25)}
+.support-app-page .support-card{padding:clamp(24px,4vw,42px)}
+.ticket-tracking-page main{width:min(1040px,calc(100% - 40px));margin:75px auto}
+.ticket-tracking-page h1{font-size:clamp(52px,7vw,82px);letter-spacing:-.08em}
+.ticket-tracking-page .card{border-radius:22px;border-color:var(--hp-stroke);background:linear-gradient(145deg,rgba(17,39,55,.95),rgba(5,14,23,.98));box-shadow:0 30px 90px rgba(0,0,0,.3)}
+.booking-app-page .booking-hero{text-align:left;padding-top:90px}
+.booking-app-page .booking-hero h1{margin-left:0;font-size:clamp(54px,7vw,86px);letter-spacing:-.08em}
+.booking-app-page .booking-hero p{margin-left:0}
+.booking-app-page .booking-layout{grid-template-columns:minmax(0,1fr) 340px;gap:22px}
+.booking-app-page .booking-card,.booking-app-page .booking-side{border-radius:22px;border-color:var(--hp-stroke);background:linear-gradient(145deg,rgba(17,39,55,.95),rgba(5,14,23,.98));box-shadow:0 28px 80px rgba(0,0,0,.25)}
+/* privacy, updates, status and utility pages retain readability */
+.privacy-page main{max-width:900px!important;padding-top:90px!important}
+.privacy-page h1,.updates-page .page-hero h1,.status-page .page-hero h1,.quick-fix-page .page-hero h1{font-size:clamp(48px,6vw,76px);letter-spacing:-.075em}
+.privacy-page h2{margin-top:38px;color:#b5e9ef}
+.updates-page .content-card,.status-page .content-card,.quick-fix-page .content-card,.checklist-page .content-card{border:1px solid var(--hp-stroke);border-radius:22px;background:linear-gradient(145deg,#102a3b,#07131e);padding:clamp(24px,4vw,42px)}
+/* nav and footer finishing */
+.site-header{box-shadow:0 10px 45px rgba(0,0,0,.18)}
+.nav a{transition:color .2s,opacity .2s}
+.site-footer{border-top:1px solid rgba(150,211,228,.14)}
+@media(max-width:950px){
+.support-app-page .support-wrap{display:block;width:calc(100% - 40px)}
+.support-app-page .support-intro{text-align:center}
+.support-app-page .support-intro h1{margin-inline:auto}
+.support-app-page .support-guidance{margin-bottom:18px}
+.booking-app-page .booking-layout{grid-template-columns:1fr}
+.booking-app-page .booking-side{order:-1}
+.contact-page .contact-copy{position:static}
+.guides-editorial-page .guides-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+.section-wrap{width:calc(100% - 36px)}
+.page-hero:after{right:0;width:45%;height:42%;top:35%}
+.guides-editorial-page .guides-hero,.help-center-page .help-hero{padding-top:80px;text-align:left}
+.guides-editorial-page .guides-hero h1,.help-center-page .help-hero h1{font-size:clamp(45px,12vw,66px)}
+.guides-editorial-page .guides-hero .editorial-hero-media,.help-center-page .help-hero .editorial-hero-media{height:220px}
+.guides-editorial-page .guides-grid{grid-template-columns:1fr}
+.support-app-page .support-form{grid-template-columns:1fr}
+.support-app-page .support-field.full{grid-column:auto}
+.ticket-tracking-page main{margin:45px auto}
+.booking-app-page .booking-hero{padding-top:75px}
+}
