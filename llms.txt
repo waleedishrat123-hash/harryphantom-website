@@ -158,3 +158,10 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Profit Margin and Markup Calculator](https://harryphantom.com/profit-margin-calculator): Calculate gross profit, margin, markup and total profit.
 - [IPv4 Subnet Calculator](https://harryphantom.com/ipv4-subnet-calculator): Calculate IPv4 subnet masks, network addresses, broadcast addresses and usable host ranges.
 - [Image Cropper and Format Converter](https://harryphantom.com/image-cropper): Crop images to dimensions and export PNG, JPG or WebP locally.
+
+
+## Free Business Operations Tools
+- [Timesheet Tracker](https://harryphantom.com/timesheet-tracker): Track work hours, breaks, project time and billable totals, with CSV export.
+- [Client Manager](https://harryphantom.com/client-manager): A lightweight browser-local contact list with follow-up dates and CSV export.
+- [Payroll Calculator](https://harryphantom.com/payroll-calculator): Calculate pay using manually entered additions and deductions; it does not calculate statutory tax.
+- [Project Cost Estimator](https://harryphantom.com/project-cost-estimator): Estimate labour, expenses, contingency and discounts for project planning.
