@@ -165,3 +165,5 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Client Manager](https://harryphantom.com/client-manager): A lightweight browser-local contact list with follow-up dates and CSV export.
 - [Payroll Calculator](https://harryphantom.com/payroll-calculator): Calculate pay using manually entered additions and deductions; it does not calculate statutory tax.
 - [Project Cost Estimator](https://harryphantom.com/project-cost-estimator): Estimate labour, expenses, contingency and discounts for project planning.
+- [PDF Page Organizer](https://harryphantom.com/pdf-page-organizer): Reorder, rotate and remove PDF pages in the browser before exporting a new document.
+- [PDF Page Number and Watermark Tool](https://harryphantom.com/pdf-page-number-watermark): Add page numbers or visible text watermarks to PDF documents in the browser.
