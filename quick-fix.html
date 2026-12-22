@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>IT Quick Fix Assistant | HarryPhantom</title>
+<meta name="description" content="Use HarryPhantom's free guided IT Quick Fix Assistant for common Windows, Mac, Wi-Fi, email and account security problems.">
+<link rel="canonical" href="https://harryphantom.com/quick-fix">
+<meta property="og:title" content="IT Quick Fix Assistant | HarryPhantom">
+<meta property="og:description" content="Guided, safe first steps for common computer, internet and account problems.">
+<link rel="stylesheet" href="/styles.css"><script defer src="/script.js"></script>
+<style>
+.qf-hero{padding:76px 0 35px;text-align:center}.qf-hero h1{font:700 clamp(38px,6vw,64px)/1.05 var(--display);letter-spacing:-.05em;margin:15px auto;max-width:850px}.qf-hero p{color:#b8c9e8;line-height:1.8;max-width:700px;margin:0 auto}.qf-wrap{max-width:850px;margin:0 auto 90px}.qf-card{padding:clamp(20px,4vw,38px);border:1px solid #29415d;border-radius:18px;background:linear-gradient(145deg,#101c2e,#0a1321);box-shadow:0 20px 65px #0005}.qf-step-label{font-size:10px;letter-spacing:.16em;color:#70caff}.qf-card h2{font:600 27px var(--display);margin:12px 0}.qf-card p{color:#b5c5d9;line-height:1.7}.qf-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}.qf-option{padding:17px;text-align:left;border:1px solid #304863;border-radius:12px;background:#0b1727;color:#eaf4ff;font:600 14px var(--font);cursor:pointer}.qf-option:hover,.qf-option:focus{border-color:#70caff;background:#10243a}.qf-option small{display:block;color:#9db0c9;font-weight:400;margin-top:6px}.qf-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.qf-actions button,.qf-actions a{border:1px solid #477da8;border-radius:8px;padding:12px 17px;background:#102b42;color:#eff8ff;font:600 12px var(--font);cursor:pointer}.qf-actions .secondary{background:transparent;color:#b8c9e8}.qf-list{padding-left:22px;color:#d4e0ef;line-height:1.85}.qf-list li{padding:4px 0}.qf-warning{margin-top:20px;padding:14px 16px;border-left:3px solid #e6b75a;background:#2b2417;color:#f1dfb8;border-radius:0 9px 9px 0;line-height:1.65;font-size:13px}.qf-success{margin-top:20px;padding:14px 16px;border-left:3px solid #59d6a5;background:#10271f;color:#c8f4df;border-radius:0 9px 9px 0;line-height:1.65}.qf-hidden{display:none}.qf-progress{height:4px;background:#1a2a40;border-radius:5px;margin:18px 0 24px;overflow:hidden}.qf-progress span{display:block;height:100%;width:25%;background:linear-gradient(90deg,#64baff,#63e3ed);transition:width .2s}@media(max-width:560px){.qf-options{grid-template-columns:1fr}.qf-hero{padding-top:52px}}
+</style>
+</head>
+<body id="top">
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="site-header">
+<a class="brand" href="/" aria-label="HarryPhantom home"><span class="brand-mark">H<span>P</span></span><span>HARRY<span class="brand-light">PHANTOM</span></span></a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+<nav class="nav" aria-label="Main navigation"><a href="/services">Services</a><a href="/quick-fix">Quick Fix</a><a href="/help-center">Help Center</a><a href="/guides">IT Guides</a><a href="/book-consultation">Book a consultation</a><a href="/packages">Packages</a><a href="/support">Get support <span>↗</span></a></nav>
+</header>
+<main>
+<section class="qf-hero section-wrap"><div class="eyebrow">FREE SELF-SERVICE IT TOOL</div><h1>Let's fix the <span class="gradient-text">small stuff.</span></h1><p>Choose what's going wrong and follow a few safe first steps. This assistant runs in your browser; it does not scan your device or collect diagnostic data.</p></section>
+<section class="qf-wrap section-wrap"><div class="qf-card">
+<div class="qf-step-label" id="stepLabel">STEP 1 · CHOOSE A PROBLEM</div><div class="qf-progress"><span id="progress"></span></div>
+<div id="chooser"><h2>What do you need help with?</h2><p>Select the closest match to your issue.</p><div class="qf-options">
+<button class="qf-option" data-issue="wifi">Wi-Fi or internet<small>Connected but no internet, slow or dropping connection</small></button>
+<button class="qf-option" data-issue="windows">Windows PC is slow<small>Lagging, freezing or running out of space</small></button>
+<button class="qf-option" data-issue="mac">Mac is slow or an app freezes<small>macOS performance or unresponsive apps</small></button>
+<button class="qf-option" data-issue="email">Email or cloud sign-in<small>Mail not syncing or account sign-in trouble</small></button>
+<button class="qf-option" data-issue="security">Possible account compromise<small>Unexpected sign-in, suspicious message or security alert</small></button>
+<button class="qf-option" data-issue="other">Something else<small>Another device or software problem</small></button>
+</div></div>
+<div id="result" class="qf-hidden" aria-live="polite"></div>
+<div class="qf-actions"><button id="restart" class="secondary qf-hidden" type="button">Start over</button><a id="ticketLink" href="/support" class="qf-hidden">Still need help? Submit a support ticket ↗</a></div>
+</div>
+<p style="text-align:center;color:#91a5bf;font-size:12px;line-height:1.7;margin:18px 8px">Safety first: never share passwords, one-time codes, recovery codes or remote-access credentials in a public form or chat. If a device is managed by your employer, check with your IT administrator before changing settings.</p>
+</section>
+</main>
+<footer class="footer"><div class="section-wrap footer-main"><a class="brand" href="/"><span class="brand-mark">H<span>P</span></span><span>HARRY<span class="brand-light">PHANTOM</span></span></a><p>Practical remote IT support, worldwide.</p><a class="back-top" href="#top">BACK TO TOP ↑</a></div><div class="section-wrap footer-bottom"><span>© <span id="year"></span> HarryPhantom</span><span>Support · Security · Simplicity</span></div></footer>
+<script>
+(function(){
+const guides={
+wifi:{title:"Start with your connection",steps:["Check another device on the same Wi-Fi. If every device is offline, the issue may be the router or internet provider.","On your device, turn Wi-Fi off, wait a few seconds, then turn it back on and reconnect.","If you are authorised to manage the router, check its power and status lights. Restart it only when nobody depends on an active call or critical connection.","Check your internet provider's official outage page. If only one device is affected, restart that device and try again."],note:"Do not factory-reset your router or change advanced DNS/network settings unless you understand the impact or have your administrator's guidance."},
+windows:{title:"Check what is slowing Windows down",steps:["Save open work and restart your PC. A restart can clear temporary issues.","Press Ctrl + Shift + Esc to open Task Manager. Look for CPU, Memory or Disk usage that stays unusually high.","Open Settings → System → Storage and review available space. Use Windows Storage settings to review cleanup suggestions.","Open Settings → Windows Update and install appropriate pending updates when you have time to restart."],note:"Do not end unfamiliar system processes, delete files from Windows folders or install unknown 'PC cleaner' tools."},
+mac:{title:"Try these Mac basics",steps:["Save your work and restart your Mac if it is safe to do so.","If one app is frozen, use Apple menu → Force Quit and select only that app. Unsaved changes may be lost.","Open Apple menu → System Settings → General → Storage to review available space.","Open System Settings → General → Software Update to check for available updates."],note:"Back up important files before major system changes. Avoid deleting Library or system files to free space."},
+email:{title:"Check your account and mail app",steps:["Confirm your device has a working internet connection.","Try signing in through your provider's official website by typing its address yourself or using a trusted bookmark.","Check for provider service alerts, mailbox storage limits and security notifications.","Update the mail app and review its sync settings. If this is a work account, ask your organisation's administrator to check access."],note:"Never give anyone your password, one-time verification code, recovery code or an unexpected sign-in approval."},
+security:{title:"Protect the account or device first",steps:["Do not click links, open attachments or approve sign-in prompts you did not initiate.","If you suspect an account is compromised, use the provider's official website from a trusted device to change the password and review active sessions.","Enable multi-factor authentication and update recovery details if you can safely access the account.","If malware is suspected, disconnect the affected device from Wi-Fi/network and contact your organisation's IT administrator or a trusted support professional."],note:"Do not delete evidence, run unfamiliar cleanup tools or continue using a potentially compromised device for sensitive activity. For work devices, follow your organisation's incident-response process."},
+other:{title:"Gather a few useful details",steps:["Write down the device type and operating system (for example, Windows 11 or macOS).","Note the exact error message, when the issue began and whether anything changed recently.","If safe, take a screenshot that does not expose passwords, personal records or confidential company information.","Try restarting the affected app or device only if you have saved your work and it is safe to do so."],note:"If the issue affects business operations, multiple users or important data, avoid experimenting with advanced settings and ask for support."}
+};
+const chooser=document.getElementById("chooser"),result=document.getElementById("result"),label=document.getElementById("stepLabel"),progress=document.querySelector("#progress"),restart=document.getElementById("restart"),ticket=document.getElementById("ticketLink");
+function show(key){const g=guides[key];chooser.classList.add("qf-hidden");result.classList.remove("qf-hidden");label.textContent="STEP 2 · GUIDED FIRST STEPS";progress.style.width="100%";const h=document.createElement("h2");h.textContent=g.title;const p=document.createElement("p");p.textContent="Work through these steps in order. Stop if a step does not match your setup.";const ol=document.createElement("ol");ol.className="qf-list";g.steps.forEach(s=>{const li=document.createElement("li");li.textContent=s;ol.append(li)});const warning=document.createElement("div");warning.className="qf-warning";warning.textContent=g.note;const done=document.createElement("div");done.className="qf-success";done.textContent="If the problem is resolved, you're all set. If it is still happening, you can send our team a support request with the details you collected.";result.replaceChildren(h,p,ol,warning,done);restart.classList.remove("qf-hidden");ticket.classList.remove("qf-hidden");}
+document.querySelectorAll("[data-issue]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.issue)));
+restart.addEventListener("click",()=>{result.classList.add("qf-hidden");chooser.classList.remove("qf-hidden");restart.classList.add("qf-hidden");ticket.classList.add("qf-hidden");label.textContent="STEP 1 · CHOOSE A PROBLEM";progress.style.width="25%";});
+})();
+</script>
+</body></html>
