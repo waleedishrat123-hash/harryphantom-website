@@ -178,3 +178,11 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Schema Markup Generator](https://harryphantom.com/schema-markup-generator): Generate JSON-LD structured data for common Schema.org types.
 - [XML Sitemap Generator](https://harryphantom.com/xml-sitemap-generator): Generate and download an XML sitemap from a list of URLs.
 - [Robots.txt Generator](https://harryphantom.com/robots-txt-generator): Create crawler-specific Allow and Disallow rules and include a sitemap URL.
+
+
+## Advanced Creative and Website Tools
+- [AI Background Remover](https://harryphantom.com/ai-background-remover): Remove image backgrounds with an open-source AI model running in the browser.
+- [Image Upscaler and Enhancer](https://harryphantom.com/image-upscaler): Enlarge images with high-quality resampling, sharpening and contrast controls; this is not generative AI.
+- [PDF Editor and Signer](https://harryphantom.com/pdf-editor): Add text, highlights, rectangles and drawn signature images to PDF pages. It does not provide cryptographic signing or secure redaction.
+- [Website Broken Link Checker](https://harryphantom.com/website-broken-link-checker): Scan links on a webpage and check same-origin links where browser security allows.
+- [Website Speed Analyzer](https://harryphantom.com/website-speed-analyzer): Run Google Lighthouse audits through PageSpeed Insights.
