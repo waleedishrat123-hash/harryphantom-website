@@ -27,21 +27,22 @@
 </head>
 <body>
 <header><div class="brand">Harry<span>Phantom</span> <small> / ADMIN</small></div><small>Private support workspace</small></header>
+<nav class="admin-quicknav" aria-label="Admin sections"><a href="#overview">Overview</a><a href="#analytics">Analytics</a><a href="#bookings">Bookings</a><a href="#customers">Customers</a><a href="#invoice-create">Invoices</a><a href="#guides">Guides</a><a href="/admin/communications.html">Communications ↗</a></nav>
 <main>
   <div class="top"><div><h1>Support Dashboard</h1><p><a href="/admin/communications.html">Open Customer Communications ↗</a></p><p class="sub">Manage customer tickets, priorities and customer replies.</p></div><div class="actions"><button id="exportBtn" class="secondary" type="button">Export CSV</button><button id="refreshBtn" type="button">Refresh tickets</button></div></div>
   <div id="notice" role="status" aria-live="polite">Checking secure admin session…</div>
-  <section class="stats" aria-label="Ticket statistics">
+  <section id="overview" class="stats" aria-label="Ticket statistics">
     <div class="stat"><small>Total loaded</small><strong id="totalCount">—</strong></div>
     <div class="stat"><small>Open</small><strong id="openCount">—</strong></div>
     <div class="stat"><small>In progress</small><strong id="progressCount">—</strong></div>
     <div class="stat"><small>Resolved / closed</small><strong id="doneCount">—</strong></div><div class="stat"><small>Urgent priority</small><strong id="urgentCount">—</strong></div>
   </section>
-  <section class="panel invoice-panel" aria-label="Consultation bookings">
+  <section id="bookings" class="panel invoice-panel" aria-label="Consultation bookings">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Consultation Bookings</h2><small class="sub">Requests submitted through the customer booking page. Manage each request in Ticket Details.</small></div><button id="refreshBookings" class="secondary" type="button">Refresh bookings</button></div>
     <div class="analytics-kpis"><div class="analytics-kpi"><small>Total requests loaded</small><strong id="bookingCount">—</strong></div><div class="analytics-kpi"><small>Awaiting review</small><strong id="bookingOpen">—</strong></div><div class="analytics-kpi"><small>In progress</small><strong id="bookingProgress">—</strong></div></div>
     <div class="recent-wrap" id="bookingList" style="padding:16px"><div class="empty">Loading consultation requests…</div></div>
   </section>
-  <section class="panel guides-admin" aria-label="IT guides management">
+  <section id="guides" class="panel guides-admin" aria-label="IT guides management">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">IT Guides &amp; Tutorials</h2><small class="sub">Write, edit, publish or remove customer-facing knowledge-base articles.</small></div><div class="actions"><a href="/guides.html" target="_blank" style="color:#70caff">View public guides ↗</a><button id="refreshGuides" class="secondary" type="button">Refresh guides</button></div></div>
     <div class="guides-admin-grid">
       <div class="analytics-box">
@@ -61,7 +62,7 @@
       <div class="analytics-box"><h3>Saved guides</h3><div id="guideAdminList" class="guide-admin-list"><div class="empty">Loading guides…</div></div></div>
     </div>
   </section>
-  <section class="panel analytics" aria-label="Website analytics">
+  <section id="analytics" class="panel analytics" aria-label="Website analytics">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Website Analytics</h2><small class="sub">Anonymous traffic overview</small></div>
       <div class="actions"><select id="analyticsDays" aria-label="Analytics period" style="background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select><button id="refreshAnalytics" class="secondary" type="button">Refresh analytics</button></div>
     </div>
@@ -74,7 +75,7 @@
     </div>
     <div class="analytics-box" style="margin:0 16px 16px"><h3>Recent page visits</h3><div class="recent-wrap" id="recentVisits">Loading…</div></div>
   </section>
-  <section class="panel invoice-panel" aria-label="Invoice generator">
+  <section id="invoice-create" class="panel invoice-panel" aria-label="Invoice generator">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Invoice Generator</h2><small class="sub">Create a printable invoice from an existing support ticket.</small></div></div>
     <div class="invoice-form">
       <label class="wide" for="invoiceTicket">Select support ticket
@@ -112,12 +113,12 @@
     </div>
     <p class="invoice-help">Save invoices permanently to your D1 database, then track paid and unpaid records. Printing remains available separately.</p>
   </section>
-  <section class="panel invoice-panel" aria-label="Invoice history">
+  <section id="invoice-history" class="panel invoice-panel" aria-label="Invoice history">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Invoice History &amp; Payments</h2><small class="sub">Saved invoices and outstanding balances.</small></div><div class="actions"><select id="invoiceStatusFilter" aria-label="Filter invoices" style="background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px"><option value="all">All invoices</option><option value="Unpaid">Unpaid</option><option value="Paid">Paid</option></select><button id="refreshInvoices" class="secondary" type="button">Refresh invoices</button></div></div>
     <div class="analytics-kpis"><div class="analytics-kpi"><small>Total invoices</small><strong id="invoiceCount">0</strong></div><div class="analytics-kpi"><small>Paid total</small><strong id="invoicePaidTotal">—</strong></div><div class="analytics-kpi"><small>Unpaid total</small><strong id="invoiceUnpaidTotal">—</strong></div></div>
     <div class="recent-wrap" style="padding:16px" id="invoiceHistory"><div class="empty">Loading invoices…</div></div>
   </section>
-  <section class="panel crm-panel" aria-label="Customer management">
+  <section id="customers" class="panel crm-panel" aria-label="Customer management">
     <div class="analytics-head"><div><h2 style="padding:0;border:0">Customer Management (CRM)</h2><small class="sub">Customer profiles are built from your support tickets and invoices.</small></div><button id="refreshCustomers" class="secondary" type="button">Refresh customers</button></div>
     <div class="crm-search"><input id="customerSearch" type="search" placeholder="Search customer name or email…" aria-label="Search customers"><button id="searchCustomers" type="button">Search</button></div>
     <div class="crm-grid"><div class="analytics-box"><h3>Customer directory</h3><div class="crm-list" id="customerList"><div class="empty">Loading customers…</div></div></div>
