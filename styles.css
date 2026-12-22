@@ -905,3 +905,96 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease,transform 
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+
+/* HarryPhantom 2027 — site-wide experience refinement */
+:root{
+ --hp-surface-glass:rgba(13,23,38,.76);
+ --hp-line-strong:rgba(144,190,231,.24);
+ --hp-shadow:0 22px 70px rgba(0,0,0,.24);
+ --hp-glow:0 0 34px rgba(84,168,255,.13);
+ --hp-radius:18px;
+ --hp-ease:cubic-bezier(.2,.75,.25,1)
+}
+html{scroll-padding-top:105px}
+body{font-feature-settings:"ss01" on,"cv11" on;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(84,168,255,.32);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:5px}
+img{max-width:100%;height:auto}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent}
+a{transition:color .2s ease,opacity .2s ease}
+button,.button{transition:transform .22s var(--hp-ease),box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.button{position:relative;isolation:isolate;overflow:hidden}
+.button-primary{box-shadow:0 9px 28px rgba(65,151,255,.18),inset 0 1px rgba(255,255,255,.2)}
+.button-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(65,151,255,.26)}
+.button-outline:hover,.button-secondary:hover{border-color:rgba(112,226,255,.5);background:rgba(84,168,255,.09)}
+header,.nav,.navbar,.site-header{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header{border-bottom:1px solid rgba(157,185,225,.12)}
+.brand{letter-spacing:-.045em}
+.brand-mark{box-shadow:0 0 22px rgba(84,168,255,.16)}
+.nav a,.nav-links a,.navbar a{position:relative}
+.nav a:after,.nav-links a:after,.navbar a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:right .25s var(--hp-ease)}
+.nav a:hover:after,.nav-links a:hover:after,.navbar a:hover:after{right:0}
+.hero,.page-hero{isolation:isolate}
+.hero h1,.page-hero h1{letter-spacing:-.065em;text-wrap:balance}
+.hero p,.page-hero>p{max-width:68ch;line-height:1.78}
+.hero .eyebrow,.page-hero .eyebrow{letter-spacing:.15em}
+.page-content{padding-top:clamp(38px,6vw,76px);padding-bottom:clamp(55px,8vw,100px)}
+.section-wrap{width:min(1180px,calc(100% - 44px));margin-inline:auto}
+.content-grid,.service-grid,.package-grid{align-items:stretch}
+.content-card,.service-card,.package-card,.guide-card,.industry-card,.tool-card{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(157,185,225,.15);
+ box-shadow:0 12px 38px rgba(0,0,0,.13);
+ transition:transform .25s var(--hp-ease),border-color .25s ease,box-shadow .25s ease
+}
+.content-card:before,.service-card:before,.package-card:before,.guide-card:before,.industry-card:before,.tool-card:before{
+ content:"";position:absolute;inset:0 0 auto;height:1px;opacity:.65;
+ background:linear-gradient(90deg,transparent,rgba(112,226,255,.45),transparent);pointer-events:none
+}
+.content-card:hover,.service-card:hover,.package-card:hover,.guide-card:hover,.industry-card:hover,.tool-card:hover{
+ transform:translateY(-4px);border-color:rgba(112,226,255,.32);box-shadow:0 22px 55px rgba(0,0,0,.23),0 0 26px rgba(84,168,255,.055)
+}
+.package-card.featured{box-shadow:0 18px 55px rgba(55,139,255,.13);border-color:rgba(84,168,255,.45)}
+input,select,textarea{accent-color:var(--blue)}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
+ transition:border-color .2s ease,box-shadow .2s ease,background .2s ease
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(112,226,255,.62)!important;box-shadow:0 0 0 3px rgba(84,168,255,.11)}
+input::placeholder,textarea::placeholder{color:#75869e}
+form button[type=submit]{min-height:48px}
+.form-feedback[role=status],.notice[role=status]{padding:12px 14px;border-radius:10px;background:rgba(84,168,255,.07);border:1px solid rgba(84,168,255,.2)}
+table{font-variant-numeric:tabular-nums}
+.footer{border-top:1px solid rgba(157,185,225,.13)}
+.footer-main{padding-top:38px;padding-bottom:30px}
+.footer-links a{color:#9eacc0}
+.footer-links a:hover{color:#d8f3ff}
+.back-top{transition:transform .2s ease,color .2s ease}
+.back-top:hover{transform:translateY(-3px);color:var(--cyan)}
+.page-hero-media,.editorial-hero-media{box-shadow:0 28px 75px rgba(0,0,0,.34),0 0 0 1px rgba(112,226,255,.14)}
+.page-hero-media img,.editorial-hero-media img{transition:transform .8s var(--hp-ease)}
+.page-hero-media:hover img,.editorial-hero-media:hover img{transform:scale(1.035)}
+/* Better reading rhythm and long-form pages */
+.prose,.guide-content,.legal-content{max-width:78ch;line-height:1.85;color:#c2cede}
+.prose h2,.guide-content h2,.legal-content h2{margin-top:2.2em;color:#f2f7ff;letter-spacing:-.035em}
+.prose h3,.guide-content h3,.legal-content h3{margin-top:1.7em;color:#e2efff}
+.prose a,.guide-content a,.legal-content a{text-decoration:underline;text-decoration-color:rgba(112,226,255,.45);text-underline-offset:3px}
+.prose li,.guide-content li,.legal-content li{margin:.5em 0}
+hr{border:0;border-top:1px solid rgba(157,185,225,.14)}
+/* Search, filters and navigation controls */
+.search-box input,.filter-bar input,.filter-bar select{border:1px solid rgba(157,185,225,.18);background:rgba(8,17,29,.78);border-radius:11px}
+.search-box input:focus,.filter-bar input:focus,.filter-bar select:focus{border-color:rgba(112,226,255,.55);box-shadow:0 0 0 3px rgba(84,168,255,.1)}
+/* Keep animation restrained and respect reduced motion */
+@media(hover:hover){
+ .brand:hover{filter:drop-shadow(0 0 12px rgba(112,226,255,.18))}
+}
+@media(max-width:760px){
+ .section-wrap{width:calc(100% - 30px)}
+ .page-content{padding-top:34px;padding-bottom:58px}
+ .content-card:hover,.service-card:hover,.package-card:hover,.guide-card:hover,.industry-card:hover,.tool-card:hover{transform:none}
+ .footer-main{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
