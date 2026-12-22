@@ -105,3 +105,12 @@ For technical assistance, business enquiries or customised IT support quotations
 - [IT Updates](https://harryphantom.com/updates): Double opt-in email subscription for occasional IT tips and service updates.
 - [Live Chat](https://harryphantom.com/): Website visitors can start an asynchronous support conversation through the site chat widget; replies depend on staff availability.
 - [Customer Communications Admin](https://harryphantom.com/admin/communications.html): Private admin interface for chat, review moderation and newsletter subscriber export; not for public indexing.
+
+
+## Free Online IT Tools
+
+- [Free Online IT Tools](https://harryphantom.com/it-tools): Directory of free browser-based network and device utilities.
+- [Internet Speed Test](https://harryphantom.com/internet-speed-test): Estimate download speed, upload speed and latency.
+- [What Is My IP Address](https://harryphantom.com/what-is-my-ip): View the public IP address and available approximate network details.
+- [DNS Lookup](https://harryphantom.com/dns-lookup): Query A, AAAA, MX, NS, TXT and CNAME records using a public DNS resolver.
+- [Browser and Device Check](https://harryphantom.com/browser-check): View browser-provided platform, language, screen and timezone details.
