@@ -1227,3 +1227,59 @@ main{isolation:isolate}
 .about-page .ceo-panel p{max-width:780px;line-height:1.8;color:#b4c7ce}
 @media(max-width:900px){.home-page .hero{grid-template-columns:1fr;width:min(100% - 40px,720px);padding-top:80px}.home-page .hero-visual{min-height:430px}.home-page .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-page .page-hero-media,.packages-page .page-hero-media,.about-page .page-hero-media{position:relative;right:auto;top:auto;transform:none;width:100%;height:280px;margin-top:30px}.services-page .page-hero h1,.services-page .page-hero>p,.services-page .page-hero .hero-actions,.packages-page .page-hero h1,.packages-page .page-hero>p,.packages-page .page-hero .hero-actions,.about-page .page-hero h1,.about-page .page-hero>p,.about-page .page-hero .hero-actions{max-width:100%}.services-page .content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-page .contact-section{grid-template-columns:1fr}.contact-page .contact-copy{position:relative;top:auto}.contact-page .contact-form{max-width:760px;width:100%}}
 @media(max-width:600px){.home-page .hero{width:calc(100% - 36px);padding-top:65px}.home-page .hero h1{font-size:clamp(49px,13vw,72px)}.home-page .hero-visual{min-height:340px}.home-page .core-card{top:17%;left:10%;width:80%;min-height:260px}.home-page .core-symbol{height:130px}.home-page .service-grid,.services-page .content-grid,.packages-page .package-grid{grid-template-columns:1fr}.home-page .service-card:nth-child(1),.home-page .service-card:nth-child(6){grid-column:auto}.packages-page .package-card.featured{transform:none;margin-top:12px}.about-page .ceo-panel{grid-template-columns:1fr;gap:25px}.about-page .ceo-monogram{width:125px;height:125px;font-size:46px}.contact-page .contact-section{padding-bottom:70px}.contact-page .contact-form{padding:23px 18px}}
+
+/* SECONDARY PAGE ART DIRECTION — knowledge, customer journeys and service detail */
+.guides-editorial-page,.help-center-page{background:radial-gradient(ellipse at 70% 0%,rgba(34,130,156,.14),transparent 36%),#06111b}
+.guides-editorial-page .guides-hero,.help-center-page .help-hero{width:min(1280px,calc(100% - 64px));padding-top:clamp(90px,10vw,132px);padding-bottom:45px;min-height:450px;position:relative}
+.guides-editorial-page .guides-hero h1,.help-center-page .help-hero h1{max-width:720px;font-size:clamp(48px,6.4vw,78px);line-height:.97;letter-spacing:-.085em}
+.guides-editorial-page .guides-hero>p,.help-center-page .help-hero>p{max-width:610px;font-size:16px;line-height:1.8}
+.guides-editorial-page .editorial-hero-media,.help-center-page .editorial-hero-media{position:absolute;right:0;top:50%;transform:translateY(-42%);width:40%;height:310px;border-radius:24px;border:1px solid rgba(117,198,210,.22);box-shadow:0 35px 90px rgba(0,0,0,.4)}
+.guides-editorial-page .guides-hero h1,.guides-editorial-page .guides-hero>p,.help-center-page .help-hero h1,.help-center-page .help-hero>p{max-width:56%}
+.guides-editorial-page .guides-wrap,.help-center-page .help-layout{padding-top:25px;padding-bottom:110px}
+.guides-editorial-page .guides-toolbar,.help-center-page .help-search{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;padding:14px;border-radius:16px;background:#102637;border:1px solid rgba(128,192,203,.2)}
+.guides-editorial-page .guides-toolbar input,.guides-editorial-page .guides-toolbar select,.help-center-page .help-search input{min-height:50px;padding:0 15px;border-radius:10px;background:#071724;border:1px solid rgba(136,194,205,.2);color:#eaf7f7}
+.guides-editorial-page .guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.guides-editorial-page .guide-card,.guides-editorial-page .guides-grid>article{padding:24px;border-radius:17px;background:linear-gradient(145deg,#132c3b,#091824);border:1px solid rgba(132,198,205,.18)}
+.guides-editorial-page .guide-card h2,.guides-editorial-page .guides-grid h2{font-size:19px;letter-spacing:-.04em}
+.guides-editorial-page .guide-card p,.guides-editorial-page .guides-grid p{font-size:13px;line-height:1.75;color:#a9c0c9}
+.guides-editorial-page .guide-directory{margin-top:50px;padding:28px;border-radius:18px;background:#0b1d2b;border:1px solid rgba(132,198,205,.15)}
+.help-center-page .help-search{grid-template-columns:minmax(0,1fr) auto;max-width:760px;margin-top:28px}
+.help-center-page .help-search button{padding:0 20px;border:1px solid rgba(122,218,207,.4);border-radius:10px;background:#153e4a;color:#dffefa}
+.help-center-page .help-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:42px}
+.help-center-page .help-category{padding:25px;border:1px solid rgba(126,194,207,.17);border-radius:17px;background:linear-gradient(145deg,#142d3c,#091824)}
+.help-center-page .help-category h2{font-size:19px}
+.help-center-page .help-category p{font-size:12px;line-height:1.7;color:#a9c0c9}
+.support-app-page,.ticket-tracking-page,.booking-app-page{background:radial-gradient(ellipse at 50% 0%,rgba(27,130,155,.16),transparent 40%),#060f19}
+.support-app-page .support-wrap,.ticket-tracking-page main,.booking-app-page main{width:min(1100px,calc(100% - 40px));margin-inline:auto;padding-top:clamp(80px,9vw,125px);padding-bottom:100px}
+.support-app-page .support-intro,.booking-app-page .booking-hero{text-align:center;max-width:790px;margin:0 auto 36px}
+.support-app-page .support-intro h1,.ticket-tracking-page h1,.booking-app-page .booking-hero h1{font-size:clamp(44px,6vw,72px);line-height:.98;letter-spacing:-.08em}
+.support-app-page .support-guidance,.support-app-page .support-form,.ticket-tracking-page .card,.booking-app-page .booking-card{padding:clamp(25px,4vw,42px);border-radius:22px;background:linear-gradient(145deg,#142b3b,#091724);border:1px solid rgba(130,199,207,.2);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.support-app-page .support-guidance{margin-bottom:18px}
+.support-app-page .support-guidance p,.support-app-page .support-guidance li{color:#b4c7cf;line-height:1.8}
+.support-app-page input,.support-app-page select,.support-app-page textarea,.ticket-tracking-page input,.booking-app-page input,.booking-app-page select,.booking-app-page textarea{width:100%;min-height:49px;padding:12px 14px;border-radius:10px;background:#061522;border:1px solid rgba(143,199,207,.23);color:#edf9fa}
+.support-app-page label,.ticket-tracking-page label,.booking-app-page label{display:block;margin:16px 0 7px;color:#c3d6dc;font-size:12px;font-weight:700}
+.support-app-page button,.ticket-tracking-page button,.booking-app-page button{min-height:48px;border-radius:10px}
+.ticket-tracking-page .intro{max-width:720px;line-height:1.8;color:#b4c7cf}
+.ticket-tracking-page .card{max-width:680px;margin-top:32px}
+.ticket-tracking-page .card h2{font-size:23px}
+.ticket-tracking-page .card-description{color:#a8c0c9;line-height:1.7}
+.ticket-tracking-page .message{margin-top:16px}
+.booking-app-page .booking-layout{display:grid;grid-template-columns:minmax(0,1fr);max-width:800px}
+.booking-app-page .booking-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.booking-app-page .booking-field{min-width:0}
+.booking-app-page .booking-field:has(textarea),.booking-app-page .booking-field:has(button),.booking-app-page .booking-field.full{grid-column:1/-1}
+.booking-app-page .booking-card h2{color:#f2fbff}
+.case-studies-page .content-grid,.industries-page .content-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.case-studies-page .content-card,.industries-page .content-card{padding:30px;border-radius:18px;background:linear-gradient(145deg,#142b3a,#091723);border:1px solid rgba(124,191,202,.18)}
+.case-studies-page .content-card h2,.industries-page .content-card h2{font-size:21px;letter-spacing:-.045em}
+.case-studies-page .content-card p,.industries-page .content-card p{font-size:13px;line-height:1.8;color:#aec2ca}
+.updates-page .content-card,.reviews-page .content-card{max-width:850px;margin-inline:auto;padding:clamp(28px,5vw,55px);border-radius:23px;background:linear-gradient(145deg,#142b3b,#091724);border:1px solid rgba(128,196,204,.2)}
+.updates-page form{display:grid;gap:15px;margin-top:24px}
+.updates-page form input[type=email]{width:100%;min-height:50px;padding:12px 14px;border-radius:10px;background:#061522;border:1px solid rgba(143,199,207,.23);color:#edf9fa}
+.remote-support-page,.helpdesk-page,.business-support-page,.device-support-page,.cloud-services-page,.network-support-page,.industries-page,.case-studies-page{background:radial-gradient(ellipse at 82% 4%,rgba(27,124,153,.14),transparent 35%),#060e18}
+.remote-support-page .page-content,.helpdesk-page .page-content,.business-support-page .page-content,.device-support-page .page-content,.cloud-services-page .page-content,.network-support-page .page-content{padding-top:35px;padding-bottom:100px}
+.remote-support-page .prose,.helpdesk-page .prose,.business-support-page .prose,.device-support-page .prose,.cloud-services-page .prose,.network-support-page .prose{max-width:900px;margin-inline:auto;padding:clamp(28px,5vw,55px);border-radius:22px;background:linear-gradient(145deg,rgba(18,43,59,.82),rgba(7,19,30,.96));border:1px solid rgba(127,193,204,.17)}
+.remote-support-page .prose h2,.helpdesk-page .prose h2,.business-support-page .prose h2,.device-support-page .prose h2,.cloud-services-page .prose h2,.network-support-page .prose h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.055em}
+.remote-support-page .prose p,.helpdesk-page .prose p,.business-support-page .prose p,.device-support-page .prose p,.cloud-services-page .prose p,.network-support-page .prose p{line-height:1.9;color:#b4c6cf}
+@media(max-width:900px){.guides-editorial-page .editorial-hero-media,.help-center-page .editorial-hero-media{position:relative;right:auto;top:auto;transform:none;width:100%;height:260px;margin-top:25px}.guides-editorial-page .guides-hero h1,.guides-editorial-page .guides-hero>p,.help-center-page .help-hero h1,.help-center-page .help-hero>p{max-width:100%}.guides-editorial-page .guides-grid,.help-center-page .help-categories,.case-studies-page .content-grid,.industries-page .content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.guides-editorial-page .guides-toolbar,.help-center-page .help-search{grid-template-columns:1fr}.guides-editorial-page .guides-grid,.help-center-page .help-categories,.case-studies-page .content-grid,.industries-page .content-grid{grid-template-columns:1fr}.booking-app-page .booking-form{grid-template-columns:1fr}.booking-app-page .booking-field:has(textarea),.booking-app-page .booking-field:has(button),.booking-app-page .booking-field.full{grid-column:auto}}
