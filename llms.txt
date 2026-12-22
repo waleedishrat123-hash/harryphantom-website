@@ -142,3 +142,11 @@ For technical assistance, business enquiries or customised IT support quotations
 - [Unit Converter](https://harryphantom.com/unit-converter): Convert length, weight and temperature units.
 - [Image Compressor](https://harryphantom.com/image-compressor): Compress JPG, PNG and WebP images locally in your browser.
 - [HEX to RGB and HSL Color Converter](https://harryphantom.com/color-converter): Convert HEX colors to RGB and HSL and preview the result.
+
+
+## PDF, Image and Text Utilities
+- [Image Resizer](https://harryphantom.com/image-resizer): Resize JPG, PNG and WebP images to custom dimensions.
+- [JPG to PDF Converter](https://harryphantom.com/jpg-to-pdf): Turn multiple JPG and PNG images into a PDF document.
+- [Merge PDF Files](https://harryphantom.com/merge-pdf): Combine multiple PDF documents into one file.
+- [Split PDF](https://harryphantom.com/split-pdf): Extract selected pages from a PDF document.
+- [Text Diff Checker](https://harryphantom.com/text-diff-checker): Compare two text versions and find changed lines.
