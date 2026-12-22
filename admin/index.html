@@ -26,7 +26,52 @@
   </style>
   <link rel="stylesheet" href="/admin/admin-ui.css">
   <link rel="stylesheet" href="/admin/operations-ui.css">
-</head>
+<style>/* HarryPhantom Control Room — visual system v2 */
+:root{--adm-bg:#070d18;--adm-surface:#0e1a2a;--adm-surface2:#122238;--adm-line:rgba(151,190,225,.14);--adm-muted:#93a9c2;--adm-text:#eef6ff;--adm-accent:#54c7ff;--adm-glow:rgba(50,155,255,.16)}
+body{background:radial-gradient(ellipse at 50% -20%,#163b60 0,transparent 44%),linear-gradient(135deg,#07111e,#081321 55%,#07101b)!important;color:var(--adm-text)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(139,183,220,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(139,183,220,.025) 1px,transparent 1px);background-size:38px 38px}
+header{border-bottom:1px solid var(--adm-line)!important;background:rgba(5,13,23,.82)!important;backdrop-filter:blur(22px);min-height:72px}
+.brand{font-size:17px;letter-spacing:-.04em}.brand span{color:#64d7ff}
+.admin-quicknav{position:sticky;top:72px;z-index:18;display:flex;gap:7px;flex-wrap:wrap;padding:12px max(20px,calc((100% - 1420px)/2));background:rgba(7,16,28,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--adm-line)}
+.admin-quicknav a{padding:8px 12px;border:1px solid transparent;border-radius:9px;color:#a9bed4;font-size:12px;font-weight:650;transition:.18s}
+.admin-quicknav a:hover{background:#142b43;border-color:#285277;color:#eaf8ff;text-decoration:none}
+main{max-width:1420px!important;padding:30px 26px 80px!important}
+.top{align-items:center!important;padding:22px 0 25px;border-bottom:1px solid var(--adm-line);margin-bottom:22px}
+.top h1{font-size:clamp(32px,4vw,48px)!important;letter-spacing:-.065em!important;line-height:1.05}
+.top .sub{font-size:14px;max-width:650px}
+.actions{gap:10px}
+button{border-radius:11px!important;box-shadow:0 8px 24px rgba(0,0,0,.15);transition:transform .18s,filter .18s}
+button:hover{transform:translateY(-1px);filter:brightness(1.1)}
+input,select,textarea{border-radius:10px!important;border-color:#2b425c!important;background:#091626!important}
+.stats{gap:14px!important;margin:22px 0 24px!important}
+.stat,.panel,.ops-kpi,.ops-box,.analytics-kpi,.analytics-box,.crm-customer,.guide-admin-item{background:linear-gradient(145deg,rgba(19,39,61,.94),rgba(9,20,34,.96))!important;border:1px solid var(--adm-line)!important;border-radius:17px!important;box-shadow:0 14px 38px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.025)!important}
+.stat{padding:20px!important;min-height:112px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:100px;height:100px;border:1px solid rgba(99,198,255,.1);border-radius:50%;right:-38px;top:-45px;box-shadow:0 0 0 14px rgba(99,198,255,.025),0 0 0 29px rgba(99,198,255,.018)}
+.stat strong{font-size:34px!important;letter-spacing:-.06em}
+.panel{padding:22px!important;margin:16px 0 20px!important}
+.panel h2,.ops-head h2{font-size:19px!important;letter-spacing:-.035em}
+.ops-shell{overflow:hidden}
+.ops-head{padding:23px 24px!important;background:linear-gradient(110deg,rgba(27,73,111,.22),transparent 65%)}
+.ops-kpis{padding:20px 22px!important;gap:13px!important}
+.ops-kpi{min-height:110px;padding:18px!important}
+.ops-kpi strong{font-size:32px!important}
+.ops-grid{padding:0 22px 22px!important;gap:15px!important}
+.ops-box{padding:19px!important}
+.ops-box h3{font-size:11px!important;color:#b8d3e9!important}
+.ops-table th{color:#87a4bf!important}
+.ops-table td{color:#d8e7f5}
+.ops-tag{border:1px solid rgba(100,190,255,.14)}
+.ticket-list,.detail,.crm-list,.guide-admin-list{border-color:var(--adm-line)!important;border-radius:14px!important}
+.ticket,.crm-customer,.guide-admin-item{padding:15px!important;margin:8px 0!important;cursor:pointer}
+.ticket:hover,.crm-customer:hover,.guide-admin-item:hover{border-color:#4b9fd2!important;background:#142b43!important}
+.toolbar{gap:9px!important}
+.analytics-head{margin:12px 0 18px}
+.analytics-kpis{gap:13px}
+.analytics-kpi{padding:18px!important}
+.recent-wrap,.analytics-grid>*,.crm-panel{border-radius:16px!important}
+.empty,.ops-empty{border-radius:12px}
+@media(max-width:760px){main{padding:22px 14px 60px!important}.admin-quicknav{top:64px;flex-wrap:nowrap;overflow-x:auto;padding:9px 12px}.admin-quicknav a{white-space:nowrap}.top{align-items:flex-start}.panel{padding:15px!important}.ops-head{padding:16px!important}.ops-kpis{padding:13px!important}.ops-grid{padding:0 13px 14px!important}}
+</style></head>
 <body>
 <header><div class="brand">Harry<span>Phantom</span> <small> / ADMIN</small></div><small>Private support workspace</small></header>
 <nav class="admin-quicknav" aria-label="Admin sections"><a href="#overview">Overview</a><a href="#operations">Operations</a><a href="#analytics">Analytics</a><a href="#bookings">Bookings</a><a href="#customers">Customers</a><a href="#invoice-create">Invoices</a><a href="#guides">Guides</a><a href="/admin/communications.html">Communications ↗</a></nav>
