@@ -2,7 +2,52 @@
 const SITE_CONFIG = { email: "waleedishrat123@gmail.com", whatsappNumber: "923024890090" };
 const year = document.getElementById("year"); if (year) year.textContent = new Date().getFullYear();
 const menuButton = document.querySelector(".menu-toggle"); const navEl = document.querySelector(".nav");
-if (menuButton && navEl) { menuButton.addEventListener("click", () => { const open = navEl.classList.toggle("open"); menuButton.setAttribute("aria-expanded", String(open)); }); navEl.querySelectorAll("a").forEach(link => link.addEventListener("click", () => { navEl.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); })); }
+if (navEl) {
+  // Keep the main navigation short; group useful secondary destinations under Explore.
+  const primaryPaths = ["/services", "/packages", "/about", "/contact", "/support", "/book-consultation"];
+  const links = Array.from(navEl.querySelectorAll("a"));
+  const primary = links.filter(a => primaryPaths.some(path => a.getAttribute("href") === path));
+  const secondary = links.filter(a => !primary.includes(a) && !a.classList.contains("nav-cta"));
+  const cta = links.find(a => a.classList.contains("nav-cta")) || links.find(a => a.getAttribute("href") === "/support");
+  const explore = document.createElement("div");
+  explore.className = "nav-dropdown";
+  const trigger = document.createElement("button");
+  trigger.className = "nav-dropdown-trigger";
+  trigger.type = "button";
+  trigger.textContent = "Explore";
+  trigger.setAttribute("aria-expanded", "false");
+  const panel = document.createElement("div");
+  panel.className = "nav-dropdown-panel";
+  secondary.forEach(a => panel.appendChild(a));
+  if (secondary.length) {
+    explore.append(trigger, panel);
+    navEl.replaceChildren(...primary, explore, ...(cta ? [cta] : []));
+    trigger.addEventListener("click", event => {
+      event.stopPropagation();
+      const open = explore.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", event => {
+      if (!explore.contains(event.target)) {
+        explore.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        explore.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.focus();
+      }
+    });
+  }
+  navEl.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    navEl.classList.remove("open");
+    explore.classList.remove("is-open");
+    if (menuButton) menuButton.setAttribute("aria-expanded", "false");
+  }));
+}
+if (menuButton && navEl) { menuButton.addEventListener("click", () => { const open = navEl.classList.toggle("open"); menuButton.setAttribute("aria-expanded", String(open)); }); }
 document.querySelectorAll(".email-link").forEach(a => { a.href = `mailto:${SITE_CONFIG.email}`; a.textContent = SITE_CONFIG.email; });
 document.querySelectorAll(".whatsapp-link").forEach(a => { a.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`; });
 if ("IntersectionObserver" in window) { const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }), { threshold: 0.12 }); document.querySelectorAll(".reveal").forEach(el => observer.observe(el)); } else { document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible")); }
