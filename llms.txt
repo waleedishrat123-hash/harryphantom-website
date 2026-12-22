@@ -126,3 +126,8 @@ For technical assistance, business enquiries or customised IT support quotations
 - [QR Code Generator](https://harryphantom.com/qr-code-generator): Create and download QR codes for links or text in the browser.
 - [JSON Formatter and Validator](https://harryphantom.com/json-formatter): Format, minify and validate JSON locally in the browser.
 - [Base64 Encoder and Decoder](https://harryphantom.com/base64-converter): Encode and decode UTF-8 text using Base64 in the browser.
+
+- [AI Prompt Builder](https://harryphantom.com/ai-prompt-builder): Build structured prompts for ChatGPT, Claude, Gemini and other AI assistants; prompt text is created locally.
+- [AI Image Prompt Builder](https://harryphantom.com/ai-image-prompt-builder): Create detailed text prompts for image-generation tools; does not generate images itself.
+- [Unix Timestamp Converter](https://harryphantom.com/unix-timestamp-converter): Convert Unix seconds or milliseconds and local date-time values.
+- [JSON to CSV Converter](https://harryphantom.com/json-to-csv-converter): Convert arrays of JSON objects into CSV locally in the browser.
