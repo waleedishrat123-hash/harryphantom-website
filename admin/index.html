@@ -401,7 +401,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
       try {
         data = JSON.parse(responseText);
       } catch {
-        if (response.redirected || /cloudflareaccess|cdn-cgi\\/access/i.test(response.url + " " + responseText.slice(0, 500))) {
+        if (response.redirected || /cloudflareaccess|cdn-cgi\/access/i.test(response.url + " " + responseText.slice(0, 500))) {
           throw new Error("Cloudflare Access sign-in is required. Open /api/admin/ in this tab, complete sign-in with the authorized admin account, then return and refresh.");
         }
         throw new Error("Ticket API returned a non-JSON response (HTTP " + response.status + "). Check the latest Cloudflare Pages deployment and the /api/admin/tickets route.");
