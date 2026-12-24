@@ -396,8 +396,19 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
         credentials:"same-origin",
         headers:{"Accept":"application/json"}
       });
-      const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.error || "Could not load tickets.");
+      const responseText = await response.text();
+      let data;
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        if (response.redirected || /cloudflareaccess|cdn-cgi\\/access/i.test(response.url + " " + responseText.slice(0, 500))) {
+          throw new Error("Cloudflare Access sign-in is required. Open /api/admin/ in this tab, complete sign-in with the authorized admin account, then return and refresh.");
+        }
+        throw new Error("Ticket API returned a non-JSON response (HTTP " + response.status + "). Check the latest Cloudflare Pages deployment and the /api/admin/tickets route.");
+      }
+      if (response.status === 401) throw new Error("Admin API authentication failed (401). Check the Cloudflare Access session and admin API authentication settings.");
+      if (response.status === 403) throw new Error("This signed-in account is not authorized for the admin API (403).");
+      if (!response.ok || !data.success) throw new Error(data.error || "Ticket API request failed (HTTP " + response.status + ").");
       tickets = data.tickets || [];
       const summary = data.summary || {};
       document.getElementById("totalCount").textContent = summary.total ?? data.total ?? tickets.length;
@@ -411,7 +422,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     } catch (error) {
       tickets = [];
       list.innerHTML = '<div class="empty">' + esc(error.message) + '</div>';
-      notice.textContent = "Unable to load tickets. Check your Cloudflare Access session.";
+      notice.textContent = "Ticket loading failed: " + (error && error.message ? error.message : "Unknown error.");
     }
   }
 
