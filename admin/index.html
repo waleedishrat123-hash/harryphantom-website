@@ -208,6 +208,19 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
   const list = document.getElementById("ticketList");
   const detail = document.getElementById("ticketDetail");
   const notice = document.getElementById("notice");
+
+  // Cloudflare Access can redirect API fetches to its login host. Browsers
+  // block that cross-origin redirect and report only "Failed to fetch".
+  async function adminFetch(url, options) {
+    try {
+      return await fetch(url, options);
+    } catch (error) {
+      if (error instanceof TypeError) {
+        throw new Error("Secure admin sign-in is required or expired. Open https://harryphantom.com/api/admin/ in a new tab, sign in with the authorized admin account, then return here and refresh. Do not disable Cloudflare Access.");
+      }
+      throw error;
+    }
+  }
   const searchInput = document.getElementById("searchInput");
   const statusFilter = document.getElementById("statusFilter");
   let tickets = [];
@@ -235,7 +248,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     const targets = ["dailyChart","popularPages","visitorCountries","visitorDevices","recentVisits"];
     targets.forEach(id => document.getElementById(id).textContent = "Loading…");
     try {
-      const response = await fetch("/api/admin/analytics?days=" + encodeURIComponent(days), {credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const response = await adminFetch("/api/admin/analytics?days=" + encodeURIComponent(days), {credentials:"same-origin",headers:{"Accept":"application/json"}});
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || "Analytics could not load.");
       const totals = data.totals || {};
@@ -272,7 +285,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     const days=document.getElementById("opsDays").value;
     ["opsTrend","opsCategories","opsPriorities","opsAttentionList","opsOverdue","opsRevenue","opsTopCustomers"].forEach(id=>document.getElementById(id).innerHTML='<div class="ops-empty">Loading report…</div>');
     try{
-      const response=await fetch("/api/admin/operations?days="+encodeURIComponent(days),{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const response=await adminFetch("/api/admin/operations?days="+encodeURIComponent(days),{credentials:"same-origin",headers:{"Accept":"application/json"}});
       const d=await response.json();if(!response.ok||!d.success)throw new Error(d.error||"Operations report failed.");
       const t=d.tickets||{},i=d.invoices||{},c=d.customers||{};
       document.getElementById("opsActive").textContent=(Number(t.open)||0)+(Number(t.in_progress)||0);
@@ -324,7 +337,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
   async function loadGuides(){
     const target=document.getElementById("guideAdminList");target.innerHTML='<div class="empty">Loading guides…</div>';
     try{
-      const response=await fetch("/api/admin/guides",{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const response=await adminFetch("/api/admin/guides",{credentials:"same-origin",headers:{"Accept":"application/json"}});
       const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Guides could not load.");
       adminGuides=data.guides||[];
       target.innerHTML=adminGuides.length?adminGuides.map(g=>'<div class="guide-admin-item"><strong>'+esc(g.title)+'</strong><small>'+esc(g.category)+' · '+esc(g.status)+' · /guides.html?slug='+esc(g.slug)+'</small><div class="actions"><button class="secondary" type="button" data-edit-guide="'+Number(g.id)+'">Edit</button>'+(g.status==="published"?' <a href="/guides.html?slug='+encodeURIComponent(g.slug)+'" target="_blank" style="color:#70caff;font-size:12px">View ↗</a>':'')+'</div></div>').join(""):'<div class="empty">No guides found.</div>';
@@ -338,7 +351,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     if(!payload.slug)payload.slug=slugifyGuide(payload.title);
     const button=document.getElementById("saveGuide");button.disabled=true;button.textContent="Saving…";
     try{
-      const response=await fetch("/api/admin/guides",{method:id?"PATCH":"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(id?{...payload,id:Number(id)}:payload)});
+      const response=await adminFetch("/api/admin/guides",{method:id?"PATCH":"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(id?{...payload,id:Number(id)}:payload)});
       const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Guide could not be saved.");
       notice.textContent=data.message;resetGuideEditor();await loadGuides();
     }catch(error){notice.textContent=error.message;}
@@ -349,7 +362,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     if(!window.confirm("Delete this guide permanently?"))return;
     const button=document.getElementById("deleteGuide");button.disabled=true;
     try{
-      const response=await fetch("/api/admin/guides",{method:"DELETE",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({id})});
+      const response=await adminFetch("/api/admin/guides",{method:"DELETE",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({id})});
       const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Guide could not be deleted.");
       notice.textContent=data.message;resetGuideEditor();await loadGuides();
     }catch(error){notice.textContent=error.message;button.disabled=false;}
@@ -359,7 +372,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     const target = document.getElementById("bookingList");
     target.innerHTML = '<div class="empty">Loading consultation requests…</div>';
     try {
-      const response = await fetch("/api/admin/tickets?status=all&limit=100", {credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const response = await adminFetch("/api/admin/tickets?status=all&limit=100", {credentials:"same-origin",headers:{"Accept":"application/json"}});
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || "Bookings could not load.");
       const bookings = (data.tickets || []).filter(t => String(t.subject || "").startsWith("Consultation Request - "));
@@ -392,7 +405,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     list.innerHTML = '<div class="empty">Loading tickets…</div>';
     try {
       const params = new URLSearchParams({status:statusFilter.value,q:searchInput.value.trim(),limit:"100"});
-      const response = await fetch("/api/admin/tickets?" + params.toString(), {
+      const response = await adminFetch("/api/admin/tickets?" + params.toString(), {
         credentials:"same-origin",
         headers:{"Accept":"application/json"}
       });
@@ -489,7 +502,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     button.disabled = true;
     button.textContent = "Saving…";
     try {
-      const response = await fetch("/api/admin/tickets", {
+      const response = await adminFetch("/api/admin/tickets", {
         method:"PATCH",
         credentials:"same-origin",
         headers:{"Content-Type":"application/json","Accept":"application/json"},
@@ -629,7 +642,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     button.disabled = true;
     button.textContent = "Saving…";
     try {
-      const response = await fetch("/api/admin/invoices", {
+      const response = await adminFetch("/api/admin/invoices", {
         method:"POST", credentials:"same-origin",
         headers:{"Content-Type":"application/json","Accept":"application/json"},
         body:JSON.stringify(payload)
@@ -653,7 +666,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     target.textContent = "Loading invoices…";
     try {
       const status = document.getElementById("invoiceStatusFilter").value;
-      const response = await fetch("/api/admin/invoices?status="+encodeURIComponent(status),{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const response = await adminFetch("/api/admin/invoices?status="+encodeURIComponent(status),{credentials:"same-origin",headers:{"Accept":"application/json"}});
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || "Invoices could not load.");
       const summary = data.summary || {};
@@ -673,7 +686,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
       target.querySelectorAll(".invoice-status-btn").forEach(button => button.addEventListener("click",async()=>{
         button.disabled=true;
         try {
-          const response=await fetch("/api/admin/invoices",{method:"PATCH",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({id:Number(button.dataset.id),payment_status:button.dataset.status})});
+          const response=await adminFetch("/api/admin/invoices",{method:"PATCH",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({id:Number(button.dataset.id),payment_status:button.dataset.status})});
           const result=await response.json();
           if(!response.ok || !result.success) throw new Error(result.error || "Status update failed.");
           notice.textContent=result.message;
@@ -692,7 +705,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
     const target=document.getElementById("customerList");target.innerHTML='<div class="empty">Loading customers…</div>';
     try{
       const q=document.getElementById("customerSearch").value.trim();
-      const response=await fetch("/api/admin/customers?q="+encodeURIComponent(q),{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const response=await adminFetch("/api/admin/customers?q="+encodeURIComponent(q),{credentials:"same-origin",headers:{"Accept":"application/json"}});
       const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Customers could not load.");
       customers=data.customers||[];
       target.innerHTML=customers.length?customers.map(x=>'<button type="button" class="crm-customer '+(selectedCustomerEmail===x.customer_email?"active":"")+'" data-customer="'+esc(x.customer_email)+'"><strong>'+esc(x.customer_name)+'</strong><br><small>'+esc(x.customer_email)+'</small><div class="meta"><span>'+Number(x.ticket_count||0)+' ticket(s)</span><span>'+Number(x.invoice_count||0)+' invoice(s)</span></div></button>').join(""):'<div class="empty">No customers yet. Records appear when a support ticket or invoice exists.</div>';
@@ -705,7 +718,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
   async function loadCustomerDetail(email){
     selectedCustomerEmail=email;const target=document.getElementById("customerDetail");target.innerHTML='<div class="empty">Loading profile…</div>';
     try{
-      const response=await fetch("/api/admin/customers?email="+encodeURIComponent(email),{credentials:"same-origin",headers:{"Accept":"application/json"}});
+      const response=await adminFetch("/api/admin/customers?email="+encodeURIComponent(email),{credentials:"same-origin",headers:{"Accept":"application/json"}});
       const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Profile could not load.");
       const x=data.customer,t=data.tickets||[],v=data.invoices||[];
       target.innerHTML='<div class="crm-fields"><label>Name<input id="crmName" maxlength="120" value="'+esc(x.customer_name)+'"></label><label>Email<input value="'+esc(x.customer_email)+'" readonly></label><label>Phone<input id="crmPhone" maxlength="40" value="'+esc(x.customer_phone)+'"></label><label>Billing address<input id="crmAddress" maxlength="250" value="'+esc(x.billing_address)+'"></label><label class="wide">Internal notes<textarea id="crmNotes" maxlength="3000" placeholder="Private notes…">'+esc(x.notes)+'</textarea></label><div class="wide actions"><button id="saveCustomer" type="button">Save customer profile</button></div></div>'+
@@ -718,7 +731,7 @@ input,select,textarea{border-radius:10px!important;border-color:#2b425c!importan
   async function saveCustomerProfile(){
     const b=document.getElementById("saveCustomer");b.disabled=true;b.textContent="Saving…";
     try{
-      const response=await fetch("/api/admin/customers",{method:"PATCH",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({customer_email:selectedCustomerEmail,customer_name:document.getElementById("crmName").value,customer_phone:document.getElementById("crmPhone").value,billing_address:document.getElementById("crmAddress").value,notes:document.getElementById("crmNotes").value})});
+      const response=await adminFetch("/api/admin/customers",{method:"PATCH",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({customer_email:selectedCustomerEmail,customer_name:document.getElementById("crmName").value,customer_phone:document.getElementById("crmPhone").value,billing_address:document.getElementById("crmAddress").value,notes:document.getElementById("crmNotes").value})});
       const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Profile could not be saved.");
       notice.textContent=data.message;await loadCustomers();
     }catch(e){notice.textContent=e.message;b.disabled=false;b.textContent="Save customer profile";}
