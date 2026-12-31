@@ -295,5 +295,3 @@ body[data-tool-category="productivity"]{--tool-accent:#ff9eb6;--tool-accent-rgb:
 .tool-workspace .tool-status:before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--tool-accent);box-shadow:0 0 12px var(--tool-accent)}
 @media(min-width:900px){.tool-workspace .tool:has(>.panel:nth-child(2)),.tool-workspace .tool-wrap:has(>.tool-panel:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.tool-workspace .tool:has(>.panel:nth-child(2))>.panel:first-child,.tool-workspace .tool-wrap:has(>.tool-panel:nth-child(2))>.tool-panel:first-child{grid-column:1/-1}}
 @media(max-width:760px){.tool-workspace:after{top:115px;right:10px;font-size:38px;max-width:70vw}.tool-workspace .page-hero{min-height:0;padding-top:78px}.tool-workspace .tool-grid{grid-template-columns:1fr}.tool-workspace .tool-grid>.full{grid-column:auto}}
-
-@import url('/tool-platform.css');
