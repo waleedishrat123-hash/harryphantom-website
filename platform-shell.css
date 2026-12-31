@@ -130,3 +130,23 @@ body:not(.home-page):not(.tool-workspace):not(.tools-directory-page) main>.page-
  body:not(.home-page):not(.tool-workspace):not(.tools-directory-page) main>.hp-feature-stage,
  body:not(.home-page):not(.tool-workspace):not(.tools-directory-page) main>.page-content{width:calc(100% - 28px)!important}
 }
+
+/* Integrated workspaces: remove the marketing landing-page hero and open the app directly. */
+body:has(.hp-suite) main>.page-hero{display:none!important}
+body:has(.hp-suite) main>.section.hp-suite,
+body:has(.hp-suite) main>section.hp-suite{width:100%!important;max-width:none!important;margin:0!important;padding:18px 22px 28px!important}
+body:has(.hp-suite) .hp-suite{width:100%!important;max-width:none!important;margin:0!important}
+body:has(.hp-suite) .hp-suite-shell{min-height:calc(100vh - 104px);border-radius:12px}
+body:has(.hp-suite) .hp-suite-head{position:sticky;top:58px;z-index:30;align-items:center;padding:18px 22px}
+body:has(.hp-suite) .hp-suite-head h2{font-size:clamp(20px,2vw,27px);margin:7px 0}
+body:has(.hp-suite) .hp-suite-head p{margin:4px 0 0;font-size:12px}
+body:has(.hp-suite) .hp-suite-body{padding:20px}
+body:has(.hp-suite) .hp-suite-tabs{position:sticky;top:151px;z-index:25}
+body:has(.hp-suite) .hp-suite-note{font-size:12px}
+body:has(.hp-suite) main+footer{display:none!important}
+@media(max-width:680px){
+ body:has(.hp-suite) main>.section.hp-suite,body:has(.hp-suite) main>section.hp-suite{padding:10px!important}
+ body:has(.hp-suite) .hp-suite-head{position:relative;top:auto;padding:16px}
+ body:has(.hp-suite) .hp-suite-tabs{position:relative;top:auto}
+ body:has(.hp-suite) .hp-suite-body{padding:12px}
+}
