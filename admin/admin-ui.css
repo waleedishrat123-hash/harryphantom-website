@@ -180,3 +180,13 @@ table{border-collapse:separate!important;border-spacing:0!important}
 th{background:#12283d!important;color:#a9c0d6!important;letter-spacing:.08em!important;text-transform:uppercase;font-size:10px!important}
 td,th{border-bottom:1px solid rgba(157,190,222,.1)!important}
 @media(max-width:650px){main{padding:22px 13px 55px!important}.stats{gap:8px!important}.stat{padding:13px!important}.panel{border-radius:13px!important}}
+
+/* Unified HarryPhantom app frame alignment */
+:root{--adm-bg:#090909;--adm-surface:#151516;--adm-surface2:#1d1d1f;--adm-line:#2b2b2e;--adm-muted:#96969a;--adm-text:#f1f1f2;--adm-blue:#dce9ff;--adm-green:#a7d7c4}
+body{background:#090909!important}
+header{background:rgba(12,12,13,.96)!important;border-color:#2b2b2e!important;box-shadow:none!important}
+main{max-width:1560px!important}
+.stat,.panel{background:#151517!important;border-color:#2d2d30!important;box-shadow:none!important;border-radius:12px!important}
+button{background:#ededee!important;color:#111!important;border:1px solid #ededee!important;box-shadow:none!important}
+button.secondary{background:#202023!important;color:#eee!important;border-color:#39393d!important}
+input,select,textarea{background:#19191b!important;border-color:#39393d!important;color:#eee!important}
