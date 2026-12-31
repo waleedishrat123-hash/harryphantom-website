@@ -164,3 +164,19 @@ select{color-scheme:dark}
 @media(prefers-reduced-motion:reduce){
  .bar-fill:after{animation:none}
 }
+
+
+/* Unified HarryPhantom platform finish */
+:root{--adm-radius:17px}
+header{backdrop-filter:blur(22px) saturate(145%)!important;box-shadow:0 12px 38px #0003!important}
+main>.top{position:relative;padding:22px 0 28px!important}
+main>.top:after{content:"PRIVATE OPERATIONS / HARRYPHANTOM";display:block;color:#63cce6;font-size:9px;letter-spacing:.18em;font-weight:800;margin-top:10px}
+.stat,.panel{border-radius:17px!important;box-shadow:0 20px 60px #0003,inset 0 1px #ffffff08!important}
+.panel{overflow:hidden}
+.panel>h2{padding:18px 20px;border-bottom:1px solid var(--adm-line);background:linear-gradient(100deg,#11283e,#0d1b2b)}
+input,select,textarea{border-radius:10px!important;background:#081625!important;border:1px solid rgba(143,184,220,.2)!important;color:var(--adm-text)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #58c8ed!important;outline-offset:2px}
+table{border-collapse:separate!important;border-spacing:0!important}
+th{background:#12283d!important;color:#a9c0d6!important;letter-spacing:.08em!important;text-transform:uppercase;font-size:10px!important}
+td,th{border-bottom:1px solid rgba(157,190,222,.1)!important}
+@media(max-width:650px){main{padding:22px 13px 55px!important}.stats{gap:8px!important}.stat{padding:13px!important}.panel{border-radius:13px!important}}
