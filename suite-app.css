@@ -25,7 +25,7 @@ body:has(.suite .suite-shell) main>.suite,body:has(.w .shell) main>.w{
  grid-template-rows:auto minmax(0,1fr)!important;align-items:stretch!important;
  width:100%!important;max-width:none!important;min-height:calc(100vh - 58px)!important;
  margin:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;
- background:#101216!important;box-shadow:none!important;color:var(--hp-app-text)!important;
+ background:#0a192d!important;box-shadow:none!important;color:var(--hp-app-text)!important;
 }
 .hp-suite-head,.workspace .head,.suite .suite-head,.w .head{
  grid-column:1/-1!important;grid-row:1!important;display:flex!important;
