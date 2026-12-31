@@ -1,224 +1,204 @@
-/* HarryPhantom integrated workspace app UI */
-:root{--hp-bg:#070d17;--hp-panel:#0d1929;--hp-panel2:#111f32;--hp-line:rgba(154,190,225,.16);--hp-text:#edf5ff;--hp-muted:#9db0c8;--hp-blue:#2687d4;--hp-cyan:#65d8e7}
-html{background:var(--hp-bg);scroll-behavior:smooth}
-body:has(.hp-suite-shell),body:has(.workspace .shell),body:has(.suite-shell),body:has(.w .shell){background:radial-gradient(ellipse at 80% -10%,#174a7430,transparent 38%),var(--hp-bg);color:var(--hp-text)}
-.site-header{background:rgba(5,11,20,.9)!important;border-bottom:1px solid var(--hp-line)!important;backdrop-filter:blur(18px);position:sticky;top:0;z-index:50}
-.page-hero.section-wrap{max-width:1500px!important;padding:22px clamp(16px,3vw,38px) 18px!important;margin:0 auto!important}
-.page-hero .breadcrumb{font-size:.78rem;color:var(--hp-muted);margin-bottom:10px}
-.page-hero .eyebrow{font-size:.68rem;letter-spacing:.16em;color:var(--hp-cyan)}
-.page-hero h1{font-size:clamp(1.45rem,2.7vw,2.35rem)!important;line-height:1.12!important;margin:8px 0!important}
-.page-hero p{font-size:.94rem!important;color:var(--hp-muted)!important;max-width:850px;margin:8px 0!important}
-.page-hero .hero-actions{margin-top:12px}
-.hp-suite,.workspace,.suite,.w{max-width:1500px!important;padding:0 clamp(12px,2.2vw,30px) 48px!important;margin:0 auto!important}
-.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{display:grid!important;grid-template-columns:235px minmax(0,1fr);grid-template-rows:auto auto minmax(520px,1fr);align-items:stretch;gap:0!important;min-height:690px;background:linear-gradient(145deg,#0d1a2b,#091321)!important;border:1px solid var(--hp-line)!important;border-radius:20px!important;overflow:hidden;box-shadow:0 28px 90px #0005!important}
-.hp-suite-head,.workspace .head,.suite .suite-head,.w .head{grid-column:1/-1;grid-row:1;padding:22px 26px!important;border-bottom:1px solid var(--hp-line)!important;background:radial-gradient(ellipse at 0 0,#1c6ca52a,transparent 55%),#0c1929!important;align-items:center!important}
-.hp-suite-head h2,.workspace .head h2,.suite .suite-head h2,.w .head h2{font-size:clamp(1.25rem,2vw,1.8rem)!important;margin:5px 0!important}
-.hp-suite-head p,.workspace .head p,.suite .suite-head p,.w .head p{color:var(--hp-muted)!important;margin:4px 0!important}
-.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{grid-column:1;grid-row:2/4;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:16px 12px!important;background:#081321!important;border-right:1px solid var(--hp-line)!important;border-bottom:0!important;min-width:0}
-.hp-suite-tabs button,.workspace .tabs button,.suite .suite-tabs button,.w .tabs button{width:100%;text-align:left!important;justify-content:flex-start!important;padding:12px 13px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#aebfd3!important;font-weight:600;transition:.18s ease}
-.hp-suite-tabs button:hover,.workspace .tabs button:hover,.suite .suite-tabs button:hover,.w .tabs button:hover{background:#14263c!important;color:white!important;border-color:var(--hp-line)!important;transform:translateX(2px)}
-.hp-suite-tabs button.active,.workspace .tabs button.active,.suite .suite-tabs button.active,.w .tabs button.active{background:linear-gradient(100deg,#155d91,#123454)!important;border-color:#3a8fc9!important;color:#fff!important;box-shadow:inset 3px 0 #65d8e7}
-.hp-suite-body,.workspace .body,.suite .suite-body,.w .body{grid-column:2;grid-row:2/4;min-width:0;padding:clamp(15px,2vw,28px)!important;background:transparent!important}
-.hp-suite-panel,.workspace .panel,.suite .suite-panel,.w .panel{min-width:0}
-.hp-suite-card,.workspace .card,.suite .suite-card,.w .card{background:linear-gradient(145deg,#101f32,#0b1726)!important;border:1px solid var(--hp-line)!important;border-radius:15px!important;padding:clamp(15px,1.8vw,22px)!important;box-shadow:0 8px 28px #0002}
-.hp-suite-grid,.workspace .grid,.suite .suite-grid,.w .grid{gap:13px!important}
-.hp-suite-stat,.workspace .stat,.suite .suite-stat,.w .stat{background:linear-gradient(145deg,#12263c,#0c1929)!important;border:1px solid var(--hp-line)!important;border-radius:14px!important;padding:17px!important}
-.hp-suite-stat strong,.workspace .stat strong,.suite .suite-stat strong,.w .stat strong{font-size:clamp(1.45rem,2vw,2rem)!important;color:#f4f9ff}
-.hp-suite-form,.workspace .form,.suite .suite-form,.w .form{gap:13px!important}
-.hp-suite-form label,.workspace .form label,.suite .suite-form label,.w .form label{color:#c6d6e8!important;font-weight:550}
-.hp-suite-form input,.hp-suite-form select,.hp-suite-form textarea,.workspace .form input,.workspace .form select,.workspace .form textarea,.suite .suite-form input,.suite .suite-form select,.suite .suite-form textarea,.w .form input,.w .form select,.w .form textarea{background:#071321!important;border:1px solid #263b52!important;color:#f3f8ff!important;border-radius:9px!important;min-height:42px}
-.hp-suite-table,.workspace .table-wrap,.suite .suite-table-wrap,.w .table-wrap{border:1px solid var(--hp-line);border-radius:12px;overflow:auto}
-.hp-suite-table table,.workspace table,.suite table,.w table{width:100%;border-collapse:collapse}
-.hp-suite-table th,.workspace th,.suite th,.w th{background:#11243a!important;color:#9dd8f4!important;position:sticky;top:0}
-.hp-suite-table td,.hp-suite-table th,.workspace td,.workspace th,.suite td,.suite th,.w td,.w th{border-bottom:1px solid var(--hp-line)!important;padding:12px!important}
-.hp-btn,.workspace .btn,.suite .suite-btn,.w .btn{border:1px solid #2b4967!important;background:#132942!important;color:#e8f4ff!important;border-radius:9px!important;padding:10px 14px!important;transition:.18s ease}
-.hp-btn:hover,.workspace .btn:hover,.suite .suite-btn:hover,.w .btn:hover{border-color:#55b7eb!important;background:#19416a!important}
-.hp-btn.primary,.workspace .btn.primary,.suite .suite-btn.primary,.w .btn.primary{background:linear-gradient(120deg,#1675b8,#18538a)!important;border-color:#4ca5df!important;color:#fff!important}
-.hp-suite-note,.workspace .notice,.suite .notice,.w .notice{border:1px solid #27618b!important;border-left:3px solid #4eb9ef!important;border-radius:10px!important;background:#102a42!important;color:#c6e5fa!important;padding:13px 16px!important}
-.hp-suite-muted,.workspace .muted,.suite .muted,.w .muted{color:var(--hp-muted)!important}
-.hp-suite-empty{background:#0b1725;border:1px dashed #29445e!important;border-radius:12px;padding:28px}
-.footer{margin-top:10px}
-@media(max-width:820px){.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;min-height:0}.hp-suite-head,.workspace .head,.suite .suite-head,.w .head{grid-column:1;grid-row:1}.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{grid-column:1;grid-row:2;flex-direction:row!important;overflow-x:auto!important;white-space:nowrap;border-right:0!important;border-bottom:1px solid var(--hp-line)!important;padding:10px!important}.hp-suite-tabs button,.workspace .tabs button,.suite .suite-tabs button,.w .tabs button{width:auto;flex:0 0 auto;text-align:center!important}.hp-suite-tabs button.active,.workspace .tabs button.active,.suite .suite-tabs button.active,.w .tabs button.active{box-shadow:inset 0 -3px #65d8e7}.hp-suite-body,.workspace .body,.suite .suite-body,.w .body{grid-column:1;grid-row:3;padding:14px!important}}
-@media(max-width:520px){.hp-suite-head,.workspace .head,.suite .suite-head,.w .head{padding:17px!important}.hp-suite-actions,.workspace .actions,.suite .suite-actions,.w .actions{width:100%}.hp-suite-actions button,.workspace .actions button,.suite .suite-actions button,.w .actions button{flex:1}.page-hero.section-wrap{padding-top:16px!important}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-@media print{.site-header,.page-hero,.footer,.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{display:none!important}.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{display:block!important;box-shadow:none!important;border:0!important;background:white!important;color:#111!important}.hp-suite-body,.workspace .body,.suite .suite-body,.w .body{display:block!important}.hp-suite-panel[hidden],.workspace .panel[hidden],.suite .suite-panel[hidden],.w .panel[hidden]{display:block!important}}
-
-/* App-shell refinement: consistent SaaS product chrome across every workspace */
-.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{position:relative;border-radius:18px!important;box-shadow:0 24px 80px #0007,0 1px 0 #ffffff0a inset!important}
-.hp-suite-head,.workspace .head,.suite .suite-head,.w .head{position:relative;min-height:104px;padding:20px 26px 18px 30px!important}
-.hp-suite-head:before,.workspace .head:before,.suite .suite-head:before,.w .head:before{content:"WORKSPACE / APP";display:block;color:#6e9dbd;font-size:9px;letter-spacing:.19em;font-weight:800;margin-bottom:8px}
-.hp-suite-head:after,.workspace .head:after,.suite .suite-head:after,.w .head:after{content:"LOCAL WORKSPACE";position:absolute;right:26px;top:17px;padding:5px 9px;border:1px solid #28536d;border-radius:20px;background:#0c2635;color:#80d6d2;font-size:9px;letter-spacing:.1em;font-weight:800}
-.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{position:relative;padding:18px 11px 22px!important;gap:5px!important}
-.hp-suite-tabs:before,.workspace .tabs:before,.suite .suite-tabs:before,.w .tabs:before{content:"NAVIGATION";display:block;padding:0 12px 9px;color:#6685a0;font-size:9px;letter-spacing:.16em;font-weight:800}
-.hp-suite-tabs button,.workspace .tabs button,.suite .suite-tabs button,.w .tabs button{display:flex!important;align-items:center;gap:11px!important;min-height:42px;font-size:12px!important;letter-spacing:.005em}
-.hp-suite-tabs button:before,.workspace .tabs button:before,.suite .suite-tabs button:before,.w .tabs button:before{content:"";display:inline-flex;flex:0 0 7px;width:7px;height:7px;border:1px solid #668ba8;border-radius:3px;background:#17314a;box-shadow:0 0 0 3px #ffffff05}
-.hp-suite-tabs button.active:before,.workspace .tabs button.active:before,.suite .suite-tabs button.active:before,.w .tabs button.active:before{background:#73d7ed;border-color:#73d7ed;box-shadow:0 0 0 3px #73d7ed20}
-.hp-suite-body,.workspace .body,.suite .suite-body,.w .body{background:radial-gradient(ellipse at 90% 0,#1b4d7020,transparent 42%)!important}
-.hp-suite-panel>h3,.workspace .panel>h3,.hp-suite-card>h3,.workspace .card>h3{font-size:14px;letter-spacing:.015em}
-.hp-suite-stat,.workspace .stat,.suite .suite-stat,.w .stat{position:relative;overflow:hidden;min-height:88px}
-.hp-suite-stat:after,.workspace .stat:after,.suite .suite-stat:after,.w .stat:after{content:"";position:absolute;right:-18px;top:-22px;width:68px;height:68px;border:1px solid #5fbde51c;border-radius:50%;box-shadow:0 0 0 10px #5fbde508,0 0 0 20px #5fbde505}
-.hp-suite-form input:focus,.hp-suite-form select:focus,.hp-suite-form textarea:focus,.workspace input:focus,.workspace select:focus,.workspace textarea:focus{outline:2px solid #45a8e6!important;outline-offset:1px}
-.hp-suite-table tr:hover td,.workspace table tbody tr:hover td,.suite table tbody tr:hover td,.w table tbody tr:hover td{background:#18324b55!important}
-.hp-suite-actions,.workspace .actions,.suite .suite-actions,.w .actions{align-items:center}
-.hp-app-tools{padding-top:10px;border-top:1px solid #ffffff10}
-.hp-pro-panel{box-shadow:0 12px 38px #0003}
-.hp-pro-panel .hp-pro-head>div:first-child:before{content:"ANALYTICS & DATA";display:block;font-size:9px;letter-spacing:.16em;color:#6ba9cc;font-weight:800;margin-bottom:6px}
-.hp-pro-panel .hp-pro-chart{background:linear-gradient(180deg,#0a172500,#0a1725aa);border-radius:9px 9px 0 0}
-.hp-pro-panel .hp-pro-metric{position:relative;overflow:hidden}
-.hp-pro-panel .hp-pro-metric strong{font-variant-numeric:tabular-nums}
-.hp-pro-panel button:hover{border-color:#6ac7ed;background:#1b4568}
-.hp-pro-panel button:focus-visible,.hp-app-tools button:focus-visible,.hp-command-trigger:focus-visible{outline:2px solid #6ed8ef;outline-offset:2px}
-@media(min-width:821px){.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{position:relative}.hp-suite-body,.workspace .body,.suite .suite-body,.w .body{min-height:650px}.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{grid-template-columns:220px minmax(0,1fr)}}
-@media(max-width:820px){.hp-suite-head:after,.workspace .head:after,.suite .suite-head:after,.w .head:after{right:15px;top:13px}.hp-suite-head,.workspace .head,.suite .suite-head,.w .head{padding-top:35px!important}.hp-suite-tabs:before,.workspace .tabs:before,.suite .suite-tabs:before,.w .tabs:before{display:none}.hp-suite-tabs button,.workspace .tabs button,.suite .suite-tabs button,.w .tabs button{min-height:38px}}
-@media(max-width:520px){.hp-suite-head:after,.workspace .head:after,.suite .suite-head:after,.w .head:after{font-size:8px;right:10px}.hp-suite-head,.workspace .head,.suite .suite-head,.w .head{padding-left:15px!important;padding-right:15px!important}.hp-app-tools button{flex:1 1 auto}.hp-pro-settings{align-items:stretch}.hp-pro-settings label{display:flex;align-items:center;justify-content:space-between}}
-
-/* Navigation iconography and persistent app-sidebar identity */
-.hp-suite-tabs button:nth-of-type(1):before,.workspace .tabs button:nth-of-type(1):before,.suite .suite-tabs button:nth-of-type(1):before,.w .tabs button:nth-of-type(1):before{content:"▦";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-basis:18px;border:0;border-radius:5px;background:#173b58;color:#8fdcff;font-size:13px;box-shadow:none}
-.hp-suite-tabs button:nth-of-type(2):before,.workspace .tabs button:nth-of-type(2):before,.suite .suite-tabs button:nth-of-type(2):before,.w .tabs button:nth-of-type(2):before{content:"◫";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-basis:18px;border:0;border-radius:5px;background:#173b58;color:#8fdcff;font-size:13px;box-shadow:none}
-.hp-suite-tabs button:nth-of-type(3):before,.workspace .tabs button:nth-of-type(3):before,.suite .suite-tabs button:nth-of-type(3):before,.w .tabs button:nth-of-type(3):before{content:"▤";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-basis:18px;border:0;border-radius:5px;background:#173b58;color:#8fdcff;font-size:13px;box-shadow:none}
-.hp-suite-tabs button:nth-of-type(4):before,.workspace .tabs button:nth-of-type(4):before,.suite .suite-tabs button:nth-of-type(4):before,.w .tabs button:nth-of-type(4):before{content:"↗";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-basis:18px;border:0;border-radius:5px;background:#173b58;color:#8fdcff;font-size:13px;box-shadow:none}
-.hp-suite-tabs button:nth-of-type(5):before,.workspace .tabs button:nth-of-type(5):before,.suite .suite-tabs button:nth-of-type(5):before,.w .tabs button:nth-of-type(5):before{content:"◎";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-basis:18px;border:0;border-radius:5px;background:#173b58;color:#8fdcff;font-size:13px;box-shadow:none}
-.hp-suite-tabs button:nth-of-type(n+6):before,.workspace .tabs button:nth-of-type(n+6):before,.suite .suite-tabs button:nth-of-type(n+6):before,.w .tabs button:nth-of-type(n+6):before{content:"◈";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-basis:18px;border:0;border-radius:5px;background:#173b58;color:#8fdcff;font-size:12px;box-shadow:none}
-.hp-suite-tabs button.active:before,.workspace .tabs button.active:before,.suite .suite-tabs button.active:before,.w .tabs button.active:before{background:#1b6284;color:#c9f7ff}
-.hp-suite-tabs:after,.workspace .tabs:after,.suite .suite-tabs:after,.w .tabs:after{content:"HARRYPHANTOM  ·  WORKSPACE";display:block;margin-top:auto;padding:18px 10px 2px;border-top:1px solid #ffffff12;color:#58758e;font-size:8px;letter-spacing:.13em;font-weight:800}
-@media(max-width:820px){.hp-suite-tabs:after,.workspace .tabs:after,.suite .suite-tabs:after,.w .tabs:after{display:none}}
-
-
-/* App-first workspace layout: remove the marketing-page framing */
-body:has(.workspace .shell) .page-hero,
-body:has(.hp-suite-shell) .page-hero,
-body:has(.suite .suite-shell) .page-hero,
-body:has(.w .shell) .page-hero{display:none!important}
-body:has(.workspace .shell),body:has(.hp-suite-shell),body:has(.suite .suite-shell),body:has(.w .shell){min-height:100vh;background:radial-gradient(ellipse at 78% 0%,#164d7624,transparent 35%),#070d17!important}
-body:has(.workspace .shell) .site-header,body:has(.hp-suite-shell) .site-header,body:has(.suite .suite-shell) .site-header,body:has(.w .shell) .site-header{height:66px;min-height:66px;padding:0 clamp(16px,2.4vw,34px)!important;background:#080f1b!important;border-bottom:1px solid #21364b!important}
-body:has(.workspace .shell) .workspace,body:has(.hp-suite-shell) .hp-suite,body:has(.suite .suite-shell) .suite,body:has(.w .shell) .w{width:100%!important;max-width:none!important;padding:14px clamp(10px,1.5vw,22px) 22px!important;margin:0!important}
-.workspace .shell,.hp-suite-shell,.suite .suite-shell,.w .shell{width:100%;min-height:calc(100vh - 104px)!important;grid-template-columns:252px minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;border-radius:17px!important;border:1px solid #20384f!important;background:#091523!important;box-shadow:0 22px 70px #0005!important}
-.workspace .head,.hp-suite-head,.suite .suite-head,.w .head{grid-column:1/-1!important;grid-row:1!important;min-height:104px;padding:18px 24px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;background:linear-gradient(105deg,#10263b,#0c1a2a 58%,#102338)!important;border-bottom:1px solid #29445b!important}
-.workspace .head h2,.hp-suite-head h2,.suite .suite-head h2,.w .head h2{font-size:clamp(1.35rem,2vw,1.8rem)!important;letter-spacing:-.035em!important}
-.workspace .head .eyebrow,.hp-suite-head .eyebrow,.suite .suite-head .eyebrow,.w .head .eyebrow{font-size:10px!important;letter-spacing:.18em!important;color:#70d8e7!important;font-weight:800!important}
-.workspace .head p,.hp-suite-head p,.suite .suite-head p,.w .head p{font-size:12px!important}
-.workspace .actions,.hp-suite-head .actions{gap:7px!important}
-.workspace .tabs,.hp-suite-tabs,.suite .suite-tabs,.w .tabs{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:18px 13px!important;background:#081321!important;border-right:1px solid #1d3348!important;overflow:auto!important}
-.workspace .tabs:before,.hp-suite-tabs:before,.suite .suite-tabs:before,.w .tabs:before{content:"WORKSPACE MENU";display:block;padding:3px 10px 12px;color:#58748e;font-size:9px;letter-spacing:.17em;font-weight:800}
-.workspace .tabs button,.hp-suite-tabs button,.suite .suite-tabs button,.w .tabs button{min-height:42px!important;padding:10px 12px!important;font-size:12px!important;border-radius:9px!important}
-.workspace .body,.hp-suite-body,.suite .suite-body,.w .body{grid-column:2!important;grid-row:2!important;min-width:0!important;padding:clamp(16px,2vw,28px)!important;background:linear-gradient(145deg,#0a1726,#091421)!important}
-.workspace .panel>.card,.hp-suite-panel>.hp-suite-card,.suite .suite-panel>.suite-card,.w .panel>.card{border-radius:16px!important;background:linear-gradient(145deg,#102238,#0b1929)!important;border:1px solid #203a52!important}
-.workspace .stat,.hp-suite-stat,.suite .suite-stat,.w .stat{min-height:104px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;position:relative!important;overflow:hidden!important;background:linear-gradient(145deg,#132b43,#0d1d2e)!important;border-color:#29445d!important;box-shadow:inset 0 1px #ffffff08,0 8px 25px #0002!important}
-.workspace .stat:after,.hp-suite-stat:after,.suite .suite-stat:after,.w .stat:after{content:"";position:absolute;width:90px;height:90px;right:-42px;top:-42px;border-radius:50%;border:1px solid #75d7f01a;box-shadow:0 0 0 12px #75d7f008,0 0 0 24px #75d7f005}
-.workspace .stat small,.hp-suite-stat small,.suite .suite-stat small,.w .stat small{font-size:11px!important;letter-spacing:.02em!important}
-.workspace .stat strong,.hp-suite-stat strong,.suite .suite-stat strong,.w .stat strong{font-size:clamp(1.5rem,2vw,2rem)!important;letter-spacing:-.04em!important}
-.hp-pro-panel{border-radius:16px!important;border-color:#29445d!important;background:linear-gradient(145deg,#10243a,#0a1726)!important;box-shadow:0 10px 32px #0002!important}
-.hp-pro-panel h3{font-size:16px!important;letter-spacing:-.02em!important}
-.hp-pro-metric{background:#0c1b2c!important;border-color:#29445d!important}
-.hp-pro-chart{min-height:145px!important;border-bottom-color:#29445d!important}
-.workspace .table-wrap,.hp-suite-table,.suite .suite-table-wrap,.w .table-wrap{background:#0b1929!important;border-color:#263f56!important}
-.workspace th,.hp-suite-table th,.suite th,.w th{background:#122940!important}
-.workspace .form,.hp-suite-form,.suite .suite-form,.w .form{padding:16px!important;border:1px solid #20394f!important;border-radius:13px!important;background:#0b1929!important}
-.workspace .form button,.hp-suite-form button,.suite .suite-form button,.w .form button{align-self:end;min-height:42px!important}
-.hp-app-tools{margin:14px 0 0!important;padding-top:12px;border-top:1px solid #ffffff10}
-.hp-app-tools button{font-size:11px!important;padding:8px 11px!important}
-@media(max-width:820px){.workspace .shell,.hp-suite-shell,.suite .suite-shell,.w .shell{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important}.workspace .tabs,.hp-suite-tabs,.suite .suite-tabs,.w .tabs{grid-column:1!important;grid-row:2!important;display:grid!important;grid-auto-flow:column!important;grid-auto-columns:max-content!important;grid-template-columns:none!important;overflow-x:auto!important;flex-direction:row!important;border-right:0!important;border-bottom:1px solid #1d3348!important;padding:10px!important}.workspace .tabs:before,.hp-suite-tabs:before,.suite .suite-tabs:before,.w .tabs:before{display:none!important}.workspace .tabs button,.hp-suite-tabs button,.suite .suite-tabs button,.w .tabs button{width:auto!important;min-width:110px!important}.workspace .body,.hp-suite-body,.suite .suite-body,.w .body{grid-column:1!important;grid-row:3!important}.workspace .head,.hp-suite-head,.suite .suite-head,.w .head{align-items:flex-start!important}}
-
-
-/* Full-screen SaaS application mode — no public-site chrome inside tools */
-body:has(.workspace .shell) .site-header,
-body:has(.hp-suite-shell) .site-header,
-body:has(.suite .suite-shell) .site-header,
-body:has(.w .shell) .site-header,
-body:has(.workspace .shell)>.footer,
-body:has(.hp-suite-shell)>.footer,
-body:has(.suite .suite-shell)>.footer,
-body:has(.w .shell)>.footer{display:none!important}
-body:has(.workspace .shell),body:has(.hp-suite-shell),body:has(.suite .suite-shell),body:has(.w .shell){min-height:100vh!important;padding:0!important;margin:0!important;background:#070d18!important}
-body:has(.workspace .shell) main,body:has(.hp-suite-shell) main,body:has(.suite .suite-shell) main,body:has(.w .shell) main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
-body:has(.workspace .shell) .workspace,body:has(.hp-suite-shell) .hp-suite,body:has(.suite .suite-shell) .suite,body:has(.w .shell) .w{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
-.workspace .shell,.hp-suite-shell,.suite .suite-shell,.w .shell{width:100%!important;max-width:none!important;min-height:100vh!important;height:100vh!important;grid-template-columns:248px minmax(0,1fr)!important;grid-template-rows:88px minmax(0,1fr)!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
-.workspace .head,.hp-suite-head,.suite .suite-head,.w .head{grid-column:1/-1!important;grid-row:1!important;min-height:88px!important;height:88px!important;padding:12px 24px!important;display:grid!important;grid-template-columns:minmax(240px,1fr) auto auto!important;align-items:center!important;gap:18px!important;background:#091421!important;border-bottom:1px solid #24384d!important}
-.workspace .head:before,.hp-suite-head:before,.suite .suite-head:before,.w .head:before{content:none!important}
-.workspace .head:after,.hp-suite-head:after,.suite .suite-head:after,.w .head:after{right:24px;top:9px}
-.workspace .head h2,.hp-suite-head h2,.suite .suite-head h2,.w .head h2{font-size:18px!important;line-height:1.15!important;margin:0!important;padding-top:12px!important}
-.workspace .head p,.hp-suite-head p,.suite .suite-head p,.w .head p{font-size:10px!important;margin:4px 0 0!important}
-.workspace .actions,.hp-suite-actions,.suite .suite-actions,.w .actions{justify-content:flex-end!important;flex-wrap:nowrap!important}
-.workspace .tabs,.hp-suite-tabs,.suite .suite-tabs,.w .tabs{grid-column:1!important;grid-row:2!important;min-height:0!important;height:calc(100vh - 88px)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:18px 12px!important;background:#081321!important;border-right:1px solid #22364b!important}
-.workspace .body,.hp-suite-body,.suite .suite-body,.w .body{grid-column:2!important;grid-row:2!important;height:calc(100vh - 88px)!important;overflow:auto!important;padding:24px clamp(18px,2.4vw,36px)!important;background:radial-gradient(ellipse at 90% 0,#1b4d7020,transparent 42%),#091421!important}
-.workspace .grid,.hp-suite-grid,.suite .suite-grid,.w .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;gap:12px!important}
-.workspace .stat,.hp-suite-stat,.suite .suite-stat,.w .stat{min-height:112px!important;padding:16px!important}
-.workspace .card,.hp-suite-card,.suite .suite-card,.w .card{padding:18px!important}
-.hp-pro-panel{margin-bottom:16px!important}
-.hp-pro-details>summary{padding:11px 14px!important}
-.hp-finance-intro{margin-bottom:14px!important}
-.hp-finance-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.hp-finance-kpis .stat{min-height:96px!important}
-.hp-finance-overview{grid-template-columns:minmax(0,1.5fr) minmax(210px,.8fr)!important}
-@media(max-width:900px){.workspace .shell,.hp-suite-shell,.suite .suite-shell,.w .shell{grid-template-columns:210px minmax(0,1fr)!important}.workspace .head,.hp-suite-head,.suite .suite-head,.w .head{grid-template-columns:1fr auto!important}.workspace .head .actions,.hp-suite-head .actions,.hp-suite-actions,.suite .suite-actions,.w .actions{grid-column:1/-1;justify-content:flex-start!important}.workspace .body,.hp-suite-body,.suite .suite-body,.w .body{padding:18px!important}}
-@media(max-width:680px){.workspace .shell,.hp-suite-shell,.suite .suite-shell,.w .shell{height:100dvh!important;grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important}.workspace .head,.hp-suite-head,.suite .suite-head,.w .head{height:auto!important;min-height:76px!important;grid-template-columns:1fr!important;padding:12px 15px!important}.workspace .head:after,.hp-suite-head:after,.suite .suite-head:after,.w .head:after{display:none}.workspace .tabs,.hp-suite-tabs,.suite .suite-tabs,.w .tabs{grid-column:1!important;grid-row:2!important;height:auto!important;min-height:52px!important;max-height:74px!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;border-right:0!important;border-bottom:1px solid #22364b!important;padding:8px!important}.workspace .tabs:before,.hp-suite-tabs:before,.suite .suite-tabs:before,.w .tabs:before{display:none}.workspace .tabs button,.hp-suite-tabs button,.suite .suite-tabs button,.w .tabs button{width:auto!important;min-width:max-content!important;min-height:36px!important;padding:8px 11px!important}.workspace .body,.hp-suite-body,.suite .suite-body,.w .body{grid-column:1!important;grid-row:3!important;height:auto!important;overflow:auto!important;padding:14px!important}.hp-finance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hp-finance-overview{grid-template-columns:1fr!important}.workspace .actions,.hp-suite-actions,.suite .suite-actions,.w .actions{flex-wrap:wrap!important}}
-
-/* Unified graphite app system for every integrated workspace */
-:root{--hp-bg:#09090b;--hp-panel:#151517;--hp-panel2:#1d1d20;--hp-line:rgba(255,255,255,.10);--hp-text:#f1f1f3;--hp-muted:#99999f;--hp-blue:#dce9ff;--hp-cyan:#b8c7d8}
-body:has(.hp-suite-shell),body:has(.workspace .shell),body:has(.suite-shell),body:has(.w .shell){background:#09090b!important;color:#f1f1f3!important}
-.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{background:#101012!important;border:1px solid #303034!important;border-radius:16px!important;box-shadow:0 22px 70px #0008!important}
-.hp-suite-head,.workspace .head,.suite .suite-head,.w .head{background:#141416!important;border-bottom:1px solid #303034!important}
-.hp-suite-head .eyebrow,.workspace .head .eyebrow,.suite .suite-head .eyebrow,.w .head .eyebrow{color:#aebbc9!important}
-.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{background:#0d0d0f!important;border-color:#303034!important}
-.hp-suite-tabs button,.workspace .tabs button,.suite .suite-tabs button,.w .tabs button{color:#b7b7bd!important;background:transparent!important;border-color:transparent!important}
-.hp-suite-tabs button:hover,.workspace .tabs button:hover,.suite .suite-tabs button:hover,.w .tabs button:hover{background:#222225!important;border-color:#36363a!important;color:#fff!important}
-.hp-suite-tabs button.active,.workspace .tabs button.active,.suite .suite-tabs button.active,.w .tabs button.active{background:#29292d!important;border-color:#424248!important;color:#fff!important;box-shadow:inset 3px 0 #e0e0e5!important}
-.hp-suite-body,.workspace .body,.suite .suite-body,.w .body{background:#101012!important}
-.hp-suite-card,.workspace .card,.suite .suite-card,.w .card,.hp-suite-stat,.workspace .stat,.suite .suite-stat,.w .stat{background:#18181b!important;border:1px solid #303035!important;border-radius:12px!important;box-shadow:none!important;color:#ededf0!important}
-.hp-suite-stat small,.workspace .stat small,.suite .suite-stat small,.w .stat small{color:#9b9ba2!important}
-.hp-suite-stat strong,.workspace .stat strong,.suite .suite-stat strong,.w .stat strong{color:#f5f5f6!important}
-.hp-suite-form label,.workspace .form label,.suite .suite-form label,.w .form label{color:#c9c9ce!important}
-.hp-suite-form input,.hp-suite-form select,.hp-suite-form textarea,.hp-suite-search,.workspace .form input,.workspace .form select,.workspace .form textarea,.suite .suite-form input,.suite .suite-form select,.suite .suite-form textarea,.w .form input,.w .form select,.w .form textarea{background:#101012!important;border:1px solid #39393e!important;color:#f4f4f5!important;border-radius:8px!important}
-.hp-suite-table,.workspace .table-wrap,.suite .suite-table-wrap,.w .table-wrap{border-color:#303035!important}
-.hp-suite-table th,.workspace th,.suite th,.w th{background:#202024!important;color:#d0d0d5!important}
-.hp-suite-table td,.hp-suite-table th,.workspace td,.workspace th,.suite td,.suite th,.w td,.w th{border-color:#303035!important;color:#d2d2d7!important}
-.hp-btn,.workspace .btn,.suite .suite-btn,.w .btn,.hp-app-tools button{background:#222226!important;border:1px solid #414147!important;color:#ededf0!important;box-shadow:none!important}
-.hp-btn:hover,.workspace .btn:hover,.suite .suite-btn:hover,.w .btn:hover,.hp-app-tools button:hover{background:#303035!important;border-color:#66666e!important}
-.hp-btn.primary,.workspace .btn.primary,.suite .suite-btn.primary,.w .btn.primary{background:#ededee!important;border-color:#ededee!important;color:#111!important}
-.hp-suite-note,.workspace .notice,.suite .notice,.w .notice{background:#1b2229!important;border:1px solid #39434d!important;border-left:3px solid #b5c5d5!important;color:#dce4ec!important}
-.hp-suite-muted,.workspace .muted,.suite .muted,.w .muted{color:#a1a1a8!important}
-.hp-app-tools{padding:10px 12px!important;margin:14px 0 0!important;border:1px solid #303035!important;border-radius:10px!important;background:#101012!important}
-.hp-suite-empty{background:#141416!important;border-color:#414147!important;color:#a8a8ae!important}
-@media(max-width:820px){.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{border-radius:12px!important}.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{scrollbar-width:thin;scrollbar-color:#444 #111}}
-
-/* Workspace canvas: fill the app viewport, not a narrow centred marketing page */
-body:has(.hp-suite-shell) main>.page-hero{display:none!important}
-body:has(.hp-suite-shell) main>.hp-suite{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:22px 26px 38px!important}
-body:has(.hp-suite-shell) main>.hp-suite>.hp-suite-shell{width:100%!important;max-width:none!important;min-height:calc(100vh - 104px)!important;grid-template-columns:220px minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;border:1px solid #2d2d31!important;border-radius:14px!important;background:#101012!important;box-shadow:0 18px 60px #0005!important}
-body:has(.hp-suite-shell) .hp-suite-head{grid-column:1/-1!important;grid-row:1!important;padding:20px 24px!important;background:#151517!important;border-bottom:1px solid #303034!important}
-body:has(.hp-suite-shell) .hp-suite-head .eyebrow{color:#aebbc9!important}
-body:has(.hp-suite-shell) .hp-suite-head h2{font-size:clamp(20px,2vw,27px)!important;letter-spacing:-.035em!important;color:#f5f5f6!important}
-body:has(.hp-suite-shell) .hp-suite-head p{font-size:12px!important;color:#96969c!important}
-body:has(.hp-suite-shell) .hp-suite-tabs{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:17px 12px!important;border-right:1px solid #303034!important;border-bottom:0!important;background:#0d0d0f!important}
-body:has(.hp-suite-shell) .hp-suite-tabs:before{content:"WORKSPACE MODULES";display:block;padding:4px 8px 12px;color:#77777d;font-size:9px;font-weight:800;letter-spacing:.14em}
-body:has(.hp-suite-shell) .hp-suite-tabs button{width:100%!important;text-align:left!important;justify-content:flex-start!important;padding:11px 12px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#b5b5ba!important;font-size:12px!important}
-body:has(.hp-suite-shell) .hp-suite-tabs button.active{background:#242427!important;border-color:#3b3b40!important;color:#fff!important;box-shadow:inset 3px 0 #d9e7ff!important}
-body:has(.hp-suite-shell) .hp-suite-body{grid-column:2!important;grid-row:2!important;min-width:0!important;padding:22px!important;background:#101012!important}
-body:has(.hp-suite-shell) .hp-suite-stat,body:has(.hp-suite-shell) .hp-suite-card{background:#18181b!important;border:1px solid #303035!important;border-radius:11px!important;box-shadow:none!important}
-body:has(.hp-suite-shell) .hp-suite-stat strong{font-size:26px!important;color:#f4f4f5!important}
-body:has(.hp-suite-shell) .hp-suite-stat small{color:#99999f!important}
-body:has(.hp-suite-shell) .hp-suite-card h3{color:#f0f0f2!important}
-body:has(.hp-suite-shell) .hp-suite-note{background:#191d22!important;border-color:#3a424b!important;border-left-color:#bdcbd8!important;color:#d0d8e0!important}
-body:has(.hp-suite-shell) .hp-suite-actions{justify-content:flex-end!important;max-width:55%}
-body:has(.hp-suite-shell) .hp-suite-actions .hp-btn{white-space:nowrap!important;font-size:11px!important}
-body:has(.hp-suite-shell) .hp-suite-actions input[type=file]{max-width:220px!important;min-width:0!important}
-body:has(.hp-suite-shell) .hp-suite-table table{min-width:600px!important}
-body:has(.hp-suite-shell) .hp-suite-table th{background:#202024!important;color:#c8c8ce!important}
-body:has(.hp-suite-shell) .hp-suite-table td{color:#d4d4d8!important}
-body:has(.hp-suite-shell) .hp-suite-table td,body:has(.hp-suite-shell) .hp-suite-table th{border-color:#303035!important}
-body:has(.hp-suite-shell) .hp-suite-empty{background:#141416!important;border-color:#414147!important;color:#a8a8ae!important}
-body:has(.hp-suite-shell) .footer{display:none!important}
+/* HarryPhantom integrated workspaces — single, predictable app layout.
+   Keep this file deliberately small: the global platform shell owns the outer rail;
+   each workspace owns only its module sidebar and working canvas. */
+:root{
+ --hp-app-bg:#0b0c0f;--hp-app-surface:#14161a;--hp-app-raised:#1a1d22;
+ --hp-app-line:#30343b;--hp-app-text:#f2f4f7;--hp-app-muted:#a5acb7;
+ --hp-app-accent:#8bdcf0;--hp-app-blue:#78a9ff;
+}
+body:has(.hp-suite-shell),body:has(.workspace .shell),body:has(.suite .suite-shell),body:has(.w .shell){
+ background:var(--hp-app-bg)!important;color:var(--hp-app-text)!important;
+}
+body:has(.hp-suite-shell) main,body:has(.workspace .shell) main,body:has(.suite .suite-shell) main,body:has(.w .shell) main{
+ position:relative!important;margin:58px 0 0 238px!important;width:calc(100% - 238px)!important;
+ max-width:none!important;height:calc(100vh - 58px)!important;min-height:0!important;
+ overflow:auto!important;padding:0!important;background:var(--hp-app-bg)!important;
+}
+body:has(.hp-suite-shell) main>.hp-suite,body:has(.workspace .shell) main>.workspace,
+body:has(.suite .suite-shell) main>.suite,body:has(.w .shell) main>.w{
+ display:block!important;width:100%!important;max-width:none!important;margin:0!important;
+ padding:0!important;box-sizing:border-box!important;
+}
+.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{
+ display:grid!important;grid-template-columns:224px minmax(0,1fr)!important;
+ grid-template-rows:auto minmax(0,1fr)!important;align-items:stretch!important;
+ width:100%!important;max-width:none!important;min-height:calc(100vh - 58px)!important;
+ margin:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;
+ background:#101216!important;box-shadow:none!important;color:var(--hp-app-text)!important;
+}
+.hp-suite-head,.workspace .head,.suite .suite-head,.w .head{
+ grid-column:1/-1!important;grid-row:1!important;display:flex!important;
+ align-items:center!important;justify-content:space-between!important;gap:18px!important;
+ flex-wrap:wrap!important;min-width:0!important;min-height:92px!important;
+ padding:17px 24px!important;background:#15181d!important;
+ border-bottom:1px solid var(--hp-app-line)!important;
+}
+.hp-suite-head>div:first-child,.workspace .head>div:first-child{min-width:220px;flex:1}
+.hp-suite-head h2,.workspace .head h2,.suite .suite-head h2,.w .head h2{
+ margin:4px 0!important;color:#f5f7fa!important;font-size:clamp(18px,1.8vw,25px)!important;
+ line-height:1.2!important;letter-spacing:-.035em!important;
+}
+.hp-suite-head p,.workspace .head p,.suite .suite-head p,.w .head p{
+ margin:5px 0 0!important;color:var(--hp-app-muted)!important;font-size:12px!important;line-height:1.5!important;
+}
+.hp-suite-head .eyebrow,.workspace .head .eyebrow,.suite .suite-head .eyebrow,.w .head .eyebrow{
+ color:var(--hp-app-accent)!important;font-size:9px!important;letter-spacing:.16em!important;font-weight:800!important;
+}
+.hp-suite-head:before,.hp-suite-head:after,.workspace .head:before,.workspace .head:after,
+.suite .suite-head:before,.suite .suite-head:after,.w .head:before,.w .head:after{content:none!important;display:none!important}
+.hp-suite-actions,.workspace .actions,.suite .suite-actions,.w .actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex-wrap:wrap!important;gap:7px!important;max-width:100%!important;margin:0!important;
+}
+.hp-suite-actions input[type=file],.workspace .actions input[type=file]{max-width:190px!important;min-width:0!important;color:var(--hp-app-muted)!important;font-size:10px!important}
+.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{
+ grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;gap:5px!important;min-width:0!important;min-height:0!important;
+ height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+ padding:18px 12px!important;background:#0d0f13!important;
+ border-right:1px solid var(--hp-app-line)!important;border-bottom:0!important;
+}
+.hp-suite-tabs:before,.workspace .tabs:before,.suite .suite-tabs:before,.w .tabs:before{
+ content:"WORKSPACE MODULES"!important;display:block!important;padding:3px 10px 11px!important;
+ color:#818b98!important;font-size:9px!important;font-weight:800!important;letter-spacing:.15em!important;
+}
+.hp-suite-tabs:after,.workspace .tabs:after,.suite .suite-tabs:after,.w .tabs:after{content:none!important;display:none!important}
+.hp-suite-tabs button,.workspace .tabs button,.suite .suite-tabs button,.w .tabs button{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+ width:100%!important;min-width:0!important;min-height:40px!important;flex:0 0 auto!important;
+ padding:9px 11px!important;text-align:left!important;white-space:normal!important;
+ color:#c4cbd4!important;background:transparent!important;border:1px solid transparent!important;
+ border-radius:8px!important;font:600 12px/1.35 var(--font,system-ui)!important;
+ text-shadow:none!important;opacity:1!important;visibility:visible!important;
+}
+.hp-suite-tabs button:before,.workspace .tabs button:before,.suite .suite-tabs button:before,.w .tabs button:before{
+ content:""!important;display:inline-grid!important;place-items:center!important;flex:0 0 7px!important;
+ width:7px!important;height:7px!important;margin:0!important;border:1px solid #8292a5!important;
+ border-radius:3px!important;background:#28313d!important;box-shadow:none!important;
+}
+.hp-suite-tabs button:hover,.workspace .tabs button:hover,.suite .suite-tabs button:hover,.w .tabs button:hover{
+ color:#fff!important;background:#1b2027!important;border-color:#343c47!important;
+}
+.hp-suite-tabs button.active,.workspace .tabs button.active,.suite .suite-tabs button.active,.w .tabs button.active{
+ color:#fff!important;background:#202a35!important;border-color:#3a4a5c!important;
+ box-shadow:inset 3px 0 var(--hp-app-accent)!important;
+}
+.hp-suite-tabs button.active:before,.workspace .tabs button.active:before,.suite .suite-tabs button.active:before,.w .tabs button.active:before{
+ background:var(--hp-app-accent)!important;border-color:var(--hp-app-accent)!important;
+}
+.hp-suite-body,.workspace .body,.suite .suite-body,.w .body{
+ grid-column:2!important;grid-row:2!important;min-width:0!important;min-height:0!important;
+ height:auto!important;overflow:auto!important;padding:22px!important;
+ background:#101216!important;color:var(--hp-app-text)!important;
+}
+.hp-suite-panel,.workspace .panel,.suite .suite-panel,.w .panel{min-width:0!important;color:var(--hp-app-text)!important}
+.hp-suite-panel[hidden],.workspace .panel[hidden],.suite .suite-panel[hidden],.w .panel[hidden]{display:none!important}
+.hp-suite-grid,.workspace .grid,.suite .suite-grid,.w .grid{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important;gap:12px!important;
+}
+.hp-suite-card,.workspace .card,.suite .suite-card,.w .card,.hp-suite-stat,.workspace .stat,.suite .suite-stat,.w .stat{
+ min-width:0!important;padding:17px!important;background:#181b20!important;
+ border:1px solid #303741!important;border-radius:12px!important;color:#edf1f5!important;
+ box-shadow:none!important;
+}
+.hp-suite-card h2,.hp-suite-card h3,.workspace .card h2,.workspace .card h3,.suite .suite-card h3,.w .card h3{
+ color:#f2f5f8!important;
+}
+.hp-suite-stat small,.workspace .stat small,.suite .suite-stat small,.w .stat small{display:block!important;color:#aab3bf!important}
+.hp-suite-stat strong,.workspace .stat strong,.suite .suite-stat strong,.w .stat strong{
+ display:block!important;margin-top:7px!important;color:#f5f7fa!important;font-size:clamp(24px,2vw,32px)!important;
+}
+.hp-suite-form,.workspace .form,.suite .suite-form,.w .form{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))!important;gap:12px!important;
+}
+.hp-suite-form label,.workspace .form label,.suite .suite-form label,.w .form label{
+ display:block!important;color:#d1d7df!important;font-size:12px!important;font-weight:600!important;
+}
+.hp-suite-form input,.hp-suite-form select,.hp-suite-form textarea,.hp-suite-search,
+.workspace .form input,.workspace .form select,.workspace .form textarea,
+.suite .suite-form input,.suite .suite-form select,.suite .suite-form textarea,
+.w .form input,.w .form select,.w .form textarea{
+ width:100%!important;box-sizing:border-box!important;background:#0e1116!important;
+ border:1px solid #39424e!important;border-radius:8px!important;color:#f2f5f8!important;
+ min-height:41px!important;padding:10px 11px!important;box-shadow:none!important;
+}
+.hp-suite-form input::placeholder,.hp-suite-form textarea::placeholder{color:#7f8996!important}
+.hp-suite-form input:focus,.hp-suite-form select:focus,.hp-suite-form textarea:focus,
+.hp-suite-search:focus{outline:2px solid #67bdd5!important;outline-offset:1px!important}
+.hp-suite-table,.workspace .table-wrap,.suite .suite-table-wrap,.w .table-wrap{
+ width:100%!important;max-width:100%!important;overflow:auto!important;
+ border:1px solid #303741!important;border-radius:10px!important;
+}
+.hp-suite-table table,.workspace table,.suite table,.w table{width:100%!important;border-collapse:collapse!important}
+.hp-suite-table th,.workspace th,.suite th,.w th{
+ background:#20262e!important;color:#dce6f0!important;text-align:left!important;
+}
+.hp-suite-table td,.hp-suite-table th,.workspace td,.workspace th,.suite td,.suite th,.w td,.w th{
+ color:#d9dfe7!important;border-bottom:1px solid #303741!important;padding:11px!important;
+}
+.hp-suite-table tr:hover td,.workspace table tbody tr:hover td,.suite table tbody tr:hover td,.w table tbody tr:hover td{
+ background:#202832!important;
+}
+.hp-btn,.workspace .btn,.suite .suite-btn,.w .btn,.hp-app-tools button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:36px!important;padding:8px 12px!important;border:1px solid #3b4653!important;
+ border-radius:8px!important;background:#222830!important;color:#f0f3f7!important;
+ font-size:11px!important;font-weight:650!important;text-shadow:none!important;cursor:pointer!important;
+}
+.hp-btn:hover,.workspace .btn:hover,.suite .suite-btn:hover,.w .btn:hover,.hp-app-tools button:hover{
+ background:#2b3540!important;border-color:#5b6b7b!important;color:#fff!important;
+}
+.hp-btn.primary,.workspace .btn.primary,.suite .suite-btn.primary,.w .btn.primary{
+ background:#dcecf3!important;border-color:#dcecf3!important;color:#10151a!important;
+}
+.hp-suite-note,.workspace .notice,.suite .notice,.w .notice{
+ margin:16px 0!important;padding:13px 15px!important;background:#17232d!important;
+ border:1px solid #344957!important;border-left:3px solid var(--hp-app-accent)!important;
+ border-radius:9px!important;color:#dce8ef!important;
+}
+.hp-suite-muted,.workspace .muted,.suite .muted,.w .muted{color:#a8b1bc!important}
+.hp-suite-empty{padding:24px!important;text-align:center!important;color:#b4bec9!important;background:#15191e!important;border:1px dashed #46515d!important;border-radius:10px!important}
+.hp-app-tools{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important;margin:12px 0 0!important;padding:10px 0 0!important;border-top:1px solid #303741!important}
+.hp-pro-panel{color:#e8edf3!important}
+.hp-pro-details{background:#171c22!important;border-color:#343e49!important}
+.hp-pro-details>summary strong,.hp-pro-details>summary em{color:#e8edf3!important}
+.hp-pro-metric{background:#11171e!important;border-color:#303b47!important}
+.hp-pro-metric small,.hp-pro-muted{color:#aab5c1!important}
+.footer{display:none!important}
 @media(max-width:900px){
- body:has(.hp-suite-shell) main>.hp-suite{padding:14px!important}
- body:has(.hp-suite-shell) main>.hp-suite>.hp-suite-shell{grid-template-columns:180px minmax(0,1fr)!important}
- body:has(.hp-suite-shell) .hp-suite-head{align-items:flex-start!important}
- body:has(.hp-suite-shell) .hp-suite-actions{max-width:100%!important;justify-content:flex-start!important}
+ body:has(.hp-suite-shell) main,body:has(.workspace .shell) main,body:has(.suite .suite-shell) main,body:has(.w .shell) main{
+  margin-left:210px!important;width:calc(100% - 210px)!important;
+ }
+ .hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{grid-template-columns:190px minmax(0,1fr)!important}
+ .hp-suite-head,.workspace .head,.suite .suite-head,.w .head{padding:15px!important}
+ .hp-suite-body,.workspace .body,.suite .suite-body,.w .body{padding:16px!important}
 }
 @media(max-width:680px){
- body:has(.hp-suite-shell) main>.hp-suite>.hp-suite-shell{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;min-height:0!important}
- body:has(.hp-suite-shell) .hp-suite-tabs{grid-column:1!important;grid-row:2!important;flex-direction:row!important;overflow-x:auto!important;border-right:0!important;border-bottom:1px solid #303034!important}
- body:has(.hp-suite-shell) .hp-suite-tabs:before{display:none!important}
- body:has(.hp-suite-shell) .hp-suite-tabs button{width:auto!important;flex:0 0 auto!important}
- body:has(.hp-suite-shell) .hp-suite-body{grid-column:1!important;grid-row:3!important;padding:14px!important}
- body:has(.hp-suite-shell) .hp-suite-head{padding:17px!important}
+ body:has(.hp-suite-shell) main,body:has(.workspace .shell) main,body:has(.suite .suite-shell) main,body:has(.w .shell) main{
+  margin:54px 0 0!important;width:100%!important;height:calc(100dvh - 54px)!important;
+ }
+ .hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;min-height:100%!important;
+ }
+ .hp-suite-head,.workspace .head,.suite .suite-head,.w .head{grid-column:1!important;grid-row:1!important;min-height:0!important}
+ .hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{
+  grid-column:1!important;grid-row:2!important;flex-direction:row!important;overflow-x:auto!important;
+  overflow-y:hidden!important;min-height:52px!important;padding:8px!important;border-right:0!important;
+  border-bottom:1px solid var(--hp-app-line)!important;
+ }
+ .hp-suite-tabs:before,.workspace .tabs:before,.suite .suite-tabs:before,.w .tabs:before{display:none!important}
+ .hp-suite-tabs button,.workspace .tabs button,.suite .suite-tabs button,.w .tabs button{
+  width:auto!important;min-width:max-content!important;min-height:36px!important;
+ }
+ .hp-suite-body,.workspace .body,.suite .suite-body,.w .body{
+  grid-column:1!important;grid-row:3!important;min-height:0!important;padding:13px!important;
+ }
+ .hp-suite-actions,.workspace .actions,.suite .suite-actions,.w .actions{justify-content:flex-start!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{
+ .hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs,.hp-app-tools,.hp-pro-panel{display:none!important}
+ .hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{display:block!important;min-height:0!important;height:auto!important;background:#fff!important;color:#111!important}
+ .hp-suite-body,.workspace .body,.suite .suite-body,.w .body{height:auto!important;overflow:visible!important;background:#fff!important;color:#111!important}
+ .hp-suite-card,.hp-suite-stat,.workspace .card,.workspace .stat{background:#fff!important;color:#111!important}
 }
