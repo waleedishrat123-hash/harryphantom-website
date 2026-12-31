@@ -180,3 +180,45 @@ body:has(.hp-suite-shell),body:has(.workspace .shell),body:has(.suite-shell),bod
 .hp-app-tools{padding:10px 12px!important;margin:14px 0 0!important;border:1px solid #303035!important;border-radius:10px!important;background:#101012!important}
 .hp-suite-empty{background:#141416!important;border-color:#414147!important;color:#a8a8ae!important}
 @media(max-width:820px){.hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{border-radius:12px!important}.hp-suite-tabs,.workspace .tabs,.suite .suite-tabs,.w .tabs{scrollbar-width:thin;scrollbar-color:#444 #111}}
+
+/* Workspace canvas: fill the app viewport, not a narrow centred marketing page */
+body:has(.hp-suite-shell) main>.page-hero{display:none!important}
+body:has(.hp-suite-shell) main>.hp-suite{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:22px 26px 38px!important}
+body:has(.hp-suite-shell) main>.hp-suite>.hp-suite-shell{width:100%!important;max-width:none!important;min-height:calc(100vh - 104px)!important;grid-template-columns:220px minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;border:1px solid #2d2d31!important;border-radius:14px!important;background:#101012!important;box-shadow:0 18px 60px #0005!important}
+body:has(.hp-suite-shell) .hp-suite-head{grid-column:1/-1!important;grid-row:1!important;padding:20px 24px!important;background:#151517!important;border-bottom:1px solid #303034!important}
+body:has(.hp-suite-shell) .hp-suite-head .eyebrow{color:#aebbc9!important}
+body:has(.hp-suite-shell) .hp-suite-head h2{font-size:clamp(20px,2vw,27px)!important;letter-spacing:-.035em!important;color:#f5f5f6!important}
+body:has(.hp-suite-shell) .hp-suite-head p{font-size:12px!important;color:#96969c!important}
+body:has(.hp-suite-shell) .hp-suite-tabs{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:17px 12px!important;border-right:1px solid #303034!important;border-bottom:0!important;background:#0d0d0f!important}
+body:has(.hp-suite-shell) .hp-suite-tabs:before{content:"WORKSPACE MODULES";display:block;padding:4px 8px 12px;color:#77777d;font-size:9px;font-weight:800;letter-spacing:.14em}
+body:has(.hp-suite-shell) .hp-suite-tabs button{width:100%!important;text-align:left!important;justify-content:flex-start!important;padding:11px 12px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#b5b5ba!important;font-size:12px!important}
+body:has(.hp-suite-shell) .hp-suite-tabs button.active{background:#242427!important;border-color:#3b3b40!important;color:#fff!important;box-shadow:inset 3px 0 #d9e7ff!important}
+body:has(.hp-suite-shell) .hp-suite-body{grid-column:2!important;grid-row:2!important;min-width:0!important;padding:22px!important;background:#101012!important}
+body:has(.hp-suite-shell) .hp-suite-stat,body:has(.hp-suite-shell) .hp-suite-card{background:#18181b!important;border:1px solid #303035!important;border-radius:11px!important;box-shadow:none!important}
+body:has(.hp-suite-shell) .hp-suite-stat strong{font-size:26px!important;color:#f4f4f5!important}
+body:has(.hp-suite-shell) .hp-suite-stat small{color:#99999f!important}
+body:has(.hp-suite-shell) .hp-suite-card h3{color:#f0f0f2!important}
+body:has(.hp-suite-shell) .hp-suite-note{background:#191d22!important;border-color:#3a424b!important;border-left-color:#bdcbd8!important;color:#d0d8e0!important}
+body:has(.hp-suite-shell) .hp-suite-actions{justify-content:flex-end!important;max-width:55%}
+body:has(.hp-suite-shell) .hp-suite-actions .hp-btn{white-space:nowrap!important;font-size:11px!important}
+body:has(.hp-suite-shell) .hp-suite-actions input[type=file]{max-width:220px!important;min-width:0!important}
+body:has(.hp-suite-shell) .hp-suite-table table{min-width:600px!important}
+body:has(.hp-suite-shell) .hp-suite-table th{background:#202024!important;color:#c8c8ce!important}
+body:has(.hp-suite-shell) .hp-suite-table td{color:#d4d4d8!important}
+body:has(.hp-suite-shell) .hp-suite-table td,body:has(.hp-suite-shell) .hp-suite-table th{border-color:#303035!important}
+body:has(.hp-suite-shell) .hp-suite-empty{background:#141416!important;border-color:#414147!important;color:#a8a8ae!important}
+body:has(.hp-suite-shell) .footer{display:none!important}
+@media(max-width:900px){
+ body:has(.hp-suite-shell) main>.hp-suite{padding:14px!important}
+ body:has(.hp-suite-shell) main>.hp-suite>.hp-suite-shell{grid-template-columns:180px minmax(0,1fr)!important}
+ body:has(.hp-suite-shell) .hp-suite-head{align-items:flex-start!important}
+ body:has(.hp-suite-shell) .hp-suite-actions{max-width:100%!important;justify-content:flex-start!important}
+}
+@media(max-width:680px){
+ body:has(.hp-suite-shell) main>.hp-suite>.hp-suite-shell{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;min-height:0!important}
+ body:has(.hp-suite-shell) .hp-suite-tabs{grid-column:1!important;grid-row:2!important;flex-direction:row!important;overflow-x:auto!important;border-right:0!important;border-bottom:1px solid #303034!important}
+ body:has(.hp-suite-shell) .hp-suite-tabs:before{display:none!important}
+ body:has(.hp-suite-shell) .hp-suite-tabs button{width:auto!important;flex:0 0 auto!important}
+ body:has(.hp-suite-shell) .hp-suite-body{grid-column:1!important;grid-row:3!important;padding:14px!important}
+ body:has(.hp-suite-shell) .hp-suite-head{padding:17px!important}
+}
