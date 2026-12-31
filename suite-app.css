@@ -164,17 +164,11 @@ body:has(.suite .suite-shell) main>.suite,body:has(.w .shell) main>.w{
 .hp-pro-metric small,.hp-pro-muted{color:#aab5c1!important}
 .footer{display:none!important}
 @media(max-width:900px){
- body:has(.hp-suite-shell) main,body:has(.workspace .shell) main,body:has(.suite .suite-shell) main,body:has(.w .shell) main{
-  margin-left:210px!important;width:calc(100% - 210px)!important;
- }
  .hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{grid-template-columns:190px minmax(0,1fr)!important}
  .hp-suite-head,.workspace .head,.suite .suite-head,.w .head{padding:15px!important}
  .hp-suite-body,.workspace .body,.suite .suite-body,.w .body{padding:16px!important}
 }
 @media(max-width:680px){
- body:has(.hp-suite-shell) main,body:has(.workspace .shell) main,body:has(.suite .suite-shell) main,body:has(.w .shell) main{
-  margin:54px 0 0!important;width:100%!important;height:calc(100dvh - 54px)!important;
- }
  .hp-suite-shell,.workspace .shell,.suite .suite-shell,.w .shell{
   grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;min-height:100%!important;
  }
