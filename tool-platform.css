@@ -46,3 +46,24 @@ body.tools-directory-page .hp-tool-topbar{--tool-accent:#63c8ff}
 @media(max-width:850px){.hp-tool-sidebar{width:190px}body.tool-workspace main,body.tools-directory-page main{margin-left:190px!important;width:calc(100% - 190px)!important}.hp-tool-brand{min-width:170px}.hp-tool-global-search{max-width:320px}}
 @media(max-width:640px){body.tool-workspace .hp-tool-sidebar,body.tools-directory-page .hp-tool-sidebar{display:none}.hp-tool-topbar{height:56px!important;padding:0 11px!important;gap:8px!important}.hp-tool-brand{min-width:0;font-size:10px}.hp-tool-brand small{display:none}.hp-tool-global-search{display:none}.hp-tool-top-actions a:not(.primary),.hp-tool-top-actions button{display:none}body.tool-workspace main,body.tools-directory-page main{margin:56px 0 0!important;width:100%!important}.hp-tool-top-actions{gap:5px}.hp-tool-top-actions a.primary{font-size:9px;padding:0 9px}body.tool-workspace main>.page-hero{padding:25px 16px 20px!important}body.tool-workspace main>.section{padding:15px!important}body.tools-directory-page main>.page-hero{padding:32px 17px 22px!important}body.tools-directory-page main>.section,body.tools-directory-page main>.hp-tool-workspace{padding:20px 14px!important}body.tools-directory-page .tool-category .package-grid{grid-template-columns:1fr 1fr!important}body.tools-directory-page .tool-category .package-card{min-height:145px!important;padding:13px!important}body.tools-directory-page .tool-category .package-card h2{font-size:12px!important}}
 @media(max-width:390px){body.tools-directory-page .tool-category .package-grid{grid-template-columns:1fr!important}}
+
+/* Unified app-shell visual alignment — reference-inspired neutral graphite */
+:root{--os-bg:#090909;--os-panel:#151516;--os-panel2:#1d1d1f;--os-line:#2b2b2e;--os-text:#f1f1f2;--os-muted:#96969a;--os-accent:#dce9ff}
+body.tool-workspace,body.tools-directory-page{background:#090909!important;color:#f1f1f2!important}
+body.tool-workspace .hp-tool-topbar,body.tools-directory-page .hp-tool-topbar{height:58px!important;background:rgba(12,12,13,.96)!important;border-bottom:1px solid #2a2a2d!important;box-shadow:none!important}
+.hp-tool-brand{color:#f3f3f4!important}.hp-tool-mark{background:#252528!important;border-color:#414145!important;color:#fff!important}
+.hp-tool-global-search input{background:#19191b!important;border-color:#353538!important;border-radius:8px!important}
+.hp-tool-top-actions a,.hp-tool-top-actions button{background:#19191b!important;border-color:#363639!important;color:#ddd!important;border-radius:8px!important}
+.hp-tool-top-actions a.primary{background:#ededee!important;color:#111!important;border-color:#ededee!important}
+.hp-tool-avatar{background:#29292c!important;border-color:#444!important;color:#fff!important}
+.hp-tool-sidebar{top:58px!important;width:238px!important;background:#0d0d0e!important;border-right:1px solid #2a2a2d!important}
+.hp-tool-side-label{color:#77777c!important}.hp-tool-side-link{color:#b8b8bc!important;border-radius:8px!important}.hp-tool-side-link:hover,.hp-tool-side-link.active{background:#222224!important;border-color:#333337!important;color:#fff!important}.hp-tool-side-icon{background:#202023!important;color:#d4d4d8!important}.hp-tool-side-foot{background:#151517!important;border-color:#2b2b2e!important}
+body.tool-workspace main,body.tools-directory-page main{margin:58px 0 0 238px!important;width:calc(100% - 238px)!important;background:#090909!important}
+body.tool-workspace main>.page-hero,body.tools-directory-page main>.page-hero{background:#111113!important;border-color:#29292c!important}
+body.tool-workspace .content-card,body.tool-workspace .tool-panel,body.tool-workspace .panel,body.tools-directory-page .tool-category .package-card{background:#151517!important;border-color:#2d2d30!important;box-shadow:none!important}
+body.tool-workspace .button,body.tool-workspace button{box-shadow:none!important}
+body.tool-workspace input,body.tool-workspace select,body.tool-workspace textarea{background:#18181a!important;border-color:#39393d!important}
+body.tools-directory-page .tools-search{background:#151517!important;border-color:#303034!important}
+body.tools-directory-page .tool-category .package-card:hover{background:#1c1c1f!important;border-color:#626268!important}
+@media(max-width:850px){.hp-tool-sidebar{width:210px!important}body.tool-workspace main,body.tools-directory-page main{margin-left:210px!important;width:calc(100% - 210px)!important}}
+@media(max-width:640px){.hp-tool-sidebar{top:54px!important;width:min(285px,84vw)!important}body.tool-workspace main,body.tools-directory-page main{margin:54px 0 0!important;width:100%!important}}
