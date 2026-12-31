@@ -40,3 +40,47 @@ body.hp-platform-nav-open:after{content:"";position:fixed;z-index:1180;inset:58p
 .hp-platform-menu{display:none;width:32px;height:32px;border:1px solid #333;border-radius:8px;background:#19191b;color:#fff;font-size:17px}
 @media(max-width:900px){.hp-platform-current{display:none}.hp-platform-search{max-width:none}.hp-platform-rail{width:210px}body:not(.tool-workspace):not(.tools-directory-page) main{margin-left:210px!important;width:calc(100% - 210px)!important}body:not(.tool-workspace):not(.tools-directory-page) .footer,body:not(.tool-workspace):not(.tools-directory-page) footer{margin-left:210px!important}}
 @media(max-width:680px){.hp-platform-top{height:54px;padding:0 10px;gap:8px}.hp-platform-brand{width:auto;min-width:0;font-size:10px}.hp-platform-brand small{display:none}.hp-platform-mark{width:28px;height:28px}.hp-platform-menu{display:inline-grid;place-items:center;flex:none}.hp-platform-search{display:none}.hp-platform-actions a:not(.hp-platform-primary){display:none}.hp-platform-rail{top:54px;width:min(285px,84vw);transform:translateX(-105%);transition:transform .2s ease;box-shadow:18px 0 45px #0008}.hp-platform-rail.open{transform:translateX(0)}body:not(.tool-workspace):not(.tools-directory-page) main{margin:54px 0 0!important;width:100%!important}body:not(.tool-workspace):not(.tools-directory-page) main>.section-wrap,body:not(.tool-workspace):not(.tools-directory-page) main>.section,body:not(.tool-workspace):not(.tools-directory-page) main>.hp-feature-stage{width:calc(100% - 30px)!important}body:not(.tool-workspace):not(.tools-directory-page) main>.page-hero{padding:34px 18px 26px!important}body:not(.tool-workspace):not(.tools-directory-page) .footer,body:not(.tool-workspace):not(.tools-directory-page) footer{margin-left:0!important}.hp-platform-avatar{display:none}}
+
+/* Homepage: compact application dashboard hero; prevent oversized marketing typography */
+body.home-page main>.hero{
+ width:min(1180px,calc(100% - 64px))!important;
+ max-width:1180px!important;
+ margin:clamp(34px,5vh,64px) auto 34px!important;
+ padding:clamp(22px,3vw,42px)!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr)!important;
+ gap:clamp(24px,3.5vw,54px)!important;
+ align-items:center!important;
+ min-height:min(650px,calc(100vh - 150px))!important;
+}
+body.home-page main>.hero .hero-copy{min-width:0!important;max-width:650px!important}
+body.home-page main>.hero .hero-copy h1{
+ max-width:680px!important;
+ margin:22px 0 22px!important;
+ font-size:clamp(48px,5.25vw,78px)!important;
+ line-height:.99!important;
+ letter-spacing:-.075em!important;
+ overflow-wrap:normal!important;
+}
+body.home-page main>.hero .hero-lead{max-width:590px!important;font-size:clamp(13px,1.05vw,15px)!important;line-height:1.75!important;color:#a6a6ad!important}
+body.home-page main>.hero .hero-visual{width:100%!important;height:clamp(360px,38vw,500px)!important;min-width:0!important}
+body.home-page main>.hero .hero-photo{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:18px!important}
+body.home-page main>.hero .hero-scroll{display:none!important}
+body.home-page main>.hero .hero-actions{flex-wrap:wrap!important;gap:12px!important}
+body.home-page main>.hero .hero-proof{margin-top:24px!important}
+body.home-page main>.hp-feature-stage{margin-top:48px!important}
+.hp-platform-rail{scrollbar-width:thin;scrollbar-color:#3b3b3e #0d0d0e}
+.hp-platform-rail::-webkit-scrollbar{width:6px}
+.hp-platform-rail::-webkit-scrollbar-track{background:#0d0d0e}
+.hp-platform-rail::-webkit-scrollbar-thumb{background:#39393d;border-radius:8px}
+@media(max-width:1050px){
+ body.home-page main>.hero{grid-template-columns:minmax(0,1fr) minmax(280px,.82fr)!important;gap:24px!important}
+ body.home-page main>.hero .hero-copy h1{font-size:clamp(44px,6vw,66px)!important}
+ body.home-page main>.hero .hero-visual{height:390px!important}
+}
+@media(max-width:760px){
+ body.home-page main>.hero{width:calc(100% - 30px)!important;margin:24px auto!important;padding:22px 18px!important;grid-template-columns:1fr!important;min-height:0!important}
+ body.home-page main>.hero .hero-copy h1{font-size:clamp(43px,11vw,64px)!important;line-height:1.02!important}
+ body.home-page main>.hero .hero-visual{height:340px!important;min-height:0!important}
+ body.home-page main>.hero .hero-proof{font-size:11px!important}
+}
