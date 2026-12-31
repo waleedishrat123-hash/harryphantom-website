@@ -96,3 +96,26 @@ if (!document.querySelector('script[data-hp-analytics]')) {
  function renderThread(){content.replaceChildren();const log=el("div","hp-chat-log");log.setAttribute("aria-live","polite");const form=el("form","hp-chat-form hp-chat-send");form.innerHTML='<label>Message<textarea name="message" maxlength="2000" required rows="2" placeholder="Write a message…"></textarea></label><button type="submit">Send</button><p class="hp-chat-status" role="status"></p>';content.append(log,form);form.addEventListener("submit",async e=>{e.preventDefault();const input=form.elements.message,b=form.querySelector("button"),status=form.querySelector(".hp-chat-status");b.disabled=true;try{await api({action:"message",token,message:input.value});input.value="";status.textContent="Message sent." ;await poll();}catch(err){status.textContent=err.message;}finally{b.disabled=false;}});poll();if(poller)clearInterval(poller);poller=setInterval(poll,7000);}
  async function poll(){if(!token)return;try{const d=await api({action:"poll",token});const log=content.querySelector(".hp-chat-log");if(!log)return;log.replaceChildren();for(const m of d.messages||[]){lastId=Math.max(lastId,Number(m.id));const b=el("div","hp-chat-bubble "+(m.sender==="admin"?"hp-chat-agent":"hp-chat-visitor"),m.message);log.append(b);}if(d.status==="closed"){const n=el("p","hp-chat-status","This conversation is closed. Please start a new support request.");content.append(n);}log.scrollTop=log.scrollHeight;}catch(e){if(e.message.includes("session")){localStorage.removeItem("hp_chat_token");token="";if(poller)clearInterval(poller);renderStart();}}}
 })();
+
+
+/* HarryPhantom Tools OS — application chrome */
+(function(){
+ const body=document.body;if(!body||(!body.classList.contains("tool-workspace")&&!body.classList.contains("tools-directory-page")))return;
+ if(document.querySelector(".hp-tool-topbar"))return;
+ const directory=body.classList.contains("tools-directory-page");
+ const title=directory?"Tools Library":(document.querySelector(".page-hero h1")?.textContent||"Online Tool").replace(/\\s+/g," ").trim();
+ const category=body.dataset.toolCategory||"all";
+ const cats=[["accounting-finance","Finance & Accounting","▤","accounting-finance"],["it-networking","IT & Networking","⌘","it-networking"],["editing-design","Image & PDF Studio","▧","editing-design"],["seo-website","SEO & Website","◉","seo-website"],["developer-data","Developer Tools","{ }","developer-data"],["productivity","Productivity","◷","productivity"]];
+ const top=document.createElement("div");top.className="hp-tool-topbar";top.innerHTML='<a class="hp-tool-brand" href="/it-tools"><span class="hp-tool-mark">HP</span><span>HARRYPHANTOM<small>TOOLS WORKSPACE</small></span></a><label class="hp-tool-global-search"><input type="search" placeholder="Search all tools and utilities…" aria-label="Search all tools"></label><div class="hp-tool-top-actions"><a href="/it-tools">All tools</a><a href="/support">Support</a><a class="primary" href="/contact">Get help ↗</a><span class="hp-tool-avatar">HP</span></div>';
+ const side=document.createElement("aside");side.className="hp-tool-sidebar";let links='<div class="hp-tool-side-label">WORKSPACE</div><a class="hp-tool-side-link '+(directory?"active":"")+'" href="/it-tools"><span class="hp-tool-side-icon">⌂</span>All tools</a><a class="hp-tool-side-link" href="/"><span class="hp-tool-side-icon">↗</span>Main website</a><div class="hp-tool-side-label">TOOL CATEGORIES</div>';
+ cats.forEach(c=>{const href=directory?"#"+c[3]:"/it-tools#"+c[3];links+='<a class="hp-tool-side-link '+(!directory&&category===c[0]?"active":"")+'" href="'+href+'"><span class="hp-tool-side-icon">'+c[2]+'</span>'+c[1]+'</a>';});
+ links+='<div class="hp-tool-side-foot"><b>Need a hand?</b><p>Get help with IT, websites and business workflows from HarryPhantom.</p><a class="hp-tool-side-link" href="/support">Open support ↗</a></div>';side.innerHTML=links;
+ document.body.append(top,side);
+ const search=top.querySelector("input");search.addEventListener("keydown",e=>{if(e.key==="Enter"&&search.value.trim())location.href="/it-tools?search="+encodeURIComponent(search.value.trim());});
+ if(directory){const input=document.querySelector("#toolSearch");if(input){const params=new URLSearchParams(location.search);if(params.has("search")){input.value=params.get("search");input.dispatchEvent(new Event("input",{bubbles:true}));}search.addEventListener("input",()=>{input.value=search.value;input.dispatchEvent(new Event("input",{bubbles:true}));});input.addEventListener("input",()=>{if(search.value!==input.value)search.value=input.value;});}}
+ else{
+  const main=document.querySelector("main");if(main){const hero=main.querySelector(".page-hero");if(hero){const note=document.createElement("div");note.className="hp-tool-app-note";note.innerHTML='<b>● READY</b><span>Browser-based workspace</span><span style="margin-left:auto">HARRYPHANTOM / '+category.replace(/-/g," ").toUpperCase()+'</span>';hero.append(note);}}
+  const chat=document.querySelector(".hp-chat-widget");if(chat)chat.style.display="none";
+  const whatsapp=document.querySelector(".hp-whatsapp-launcher");if(whatsapp)whatsapp.style.display="none";
+ }
+})();
