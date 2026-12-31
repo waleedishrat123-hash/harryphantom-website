@@ -125,7 +125,7 @@ if (!document.querySelector('script[data-hp-analytics]')) {
 (function(){
  const body=document.body;
  if(!body||body.classList.contains("tool-workspace")||body.classList.contains("tools-directory-page")||document.querySelector(".hp-platform-top"))return;
- const path=location.pathname.replace(/\\/$/,"")||"/";
+ const path=location.pathname.replace(/\/$/,"")||"/";
  const page=(document.querySelector("main h1")?.textContent||document.title.split("|")[0]||"Workspace").replace(/\\s+/g," ").trim();
  const links=[
   ["⌂","Overview","/"],["◈","IT Services","/services"],["▦","IT Tools","/it-tools"],["▤","All-in-One Workspaces","/business-management-suite"],
