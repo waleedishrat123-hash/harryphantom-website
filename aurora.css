@@ -1,0 +1,9 @@
+/* Site-wide aurora dark theme. Loaded last on every page. */
+:root{--bg:#04050d;--panel:#0b0d1c;--panel2:#11142a;--text:#f5f6ff;--muted:#a3a8c3;--blue:#3d8bff;--cyan:#72d6ff;--line:rgba(150,140,255,.18);
+--hp-bg:#04050d;--hp-panel:#0b0d1c;--hp-panel2:#11142a;--hp-line:rgba(150,140,255,.18);--hp-text:#f5f6ff;--hp-muted:#a3a8c3;--hp-blue:#5b6cff;--hp-cyan:#72d6ff}
+html body,html body:has(.shell),html body:has(.hp-suite-shell){background:radial-gradient(900px 520px at 85% -5%,rgba(139,92,246,.22),transparent 70%),radial-gradient(800px 500px at 0% 35%,rgba(45,120,255,.14),transparent 70%),#04050d!important;color:#f5f6ff}
+html body .site-header,html body .hp-platform-top,html body .hp-platform-rail,html body .hp-finance-topbar{background:rgba(7,8,20,.92)!important;border-color:rgba(150,140,255,.18)!important}
+html body :is(.card,.tool-card,.hp-suite-card,.panel,.stat,.hp-suite-stat,.hp-finance-chartcard,.hp-finance-sidecard,.hp-universal-formbox){background-color:rgba(15,17,38,.86)!important;border-color:rgba(150,140,255,.2)!important;border-radius:16px}
+html body :is(input,select,textarea):not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]){background-color:#0a0c1b!important;color:#f5f6ff!important;border-color:rgba(150,140,255,.28)!important;border-radius:10px}
+html body :is(.button-primary,.support-submit,.nav-cta,.btn-primary,.hp-suite-button,button[type=submit]){background:linear-gradient(100deg,#2f7dff,#8b5cf6)!important;color:#fff!important;border-color:transparent!important;border-radius:999px}
+html body h1{letter-spacing:-.03em;text-wrap:balance}
