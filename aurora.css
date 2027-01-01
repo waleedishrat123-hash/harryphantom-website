@@ -7,3 +7,28 @@ html body :is(.card,.tool-card,.hp-suite-card,.panel,.stat,.hp-suite-stat,.hp-fi
 html body :is(input,select,textarea):not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]){background-color:#0a0c1b!important;color:#f5f6ff!important;border-color:rgba(150,140,255,.28)!important;border-radius:10px}
 html body :is(.button-primary,.support-submit,.nav-cta,.btn-primary,.hp-suite-button,button[type=submit]){background:linear-gradient(100deg,#2f7dff,#8b5cf6)!important;color:#fff!important;border-color:transparent!important;border-radius:999px}
 html body h1{letter-spacing:-.03em;text-wrap:balance}
+
+/* Landing layout */
+html body.home-page{background:radial-gradient(1100px 620px at 50% 0%,rgba(76,88,255,.34),transparent 68%),radial-gradient(700px 500px at 100% 40%,rgba(139,92,246,.28),transparent 70%),#04050d!important}
+html body.home-page .hero{display:flex;justify-content:center;text-align:center;min-height:90vh}
+html body.home-page .hero-copy{margin-inline:auto;max-width:1000px}
+html body.home-page .hero h1{font-size:clamp(3rem,8vw,6.8rem)}
+html body.home-page .hero-lead{margin-inline:auto}
+html body.home-page :is(.hero-actions,.hero-proof,.eyebrow){justify-content:center}
+html body.home-page .hero .eyebrow{display:inline-flex}
+html body.home-page .hero::after{right:-10%;left:-10%;width:auto;bottom:-6%;height:48%;opacity:1}
+
+/* Pages without the sidebar keep the top menu */
+html body:not(.tool-workspace):not(.tools-directory-page):not(:has(.hp-platform-top))>.site-header{display:flex!important;height:auto;min-height:72px;width:100%;max-width:none;padding:10px 24px;gap:20px}
+html body:not(:has(.hp-platform-top))>.site-header .nav{flex-wrap:wrap;justify-content:flex-end;gap:6px 16px;font-size:13px}
+html body.home-page:not(.tool-workspace):not(.tools-directory-page){background:radial-gradient(1100px 680px at 50% 0%,rgba(76,88,255,.38),transparent 68%),radial-gradient(800px 600px at 100% 45%,rgba(139,92,246,.3),transparent 70%),#04050d!important}
+@media(max-width:900px){html body:not(:has(.hp-platform-top))>.site-header .nav:not(.open){display:none}}
+html body.home-page .hero{background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:80px 24px!important}
+html body.home-page .hero::before{display:none!important}
+html body.home-page .hero h1{max-width:none;width:100%}
+html body.home-page:not(.tool-workspace):not(.tools-directory-page) main{margin:0!important;padding:0!important;width:100%!important;max-width:none!important;background:transparent!important}
+html body.home-page:not(.tool-workspace):not(.tools-directory-page) main .hero{display:flex!important;justify-content:center!important;align-items:center!important;background:transparent!important}
+html body.home-page:not(.tool-workspace):not(.tools-directory-page) main .hero .hero-copy{max-width:1100px!important;width:100%!important;margin:0 auto!important}
+html body.home-page:not(.tool-workspace):not(.tools-directory-page) main .hero h1{font-size:clamp(2.8rem,6.6vw,5.6rem)!important;max-width:none!important}
+html body.home-page:not(.tool-workspace):not(.tools-directory-page) main .hero .hero-lead{margin-inline:auto!important}
+html body.home-page main .hero .hero-proof{margin-inline:auto!important;border:0!important;width:fit-content!important}
