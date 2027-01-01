@@ -72,3 +72,12 @@ html body main .hero .button-primary{animation:hp-pulse 2.8s ease-in-out infinit
 @supports(animation-timeline:view()){
 html body main :is(.content-card,.package-card,.guide-card,.help-categories>*){animation:hp-rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
 html body.services-page main .content-grid .content-card::before{position:static!important;display:block!important;margin:0 0 20px!important;opacity:1!important;filter:none!important;transform:none;border-radius:13px!important}
+
+/* Tool app toolbar */
+.hp-app{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:min(1100px,calc(100% - 32px));margin:16px auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(15,17,38,.9)}
+.hp-app button,.hp-app a{font:600 13px/1 var(--font,sans-serif);color:#f5f6ff;background:#171b36;border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;transition:translate .2s,box-shadow .2s}
+.hp-app button:hover,.hp-app a:hover{translate:0 -3px;border-color:#7c8cff;box-shadow:0 8px 22px rgba(91,108,255,.4)}
+.hp-app-note{font-size:12px;color:var(--cyan)}
+.hp-app-links{background:transparent;border:0;padding:0;font-size:13px}
+.hp-app-links:empty{display:none}
+@media print{.hp-app{display:none}}
