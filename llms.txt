@@ -250,3 +250,113 @@ For technical assistance, business enquiries or customised IT support quotations
 - [IT Asset Register](https://harryphantom.com/it-asset-register): Create a browser-based hardware and software inventory and export it.
 - [SLA Response & Resolution Planner](https://harryphantom.com/sla-response-planner): Estimate ticket deadlines using working hours and target durations.
 - [Meeting Minutes & Action Tracker](https://harryphantom.com/meeting-action-tracker): Record decisions, owners, due dates and action statuses.
+
+## Free online tools (full list)
+
+- [Age Calculator](https://harryphantom.com/age-calculator): Calculate your exact age in years, months and days from your date of birth, on any selected date.
+- [AI Background Remover](https://harryphantom.com/ai-background-remover): Remove image backgrounds with an open-source AI model running in your browser. Export transparent PNG images free.
+- [Free AI Image Prompt Builder](https://harryphantom.com/ai-image-prompt-builder): Build detailed prompts for AI image generators with style, lighting and composition.
+- [Free AI Prompt Builder](https://harryphantom.com/ai-prompt-builder): Build better prompts for ChatGPT, Claude, Gemini and other AI assistants.
+- [API Request Workbench](https://harryphantom.com/api-request-workbench): Send HTTP requests from the browser, inspect status, response headers and JSON/text bodies; cross-origin access depends on CORS.
+- [Asset Depreciation Calculator](https://harryphantom.com/asset-depreciation-calculator): Estimate straight-line and declining-balance depreciation, annual book values and disposal gain or loss for business assets.
+- [Bank Statement Reconciliation Tool](https://harryphantom.com/bank-reconciliation-tool): Import a bank CSV and compare it with your book transactions, identify exact matches and unmatched items, and export a reconciliation report.
+- [Free Base64 Encoder & Decoder](https://harryphantom.com/base64-converter): Encode text to Base64 or decode Base64 into readable text in your browser. Supports Unicode and runs locally.
+- [Batch Image Converter](https://harryphantom.com/batch-image-converter): Convert and resize multiple images at once to WebP, JPG or PNG. Process files locally and download them together as a ZIP archive.
+- [Break-Even & Contribution Analysis](https://harryphantom.com/break-even-analysis-calculator): Calculate break-even sales, units, contribution margin, target profit volume and margin of safety for business decisions.
+- [Browser and Device Information Checker](https://harryphantom.com/browser-check): Check your browser, operating system hints, language, screen resolution, timezone and other browser-provided details online for free.
+- [Budget vs Actual Analyzer](https://harryphantom.com/budget-vs-actual): Compare planned and actual business spending or revenue by category, calculate variances and flag overspending.
+- [Text Case Converter](https://harryphantom.com/case-converter): Convert text to uppercase, lowercase, title case, sentence case or reverse case. Copy the result using this free online tool.
+- [Cash Flow Forecast Planner](https://harryphantom.com/cash-flow-forecast): Forecast monthly cash inflows, outflows and closing balances, test scenarios and export a 12-month cash-flow plan.
+- [Cash Flow Forecast & Scenario Planner](https://harryphantom.com/cashflow-scenario-planner): Model monthly cash flow with opening balance, income and expense assumptions, best/base/worst scenarios and CSV export.
+- [Checklist & Task Planner](https://harryphantom.com/checklist-planner): Build a simple project checklist, track completion and export tasks as CSV without creating an account.
+- [Simple Client & Contact Manager](https://harryphantom.com/client-manager): Manage a lightweight client list, follow-up dates and contact details in your browser, with CSV export.
+- [HEX to RGB and HSL Color Converter](https://harryphantom.com/color-converter): Convert HEX color codes to RGB and HSL values, preview the color and copy the CSS code using this free online color converter.
+- [Color Contrast & Accessibility Checker](https://harryphantom.com/contrast-accessibility-checker): Check WCAG contrast ratios for text and background colors and assess normal and large text thresholds.
+- [Cron Expression Builder & Explainer](https://harryphantom.com/cron-expression-explainer): Build and inspect standard five-field cron schedules with field-by-field explanations and common presets.
+- [CSV Data Cleaner & Analyzer](https://harryphantom.com/csv-data-cleaner): Clean CSV files, trim whitespace, remove empty rows and duplicates, inspect column statistics, and export cleaned CSV or JSON locally.
+- [CSV to JSON Converter](https://harryphantom.com/csv-to-json-converter): Convert CSV data into JSON objects in your browser. Supports quoted values, commas inside fields and downloadable JSON output.
+- [Date Difference Calculator](https://harryphantom.com/date-difference-calculator): Calculate the number of days and weeks between two dates with this free online date difference calculator.
+- [DNS Lookup Tool](https://harryphantom.com/dns-lookup): Free DNS lookup tool to check A, AAAA, MX, NS, TXT and CNAME records for a domain using a public DNS resolver.
+- [Simple Expense & Income Tracker](https://harryphantom.com/expense-tracker): Record business income and expenses, review your net balance, and export entries to CSV.
+- [FAQ Schema Generator](https://harryphantom.com/faq-schema-generator): Build JSON-LD FAQPage structured data from question-and-answer pairs and validate the generated JSON syntax.
+- [Favicon & App Icon Generator](https://harryphantom.com/favicon-generator): Create a simple branded PNG favicon from initials and custom colors. Free to use online from HarryPhantom, right in your browser.
+- [Financial Ratio Analyzer](https://harryphantom.com/financial-ratio-analyzer): Calculate current ratio, quick ratio, debt-to-equity, gross margin and net margin from manually entered financial statement figures.
+- [Firewall Rule Planner & Documentation](https://harryphantom.com/firewall-rule-planner): Build a readable firewall rule inventory with direction, protocol, source, destination, port and action; export documentation.
+- [Hreflang Tag Generator](https://harryphantom.com/hreflang-tag-generator): Generate international SEO hreflang link tags for language and regional versions of a page.
+- [HTML Entity Encoder & Decoder](https://harryphantom.com/html-entity-encoder-decoder): Encode special characters into HTML entities or decode HTML entities into readable text. Useful for web development and content editing.
+- [Batch Image Resizer & Format Exporter](https://harryphantom.com/image-batch-resizer): Resize multiple images to shared dimensions and export them individually as PNG, JPEG or WebP.
+- [Image Color Palette Extractor](https://harryphantom.com/image-color-palette-extractor): Extract a compact dominant-color palette from an uploaded image and copy HEX values. Image processing stays in your browser.
+- [Image Compressor](https://harryphantom.com/image-compressor): Compress JPG, PNG and WebP images in your browser. Adjust output quality and download the compressed image without uploading it to a server.
+- [Image Contact Sheet & Proofing Board](https://harryphantom.com/image-contact-sheet-maker): Create a single downloadable contact sheet from multiple images with configurable columns, thumbnail size, labels and background.
+- [Image Cropper & Format Converter](https://harryphantom.com/image-cropper): Crop and resize images to exact dimensions and export PNG, JPG or WebP locally in your browser.
+- [Image Resizer](https://harryphantom.com/image-resizer): Resize JPG, PNG and WebP images to custom dimensions online. Preview and download your resized image directly from your browser.
+- [Image Upscaler & Enhancer](https://harryphantom.com/image-upscaler): Enlarge images up to 4x with browser-based high-quality resampling, sharpening and contrast controls. Free image upscaler.
+- [Internet Speed Test](https://harryphantom.com/internet-speed-test): Test your internet download speed, upload speed and ping online for free. Run a browser-based connection speed check with no app or account required.
+- [Inventory & Stock Profit Dashboard](https://harryphantom.com/inventory-profit-dashboard): Track product stock, unit cost, selling price, stock value, potential gross profit and reorder alerts.
+- [Invoice Aging & Collections Report](https://harryphantom.com/invoice-aging-report): Import invoice CSV data to group receivables into current, 1–30, 31–60, 61–90 and 90+ day aging buckets.
+- [Invoice & Quotation Generator](https://harryphantom.com/invoice-quotation-generator): Create a professional invoice or quotation, add line items, calculate discounts and tax, and print or save as PDF.
+- [IP Range Calculator](https://harryphantom.com/ip-range-calculator): Calculate the network address, broadcast address and usable host range from an IPv4 address and CIDR prefix.
+- [IPv4 Subnet Calculator](https://harryphantom.com/ipv4-subnet-calculator): Calculate IPv4 network address, subnet mask, wildcard, broadcast address and usable host range from CIDR.
+- [IPv6 Address Validator](https://harryphantom.com/ipv6-address-checker): Check IPv6 address syntax and identify common address types. Free to use online from HarryPhantom, right in your browser.
+- [IT Asset Register](https://harryphantom.com/it-asset-register): Create a lightweight device and software inventory with owner, serial number, status, purchase date and warranty expiry. Export a CSV register.
+- [IT Change & Rollback Planner](https://harryphantom.com/it-change-rollback-planner): Prepare a structured change plan with risk scoring, pre-checks, implementation steps, validation, communications and rollback actions.
+- [JPG to PDF Converter](https://harryphantom.com/jpg-to-pdf): Convert JPG and PNG images into a downloadable PDF document in your browser. Arrange multiple images and choose page size.
+- [Free JSON Formatter & Validator](https://harryphantom.com/json-formatter): Format, minify and validate JSON online in your browser. See clear parsing errors without uploading your data.
+- [JSON Schema Workbench & Validator](https://harryphantom.com/json-schema-workbench): Validate JSON against a practical subset of JSON Schema, inspect paths and errors, and generate a starter schema from sample JSON.
+- [Free JSON to CSV Converter](https://harryphantom.com/json-to-csv-converter): Convert JSON arrays to downloadable CSV files in your browser. Free to use online from HarryPhantom, right in your browser.
+- [JWT Decoder & Claims Inspector](https://harryphantom.com/jwt-decoder): Decode JSON Web Token header and payload locally. This tool does not verify the token signature.
+- [Keyword Density & Content Analyzer](https://harryphantom.com/keyword-density-checker): Count words, unique terms and target keyword occurrences in page copy.
+- [Loan & EMI Amortization Calculator](https://harryphantom.com/loan-amortization-calculator): Estimate monthly loan payments, total interest, payoff schedule and optional extra repayments using a standard amortization model.
+- [MAC Address Formatter](https://harryphantom.com/mac-address-formatter): Validate and reformat MAC addresses into common colon, hyphen and Cisco dotted notation.
+- [Markdown Editor & Preview](https://harryphantom.com/markdown-preview): Write Markdown and preview basic headings, paragraphs, lists and emphasis in your browser.
+- [Meeting Minutes & Action Tracker](https://harryphantom.com/meeting-action-tracker): Capture meeting decisions, owners, due dates and follow-up actions, then export a shareable CSV action list.
+- [Meeting Agenda Builder](https://harryphantom.com/meeting-agenda-builder): Prepare a timed meeting agenda with topics, owners and durations, then print or save the agenda as PDF.
+- [Meeting Cost Calculator](https://harryphantom.com/meeting-cost-calculator): Calculate meeting cost using attendee count, average hourly cost and meeting duration.
+- [Merge PDF Files](https://harryphantom.com/merge-pdf): Combine multiple PDF documents into one PDF file online. Select files in the order you want them merged and download the result.
+- [Search Snippet & Meta Tag Preview](https://harryphantom.com/meta-tag-preview): Preview a search title and description and generate copy-ready HTML meta tags.
+- [MRR & ARR Revenue Calculator](https://harryphantom.com/mrr-arr-calculator): Estimate monthly recurring revenue, annual recurring revenue, average revenue per account and churn-adjusted revenue movement.
+- [Network Bandwidth & Transfer Time Calculator](https://harryphantom.com/network-bandwidth-calculator): Estimate file transfer duration from file size, network speed and expected efficiency.
+- [Open Graph & Social Preview](https://harryphantom.com/open-graph-preview): Preview how a page title, description and image may appear when shared on social platforms. Generate copy-ready meta tags.
+- [Free Secure Password Generator](https://harryphantom.com/password-generator): Generate strong random passwords in your browser for free. Choose password length and character types. Passwords are created on your device and are not sent to HarryPhantom.
+- [Payslip & Payroll Calculator](https://harryphantom.com/payroll-calculator): Calculate gross and net pay using manually entered additions and deductions for any pay period.
+- [PDF Editor & Signer](https://harryphantom.com/pdf-editor): Add text, highlights, rectangles and drawn signature images to PDF pages. Edit and export PDFs in your browser for free.
+- [PDF Page Number & Watermark Tool](https://harryphantom.com/pdf-page-number-watermark): Add page numbers or a text watermark to a PDF. Choose placement, size and opacity, then download the updated document.
+- [PDF Page Organizer](https://harryphantom.com/pdf-page-organizer): Reorder, rotate or remove PDF pages in your browser. Arrange pages before downloading a new PDF document.
+- [Percentage Calculator](https://harryphantom.com/percentage-calculator): Calculate a percentage of a number, find what percent one value is of another, and increase or decrease a value by a percentage.
+- [Pomodoro Focus Timer](https://harryphantom.com/pomodoro-focus-timer): Run configurable focus and break sessions with a completed-session counter.
+- [Profit Margin & Markup Calculator](https://harryphantom.com/profit-margin-calculator): Calculate gross profit, profit margin, markup and total profit for products or services.
+- [Project Cost & Quote Estimator](https://harryphantom.com/project-cost-estimator): Estimate project costs from hours, hourly rates, expenses, contingency and discounts.
+- [Project Timeline & Milestone Planner](https://harryphantom.com/project-timeline-planner): Create a lightweight project schedule with tasks, owners, start dates, durations and calculated finish dates.
+- [Purchase Order Generator](https://harryphantom.com/purchase-order-generator): Create a structured purchase order with supplier details, line items, tax and totals, then print or save it as PDF.
+- [Free QR Code Generator Online](https://harryphantom.com/qr-code-generator): Create and download QR codes for links or text in your browser. Free QR code generator with no account required.
+- [RACI Responsibility Matrix Builder](https://harryphantom.com/raci-matrix-builder): Build a project responsibility matrix with Responsible, Accountable, Consulted and Informed assignments and export a shareable CSV.
+- [Accounts Receivable & Payable Tracker](https://harryphantom.com/receivables-payables-tracker): Track customer invoices and supplier bills, due dates, partial payments, overdue balances and cash collection priorities.
+- [Recurring Expense Planner](https://harryphantom.com/recurring-expense-planner): Estimate monthly and annual recurring costs, compare billing frequencies and forecast upcoming renewals.
+- [HTTP Redirect Rule Generator](https://harryphantom.com/redirect-rule-generator): Create redirect snippets for Apache .htaccess, Nginx and Cloudflare-style rule documentation.
+- [Regular Expression (Regex) Tester](https://harryphantom.com/regex-tester): Test JavaScript regular expressions against sample text, inspect matches and capture groups, and adjust regex flags.
+- [Robots.txt Generator](https://harryphantom.com/robots-txt-generator): Build a robots.txt file with crawler-specific rules, allow and disallow paths and sitemap location. Free robots.txt generator.
+- [Sales Commission Calculator](https://harryphantom.com/sales-commission-calculator): Calculate sales commission using flat rates, tiered bands, targets and optional fixed bonuses.
+- [Schema Markup Generator](https://harryphantom.com/schema-markup-generator): Generate JSON-LD structured data for organizations, local businesses, services, articles, products and FAQs. Free browser-based schema tool.
+- [SEO Keyword Cannibalization Mapper](https://harryphantom.com/seo-keyword-cannibalization-mapper): Import keyword-to-URL CSV data to identify keywords mapped to multiple pages, group competing URLs and export a cleanup plan.
+- [Server Log Analyzer & Incident Triage](https://harryphantom.com/server-log-analyzer): Paste server logs to summarize severity counts, common errors, timestamps and matching lines for faster troubleshooting.
+- [XML Sitemap Validator](https://harryphantom.com/sitemap-xml-validator): Parse sitemap XML, count URL entries and check that each location is an absolute HTTP or HTTPS URL.
+- [SLA Response & Resolution Planner](https://harryphantom.com/sla-response-planner): Estimate target response and resolution deadlines from ticket priority, working hours and a chosen start time. This is a planning aid, not a service commitment.
+- [Split PDF](https://harryphantom.com/split-pdf): Extract selected pages from a PDF and save them as a new PDF document. Enter page numbers or ranges such as 1, 3-5.
+- [SQL Formatter & Beautifier](https://harryphantom.com/sql-formatter): Format common SQL statements with consistent indentation and line breaks. Runs locally and does not execute queries.
+- [SVG Optimizer & Cleaner](https://harryphantom.com/svg-optimizer): Remove SVG comments and redundant whitespace, compare file size and download cleaned SVG.
+- [SVG to PNG Converter](https://harryphantom.com/svg-to-png-converter): Convert an SVG file into a downloadable PNG image in your browser, with adjustable output width and background.
+- [Text Diff Checker](https://harryphantom.com/text-diff-checker): Compare two blocks of text and find added, removed and unchanged lines with this free browser-based text comparison tool.
+- [Text to URL Slug Generator](https://harryphantom.com/text-to-slug-generator): Turn titles and phrases into clean, lowercase, URL-friendly slugs. Choose a separator and remove unwanted characters.
+- [Project Time Tracker & Timesheet](https://harryphantom.com/time-tracker-timesheet): Track task time by project, pause and resume a timer, review session totals and export a CSV timesheet.
+- [Employee Timesheet & Billable Hours Tracker](https://harryphantom.com/timesheet-tracker): Track employee work hours, breaks, projects and billable amounts, then export timesheets to CSV.
+- [Unit Converter](https://harryphantom.com/unit-converter): Convert common length, weight and temperature units online using this free simple unit conversion calculator.
+- [Free Unix Timestamp Converter](https://harryphantom.com/unix-timestamp-converter): Convert Unix timestamps to readable dates and dates to Unix seconds or milliseconds.
+- [URL Encoder & Decoder Online](https://harryphantom.com/url-encoder-decoder): Encode or decode URLs and text online for free. Convert special characters for safe URL use with this simple browser-based URL encoder and decoder.
+- [UUID Generator](https://harryphantom.com/uuid-generator): Generate version 4 UUIDs in your browser, create batches and copy or download identifiers as text or CSV.
+- [VAT & GST Calculator](https://harryphantom.com/vat-gst-calculator): Calculate tax-exclusive and tax-inclusive totals with a configurable rate, discounts and line items. Supports estimates only; choose the applicable local tax rate yourself.
+- [Website Broken Link Checker](https://harryphantom.com/website-broken-link-checker): Scan a webpage for links, test same-origin URLs, identify HTTP errors and export a CSV link report for free.
+- [Website SEO Audit Tool](https://harryphantom.com/website-seo-audit): Run a free on-page SEO audit from pasted HTML. Check titles, meta descriptions, headings, canonical tags, images, structured data and more.
+- [Website Speed Analyzer](https://harryphantom.com/website-speed-analyzer): Run Google Lighthouse performance, accessibility, best practices and SEO audits using PageSpeed Insights. Free website speed analyzer.
+- [What Is My IP Address?](https://harryphantom.com/what-is-my-ip): Find your public IP address instantly and view available approximate ISP, country, region and network details with this free IP lookup tool.
+- [Word Counter](https://harryphantom.com/word-counter): Count words, characters, sentences, paragraphs and estimated reading time online with this free text counter.
+- [XML Sitemap Generator](https://harryphantom.com/xml-sitemap-generator): Create an XML sitemap from a list of URLs. Validate, deduplicate, preview and download sitemap.xml for free.
