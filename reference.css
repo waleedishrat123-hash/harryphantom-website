@@ -1,0 +1,52 @@
+/* Page layouts modelled on the supplied references */
+html body main :is(.hp-feature-stage,.hp-page-visual,.hp-contact-journey){display:none!important}
+
+/* Home: left-aligned editorial hero with a facts row */
+html body.home-page main .hero{justify-content:flex-start!important;text-align:left;min-height:86vh}
+html body.home-page main .hero .hero-copy{margin:0 auto!important;max-width:1200px!important}
+html body.home-page main .hero h1{max-width:13ch!important;font-size:clamp(2.6rem,5.8vw,5rem)!important}
+html body.home-page main .hero .hero-lead{margin-inline:0!important}
+html body.home-page main .hero :is(.hero-actions,.eyebrow){justify-content:flex-start}
+html body.home-page main .hero .hero-proof{display:none}
+.hp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px;max-width:760px}
+.hp-facts div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(15,17,38,.7)}
+.hp-facts b{display:block;font-size:17px}.hp-facts span{font-size:12px;color:var(--muted)}
+
+/* Services and packages: card grids */
+html body.services-page main .content-grid,html body.packages-page main .package-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px}
+html body.services-page main .content-card{padding:26px!important;border:1px solid var(--line)!important;border-radius:18px!important;background:linear-gradient(160deg,#151a36,#0b0d1c)!important;grid-column:auto!important}
+html body.services-page main .content-card::before{content:"";display:block;width:40px;height:40px;border-radius:11px;margin-bottom:18px;background:linear-gradient(135deg,#2f7dff,#72d6ff)}
+html body.services-page main .content-card:nth-child(3n+2)::before{background:linear-gradient(135deg,#8b5cf6,#e879f9)}
+html body.services-page main .content-card:nth-child(3n)::before{background:linear-gradient(135deg,#f97316,#fbbf24)}
+html body.packages-page main .package-card{padding:32px 26px!important;border-radius:20px!important;border:1px solid rgba(74,222,160,.22)!important;background:linear-gradient(175deg,#10251f,#07110f)!important}
+html body.packages-page main .package-card.featured{border-color:#4ade9f!important;box-shadow:0 0 46px rgba(52,211,153,.24);transform:translateY(-14px)}
+
+/* Contact: copy beside a form panel */
+html body.contact-page main .contact-section{display:grid!important;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+html body.contact-page main .contact-form{background:#f4f5fb!important;color:#11142a!important;padding:32px!important;border-radius:22px!important}
+html body.contact-page main .contact-form :is(label,span,p,h2,h3,small,strong){color:#11142a!important}
+html body.contact-page main .contact-form :is(input,select,textarea){background:#fff!important;color:#11142a!important;border-color:#c9cde0!important}
+html body.contact-page main .contact-form button,html body.contact-page main .contact-form button *{color:#fff!important}
+
+/* Guides and help: centred knowledge hub */
+html body main :is(.guides-hero,.help-hero){display:block!important;text-align:center;padding:100px 24px 80px!important;max-width:none!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;background:radial-gradient(70% 38% at 50% 22%,rgba(220,228,255,.22),transparent 70%),#04050d!important}
+html body main :is(.guides-hero,.help-hero) :is(h1,p,.help-search){margin-inline:auto!important;max-width:760px}
+html body main :is(.guides-grid,.help-categories){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px}
+
+/* Support and tracking: portal panels */
+html body :is(.support-card,.ticket-tracking-page .card){background:#11162b!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:28px!important}
+
+@media(max-width:860px){
+ html body main :is(.content-grid,.package-grid,.guides-grid,.help-categories,.contact-section){grid-template-columns:1fr!important}
+ html body.packages-page main .package-card.featured{transform:none}
+ .hp-facts{grid-template-columns:1fr 1fr}}
+
+/* Full-width pages (no sidebar) */
+html body:not(.tool-workspace):not(.tools-directory-page):not(:has(.hp-platform-top)) main{margin:0 auto!important;padding:0!important;width:100%!important;max-width:none!important;background:transparent!important}
+html body:not(:has(.hp-platform-top)) main>section:not(.hero,.guides-hero,.help-hero){width:min(1180px,calc(100% - 40px))!important;margin-inline:auto!important}
+html body:not(:has(.hp-platform-top)) main .page-hero{display:block!important;text-align:center;border:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;padding:80px 0 60px!important}
+html body main .page-hero>*{margin-inline:auto!important;max-width:760px}
+html body main .page-hero .hero-actions{justify-content:center}
+html body main :is(.page-hero,.guides-hero,.help-hero) img,html body main :is(.page-hero,.help-hero)::before,html body main :is(.page-hero,.help-hero)::after{display:none!important}
+html body main .guides-hero{background-image:radial-gradient(70% 38% at 50% 22%,rgba(220,228,255,.22),transparent 70%)!important}
+html body.home-page main .hero .hero-lead{margin:24px 0!important}

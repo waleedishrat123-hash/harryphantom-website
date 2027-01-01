@@ -4,7 +4,7 @@
   const body=document.body;
   if(!body||body.classList.contains("tool-workspace")||body.classList.contains("tools-directory-page")||document.querySelector(".hp-platform-top"))return;
   // Marketing pages keep the top navigation; the sidebar is only for app workspaces.
-  if(!document.querySelector('script[src*="suite-"],.hp-suite-shell,.suite-shell,.workspace .shell,.w .shell'))return;
+  if(!document.querySelector('script[src*="suite-"],.support-app-page,.ticket-tracking-page,.hp-suite-shell,.suite-shell,.workspace .shell,.w .shell'))return;
   const path=location.pathname.replace(/\/$/,"")||"/";
   const page=(document.querySelector("main h1")?.textContent||document.title.split("|")[0]||"Workspace").replace(/\\s+/g," ").trim();
   const links=[["⌂","Overview","/"],["◈","IT Services","/services"],["▦","IT Tools","/it-tools"],["▤","All-in-One Apps","/business-management-suite"],["◷","Packages","/packages"],["▧","Guides & Resources","/guides"],["◎","Customer Reviews","/reviews"]];
