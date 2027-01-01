@@ -9,7 +9,7 @@ export async function onRequest({ request, next }) {
 
   // Project files that must not be served as part of the website.
   const path = url.pathname.toLowerCase();
-  if (path.startsWith("/migrations") || path === "/readme.md" || path === "/readme" || path === "/wrangler.toml") {
+  if (path.startsWith("/migrations") || path === "/readme.md" || path === "/readme" || path === "/wrangler.toml" || path === "/build-css.sh") {
     return new Response("Not found", { status: 404 });
   }
 

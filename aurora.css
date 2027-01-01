@@ -84,3 +84,18 @@ html body.services-page main .content-grid .content-card::before{position:static
 
 html,body{overflow-x:clip}
 @media(max-width:700px){.hp-app:not(.hp-app-links){flex-wrap:nowrap;overflow-x:auto;padding:8px;scrollbar-width:thin}.hp-app:not(.hp-app-links)>*{flex:0 0 auto}}
+
+.hp-progress{position:fixed;inset:0 0 auto;height:3px;z-index:9999;background:linear-gradient(90deg,#2f7dff,#72d6ff,#8b5cf6,#e879f9);transform-origin:left;scale:0 1;pointer-events:none}
+.hp-find,.hp-up{position:fixed;left:16px;bottom:16px;z-index:900;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(15,17,38,.94);color:#fff;font:600 13px/1 sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.hp-up{left:160px}.hp-up[hidden]{display:none}
+.hp-find:hover,.hp-up:hover{border-color:#7c8cff;box-shadow:0 8px 28px rgba(91,108,255,.5)}
+.hp-palette{width:min(620px,calc(100% - 24px));margin:10vh auto auto;padding:12px;border:1px solid var(--line);border-radius:18px;background:#0d1022;color:#f5f6ff;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.hp-palette::backdrop{background:rgba(2,3,10,.72);backdrop-filter:blur(6px)}
+.hp-palette input{width:100%;box-sizing:border-box;padding:14px;font-size:16px}
+.hp-results{max-height:56vh;overflow:auto;margin-top:8px}
+.hp-results a{display:block;padding:11px 12px;border-radius:10px;color:#fff;text-decoration:none}
+.hp-results a:is(:hover,:focus){background:#1b2145}
+.hp-results span{display:block;font-size:12px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html body main :is(.content-card,.package-card,.guide-card,.tool-card):hover{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(114,140,255,.2),transparent 70%)!important}
+@media print{.hp-find,.hp-up,.hp-progress{display:none}}
+html body.home-page:not(.tool-workspace):not(.tools-directory-page) main .hero .hero-copy .hero-lead{margin:24px 0!important}

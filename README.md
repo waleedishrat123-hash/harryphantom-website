@@ -27,3 +27,6 @@ SEO does not guarantee rankings. Publish genuinely useful updates, earn relevant
 
 ## Backend
 Cloudflare Pages Functions in `functions/` handle tickets, tracking, chat, reviews, newsletter and analytics. Data is stored in D1 (`migrations/`), email is sent through Resend, and admin routes are protected by Cloudflare Access.
+
+## Editing styles
+Pages load `styles.min.css`. After editing `styles.css` or a file it imports, run `sh build-css.sh` and commit the result.
