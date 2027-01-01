@@ -15,7 +15,7 @@ Static multi-page website built with HTML, CSS and vanilla JavaScript for Cloudf
 - `contact.html` — contact and enquiry page
 
 ## Contact configuration
-`script.js` is configured for `waleedishrat123@gmail.com` and WhatsApp `+92 302 4890090`.
+Public contact details are set in `script.js`.
 
 ## Deploy
 Upload the contents of this folder to the root of the connected GitHub repository. Cloudflare Pages should automatically deploy on commit. No build command is required for this static HTML site; use `.` as the build output directory if the dashboard requires it.
@@ -25,5 +25,5 @@ Every page has a unique title, meta description, canonical URL, Open Graph metad
 
 SEO does not guarantee rankings. Publish genuinely useful updates, earn relevant mentions/links, keep business information accurate and review Search Console performance. Do not add fabricated reviews, client logos, certifications, office addresses, response-time guarantees or service claims.
 
-## Contact form
-The form opens the visitor's email application using `mailto:`. It does not store or submit messages to a server. Add a form backend if you need direct online submissions.
+## Backend
+Cloudflare Pages Functions in `functions/` handle tickets, tracking, chat, reviews, newsletter and analytics. Data is stored in D1 (`migrations/`), email is sent through Resend, and admin routes are protected by Cloudflare Access.
