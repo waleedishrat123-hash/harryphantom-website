@@ -81,3 +81,6 @@ html body.services-page main .content-grid .content-card::before{position:static
 .hp-app-links{background:transparent;border:0;padding:0;font-size:13px}
 .hp-app-links:empty{display:none}
 @media print{.hp-app{display:none}}
+
+html,body{overflow-x:clip}
+@media(max-width:700px){.hp-app:not(.hp-app-links){flex-wrap:nowrap;overflow-x:auto;padding:8px;scrollbar-width:thin}.hp-app:not(.hp-app-links)>*{flex:0 0 auto}}

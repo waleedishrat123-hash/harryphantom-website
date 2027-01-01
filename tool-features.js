@@ -37,7 +37,7 @@
   });
   add("⧉ Copy result", async () => { const t = output(); if (!t) return say("No text result yet"); try { await navigator.clipboard.writeText(t); say("Copied"); } catch { say("Copy was blocked"); } });
   add("⤓ Download result", () => { const t = output(); t ? save(t, slug + "-result.txt", "text/plain") : say("No text result yet"); });
-  add("▦ Export table", () => {
+  if (main.querySelector("table")) add("▦ Export table", () => {
     const table = [...main.querySelectorAll("table")].find(t => t.offsetParent);
     if (!table) return say("No table on this tool");
     const cell = c => { let v = c.innerText.trim(); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
