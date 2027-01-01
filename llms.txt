@@ -360,3 +360,9 @@ For technical assistance, business enquiries or customised IT support quotations
 - [What Is My IP Address?](https://harryphantom.com/what-is-my-ip): Find your public IP address instantly and view available approximate ISP, country, region and network details with this free IP lookup tool.
 - [Word Counter](https://harryphantom.com/word-counter): Count words, characters, sentences, paragraphs and estimated reading time online with this free text counter.
 - [XML Sitemap Generator](https://harryphantom.com/xml-sitemap-generator): Create an XML sitemap from a list of URLs. Validate, deduplicate, preview and download sitemap.xml for free.
+
+## Troubleshooting guides
+
+- [MikroTik WireGuard VPN not connecting: how to fix it](https://harryphantom.com/guides/fix-mikrotik-wireguard-vpn-not-connecting/): Step-by-step checks for a MikroTik WireGuard VPN with no handshake or no traffic: keys, port, firewall, allowed addresses and routing.
+- [Printer shows offline in Windows: how to fix it](https://harryphantom.com/guides/fix-printer-offline-in-windows/): Fix a Windows printer that shows offline: check the connection, clear a stuck queue, restart the Print Spooler and correct the printer port.
+- [Outlook keeps asking for your password: how to stop it](https://harryphantom.com/guides/stop-outlook-asking-for-password/): Stop repeated Outlook password prompts with Microsoft 365: test the account, clear saved credentials, sign in again and update Office.
